@@ -164,6 +164,13 @@ cok islemli scalper'in tekrari.
 - `InpDirection = Sadece BUY` videodaki davranisin birebir aynisidir.
 - Grafikte durum: Scanning / Checking for breakouts / Found entry / Running.
 
+**v1.10 (hata duzeltmeleri):** eski MT5 build'lerinde hata veren
+`input group` / `ArrayRemove` / `#property strict` kaldirildi; mesafeler
+fiyata gore otomatik olceklenir (`InpAutoScale`, BTC disi grafikte
+"invalid stops" vermez); netting hesapta durmaz, tek pozisyonla calisir;
+doldurma modu, stops/freeze level, lot adimi ve marjin emirden once
+kontrol edilir; emir hatasindan sonra 10 sn beklenir.
+
 **Kaldirac (1:2000) broker'da hesap acilirken secilir, EA degistiremez.**
 Yuksek kaldirac sadece marjini kucultur; 50 $ hesapta 0.10 lot BTC ile
 6 pozisyon acikken ~80 $'lik dusus hesabi siler. Hedging hesap gerekir.
