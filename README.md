@@ -262,3 +262,23 @@ simulasyonda %40-65 dusus goruldu. En az ~500 $ onerilir.
 sayidaki buyuk trendden gelir; ust uste 10-15 zarar normaldir. Haftada
 ~3 islem. Gecmis sonuc gelecegi garanti etmez - once demoda en az birkac
 hafta calistirin.
+
+### "Videodaki hizda" kazanmak mumkun mu? (`Tools/research/speed.py`)
+
+Videodaki buyume 50 $ -> 700 $ (14 kat) dakikalar icinde. Ayni trend
+botu, 156 $ baslangicla ve farkli risk yuzdeleriyle 1 yillik
+simulasyonda (islem sirasi 5000 kez karistirilarak):
+
+| Islem basina risk | 1 yilda 14 kat olma sansi | Hesabin %90'ini kaybetme sansi | Medyan sonuc |
+|---|---|---|---|
+| %1 | %0.1 | %17 | 464 $ |
+| %2 | %2.8 | %17 | 445 $ |
+| %5 | %18 | %19 | 324 $ |
+| %10 | %27 | %41 | 107 $ |
+| %20 | %19 | %88 | 13 $ |
+| %30 | %13 | %99 | 13 $ |
+
+Riski buyutmek hizi degil, batma olasiligini artirir; %10'un ustunde
+medyan sonuc zarardir. 14 kat bile en iyi durumda dakikalar degil
+aylar surer. (156 $'da %1-2 riskte bile batma sansinin %17 olmasi
+BTC min lotu 0.01 yuzundendir: gercek risk ~%4'tur.)
