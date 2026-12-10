@@ -1,6 +1,6 @@
 //+------------------------------------------------------------------+
-//|                                       BTC_Trend_Breakout_EA.mq5  |
-//|          H1 Bollinger kirilim trend takipcisi (test edilmis) v1.00|
+//|                                  BTC_Trend_Breakout_v1.0.0.mq5  |
+//|          H1 Bollinger kirilim trend takipcisi (test edilmis) v1.0.0|
 //+------------------------------------------------------------------+
 //
 // STRATEJI (5 yillik BTC verisinde test edildi - README'ye bakin)
@@ -493,7 +493,7 @@ void BuildPanel()
    PRect("bg",  x, y, PNL_W, 548, CLR_BG, CLR_BORDER);
    PRect("hdr", x, y, PNL_W, 38, CLR_HEADER, CLR_HEADER);
    PText("title", x + 14, y + 10, "BTC TREND BREAKOUT", clrWhite, 10, "Segoe UI Semibold", ANCHOR_LEFT_UPPER);
-   PText("ver", x + PNL_W - 14, y + 12, "H1  v1.00", C'200,220,255', 8, "Segoe UI", ANCHOR_RIGHT_UPPER);
+   PText("ver", x + PNL_W - 14, y + 12, "H1  v1.0.0", C'200,220,255', 8, "Segoe UI", ANCHOR_RIGHT_UPPER);
    PText("dot",    x + 14, y + 47, ShortToString(0x25CF), CLR_MUTED, 12, "Segoe UI", ANCHOR_LEFT_UPPER);
    PText("status", x + 34, y + 50, "-", CLR_TEXT, 9, "Segoe UI Semibold", ANCHOR_LEFT_UPPER);
 

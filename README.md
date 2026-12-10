@@ -146,9 +146,24 @@ move against an open basket can still lose more than intended between
 ticks. Backtest with "every tick based on real ticks" and forward-test
 on demo before risking real funds.
 
+## Surum adlandirma
+
+Bu depodaki BTC EA'larinin dosya adinda surum numarasi vardir:
+`AD_vX.Y.Z.mq5`. X = buyuk degisiklik (strateji degisti), Y = yeni
+ozellik, Z = hata duzeltmesi. Yeni surum geldiginde MT5'teki
+`MQL5/Experts` klasorunden eski surumun `.mq5` ve `.ex5` dosyalarini
+silin. (MT5'in `#property version` alani "1.20" bicimini zorunlu
+tuttugu icin EA ozelliklerinde surum "1.20" gibi gorunur; bu,
+dosya adindaki v1.2.0 ile aynidir.)
+
+| Dosya | Surum | Ne |
+|---|---|---|
+| `Experts/BTC_Breakout_Scalper_v1.2.0.mq5` | 1.2.0 | Videodaki cok islemli scalper + panel (testte ZARAR etti) |
+| `Experts/BTC_Trend_Breakout_v1.0.0.mq5` | 1.0.0 | Test edilmis H1 trend kirilim botu |
+
 ## BTC Breakout Scalper EA
 
-`Experts/BTC_Breakout_Scalper_EA.mq5` — referans videodaki (BTCUSD,
+`Experts/BTC_Breakout_Scalper_v1.2.0.mq5` — referans videodaki (BTCUSD,
 0.10 lot, ayni anda 3-6 BUY pozisyonu, her biri ~+3.5 $ TP ile kapanan)
 cok islemli scalper'in tekrari.
 
@@ -164,13 +179,13 @@ cok islemli scalper'in tekrari.
 - `InpDirection = Sadece BUY` videodaki davranisin birebir aynisidir.
 - Grafikte durum: Scanning / Checking for breakouts / Found entry / Running.
 
-**v1.20 (panel):** grafikte koyu temali panel - durum (renkli),
+**v1.2.0 (panel):** grafikte koyu temali panel - durum (renkli),
 bakiye/varlik/teminat/marjin seviyesi/kaldirac, acik pozisyon slotlari,
 anlik ve gunluk K/Z, gunluk islem sayisi ve kazanma orani, spread, EMA
 trendi; DURDUR/BASLAT ve HEPSINI KAPAT dugmeleri. `InpShowPanel`,
 `InpPanelX/Y`, `InpStyleChart` ile ayarlanir.
 
-**v1.10 (hata duzeltmeleri):** eski MT5 build'lerinde hata veren
+**v1.1.0 (hata duzeltmeleri):** eski MT5 build'lerinde hata veren
 `input group` / `ArrayRemove` / `#property strict` kaldirildi; mesafeler
 fiyata gore otomatik olceklenir (`InpAutoScale`, BTC disi grafikte
 "invalid stops" vermez); netting hesapta durmaz, tek pozisyonla calisir;
@@ -209,7 +224,7 @@ Tekrar calistirmak icin: `python3 Tools/btc_breakout_sim.py "veri/*.zip" '{"test
 
 ## BTC Trend Breakout EA (test edilmis strateji)
 
-`Experts/BTC_Trend_Breakout_EA.mq5` — "kazanan bot" arastirmasinin
+`Experts/BTC_Trend_Breakout_v1.0.0.mq5` — "kazanan bot" arastirmasinin
 sonucu. Scalper'lar spread yuzunden kaybettigi icin daha seyrek ama
 buyuk hareketleri yakalayan bir trend takipcisi.
 

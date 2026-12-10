@@ -1,4 +1,4 @@
-"""BTC_Breakout_Scalper_EA mantiginin 1 saniyelik veride birebir simulasyonu."""
+"""BTC_Breakout_Scalper (v1.x.x) mantiginin 1 saniyelik veride birebir simulasyonu."""
 import sys, glob, zipfile, io, json
 import numpy as np
 

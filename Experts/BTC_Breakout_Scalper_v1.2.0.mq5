@@ -1,17 +1,20 @@
 //+------------------------------------------------------------------+
-//|                                     BTC_Breakout_Scalper_EA.mq5  |
-//|        Tick-tabanli mikro kirilim scalper'i (cok islemli)  v1.20 |
+//|                                BTC_Breakout_Scalper_v1.2.0.mq5  |
+//|        Tick-tabanli mikro kirilim scalper'i (cok islemli) v1.2.0 |
 //+------------------------------------------------------------------+
 //
-// v1.20 - GRAFIK PANEL
-// ---------------------
+// SURUM GECMISI (dosya adindaki numara = surum)
+// v1.0.0 - ilk surum (videodaki scalper)
+//
+// v1.2.0 - GRAFIK PANEL
+// ----------------------
 //   - Duz yazi (Comment) yerine renkli panel: durum, hesap, islemler,
 //     pozisyon slotlari, gunluk K/Z ve kazanma orani, spread, trend.
 //   - DURDUR/BASLAT ve HEPSINI KAPAT dugmeleri.
 //   - Istege bagli koyu grafik temasi (InpStyleChart).
 //
-// v1.10 - HATA DUZELTMELERI
-// -------------------------
+// v1.1.0 - HATA DUZELTMELERI
+// --------------------------
 //   - Yardimci fonksiyonlar kullanildiklari yerden ONCE tanimlandi,
 //     eski derleyici surumlerinde bile sorunsuz derlenir.
 //   - "input group", "#property strict" ve ArrayRemove kaldirildi
@@ -445,7 +448,7 @@ void BuildPanel()
    PRect("bg",  x, y, PNL_W, H, CLR_BG, CLR_BORDER);
    PRect("hdr", x, y, PNL_W, 38, CLR_HEADER, CLR_HEADER);
    PText("title", x + 14, y + 10, "BTC BREAKOUT SCALPER", clrWhite, 10, "Segoe UI Semibold", ANCHOR_LEFT_UPPER);
-   PText("ver", x + PNL_W - 14, y + 12, "v1.20", C'200,220,255', 8, "Segoe UI", ANCHOR_RIGHT_UPPER);
+   PText("ver", x + PNL_W - 14, y + 12, "v1.2.0", C'200,220,255', 8, "Segoe UI", ANCHOR_RIGHT_UPPER);
 
    // durum
    PText("dot",    x + 14, y + 47, ShortToString(0x25CF), CLR_MUTED, 12, "Segoe UI", ANCHOR_LEFT_UPPER);
