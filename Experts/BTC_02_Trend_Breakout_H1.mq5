@@ -1,74 +1,87 @@
 //+------------------------------------------------------------------+
-//|                                   BTC_M1_Trend_Scalper_v1.0.0.mq5|
-//|     M1 hizli kirilim botu, H1 trend yonunde (test edilmis) v1.0.0|
+//|                                 BTC_02_Trend_Breakout_H1.mq5  |
+//|     H1 Bollinger kirilim trend takipcisi (test edilmis)  SURUM 2 |
 //+------------------------------------------------------------------+
 //
-// STRATEJI (5 yillik BTC M1 verisinde 1638 ayar arasindan secildi)
-// ----------------------------------------------------------------
-//   H1 TREND REJIMI (kapanmis H1 mumlari):
-//     H1 kapanis > Bollinger(50, 2.5) ust bandi -> rejim YUKARI
-//     H1 kapanis < alt bant                      -> rejim ASAGI
-//     Kapanis orta banda (SMA50) donunce          -> rejim YOK
-//   M1 GIRIS (her yeni M1 mumunda, kapanmis son muma bakilir):
-//     Rejim YUKARI ve M1 kapanis > onceki InpDonchian mumun en yuksegi -> BUY
-//     Rejim ASAGI  ve M1 kapanis < onceki InpDonchian mumun en dusugu  -> SELL
-//   CIKIS: ilk stop = InpSLATR x ATR(14, M1); her M1 kapanisinda iz suren
-//     stop = (girisden beri en iyi kapanis) -/+ InpTrailATR x ATR. TP yok.
-//     Ters sinyal gelirse kapat.
-//   Tek pozisyon. Martingale / grid YOK. Gunde ~9 islem.
+// STRATEJI (5 yillik BTC verisinde test edildi - README'ye bakin)
+// ---------------------------------------------------------------
+//   Her yeni H1 mumunda, KAPANMIS son muma bakilir:
+//   - Pozisyon yoksa:
+//       kapanis > Bollinger(50, 2.5) ust bandi  -> BUY
+//       kapanis < Bollinger(50, 2.5) alt bandi  -> SELL
+//     Stop loss = giris -/+ 1.5 x ATR(14, H1). Take profit YOK.
+//   - Pozisyon varsa:
+//       BUY  : kapanis orta bandin (SMA50) altina inerse kapat
+//       SELL : kapanis orta bandin ustune cikarsa kapat
+//   Ayni anda tek pozisyon. Martingale / grid / ortalama YOK.
 //
-// SPREAD COK ONEMLI
+//   Bu bir TREND TAKIP sistemidir: islemlerin ~%75'i kucuk zararla
+//   kapanir, kar az sayidaki buyuk trend hareketinden gelir. Ust uste
+//   10-15 zarar normaldir. Haftada ~3 islem.
+//
+// LOT / RISK
+// ----------
+//   Lot = bakiye x InpRiskPct / (stop mesafesinin 1 lottaki zarari).
+//   Hesaplanan lot minimum lotun altinda kalirsa minimum lot kullanilir,
+//   ancak o lotla risk InpMaxRiskPct'yi asiyorsa islem ACILMAZ.
+//   (BTC'de min lot 0.01 ve stop ~600 $ -> 0.01 lotta risk ~6 $.)
+//
+// RESTART GUVENLIGI
 // -----------------
-//   Test: maliyet (spread + komisyon) fiyatin %0.010'u iken karli,
-//   %0.013'te kar ~sifir, %0.015 ustunde ZARAR. Bu yuzden maliyet
-//   InpMaxCostPct'yi asarsa bot islem ACMAZ ve panelde yazar.
-//   (BTC 60.000 $ iken %0.010 = 6 $ spread.)
+//   Pozisyon bilgisi her zaman sunucudan okunur. EA ilk yuklendiginde
+//   o anki mumu "islenmis" sayar, sinyal icin bir SONRAKI mum kapanisini
+//   bekler (eski sinyale gec girmez).
 //+------------------------------------------------------------------+
-#property copyright "Educational BTC M1 Trend Scalper"
-#property version   "1.00"
+#property copyright "Educational BTC Trend Breakout EA"
+#property version   "2.00"
 
 #include <Trade\Trade.mqh>
 
+enum ENUM_TB_DIR
+{
+   TB_BOTH = 0, // Alis + satis
+   TB_LONG = 1, // Sadece alis
+   TB_SHORT= 2  // Sadece satis
+};
+
 //--- Strateji
-input int             InpDonchian       = 30;         // M1 kirilim penceresi (mum)
-input double          InpSLATR          = 4.0;        // Ilk stop = ATR(M1) x
-input double          InpTrailATR       = 4.0;        // Iz suren stop = ATR(M1) x
-input int             InpATRPeriod      = 14;         // ATR periyodu (M1)
-input int             InpRegimeBB       = 50;         // H1 rejim Bollinger periyodu
-input double          InpRegimeDev      = 2.5;        // H1 rejim Bollinger sapma
-//--- Maliyet / risk
-input double          InpMaxCostPct     = 0.010;      // Maks. maliyet % (spread+komisyon). 0 = sinir yok
-input double          InpCommissionLot  = 0.0;        // Komisyon $ / 1 lot (gidis-donus, Raw/Zero hesap)
-input double          InpRiskPct        = 0.5;        // Islem basina risk (% bakiye)
+input ENUM_TIMEFRAMES InpTF             = PERIOD_H1;  // Zaman dilimi (test: H1)
+input int             InpBBPeriod       = 50;         // Bollinger periyodu
+input double          InpBBDev          = 2.5;        // Bollinger sapma
+input int             InpATRPeriod      = 14;         // ATR periyodu
+input double          InpSLATR          = 1.5;        // Stop = ATR x bu deger
+input ENUM_TB_DIR     InpDirection      = TB_BOTH;    // Islem yonu
+//--- Risk
+input double          InpRiskPct        = 1.0;        // Islem basina risk (% bakiye)
 input double          InpMaxRiskPct     = 5.0;        // Min lotta izin verilen max risk %
 input double          InpMaxLot         = 5.0;        // Maksimum lot
-input int             InpEntryWindowSec = 20;         // Sinyalden sonra giris deneme suresi (sn)
-input int             InpSlippagePoints = 500;        // Maksimum kayma (point)
+input double          InpMaxSpreadPct   = 0.10;       // Maks. spread (fiyatin %'si)
+input int             InpSlippagePoints = 1000;       // Maksimum kayma (point)
 //--- Genel
-input ulong           InpMagic          = 20261212;   // Magic number
-input string          InpComment        = "BTC-M1";   // Emir yorumu
+input ulong           InpMagic          = 20261211;   // Magic number
+input string          InpComment        = "BTC-TREND";// Emir yorumu
 //--- Panel
 input bool            InpShowPanel      = true;       // Grafik paneli goster
 input int             InpPanelX         = 12;         // Panel X
 input int             InpPanelY         = 28;         // Panel Y
 input bool            InpStyleChart     = true;       // Koyu grafik temasi
-input bool            InpDrawLevels     = true;       // Kirilim seviyelerini ciz
+input bool            InpDrawLevels     = true;       // Bant seviyelerini grafikte ciz
 
 CTrade   trade;
+int      g_bbHandle   = INVALID_HANDLE;
 int      g_atrHandle  = INVALID_HANDLE;
 datetime g_lastBar    = 0;
-datetime g_regimeBar  = 0;
-int      g_regime     = 0;        // +1 yukari, -1 asagi, 0 yok
-int      g_pendDir    = 0;
+int      g_pendDir    = 0;        // gonderilemeyen giris sinyali (+1/-1)
 datetime g_pendBar    = 0;
 datetime g_errorUntil = 0;
 string   g_status     = "Ba{s}lat{i}l{i}yor...";
-double   g_dHi = 0, g_dLo = 0, g_atr = 0;
+double   g_up = 0, g_mid = 0, g_lo = 0, g_atr = 0, g_close1 = 0;
+// istatistik
 double   g_todayPL = 0, g_allPL = 0;
 int      g_allTrades = 0, g_allWins = 0, g_todayTrades = 0;
 datetime g_statsAt = 0;
 
-const string PNL = "M1PNL_";
+const string PNL = "TBPNL_";
 #define PNL_W 290
 
 color  CLR_BG      = C'17,21,31';
@@ -217,6 +230,13 @@ string Money(double v, bool sign)
    return s;
 }
 
+string TfName()
+{
+   string s = EnumToString(InpTF);
+   StringReplace(s, "PERIOD_", "");
+   return s;
+}
+
 
 //+------------------------------------------------------------------+
 //| Temel yardimcilar                                                  |
@@ -227,6 +247,7 @@ bool IsOurs()
            PositionGetString(POSITION_SYMBOL) == _Symbol);
 }
 
+// Acik pozisyonu bulur: yon (+1/-1/0) ve ticket
 int OurPosition(ulong &ticket)
 {
    ticket = 0;
@@ -270,17 +291,19 @@ int LotDigits(double step)
    return (int)MathMax(0.0, MathCeil(-MathLog10(step) - 1e-9));
 }
 
+// 1 lotun, entry -> sl arasindaki zarari (hesap para birimi)
 double LossPerLot(bool isBuy, double entry, double sl)
 {
    double p = 0.0;
    ENUM_ORDER_TYPE ot = isBuy ? ORDER_TYPE_BUY : ORDER_TYPE_SELL;
-   if(OrderCalcProfit(ot, _Symbol, 1.0, entry, sl, p)) return MathAbs(p) + InpCommissionLot;
+   if(OrderCalcProfit(ot, _Symbol, 1.0, entry, sl, p)) return MathAbs(p);
    double tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
    double ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
-   if(tv > 0.0 && ts > 0.0) return MathAbs(entry - sl) / ts * tv + InpCommissionLot;
+   if(tv > 0.0 && ts > 0.0) return MathAbs(entry - sl) / ts * tv;
    return 0.0;
 }
 
+// Risk'e gore lot. 0 = islem acilmamali (sebep g_status'ta)
 double RiskLot(bool isBuy, double entry, double sl)
 {
    double lpl = LossPerLot(isBuy, entry, sl);
@@ -307,62 +330,20 @@ double RiskLot(bool isBuy, double entry, double sl)
    return NormalizeDouble(lot, LotDigits(step));
 }
 
-// Maliyet: spread + komisyon, fiyatin %'si
-double CostPct(double bid, double ask)
+// Kapanmis son mumun gosterge degerleri
+bool ReadIndicators()
 {
-   if(bid <= 0.0) return 999.0;
-   double contract = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE);
-   if(contract <= 0.0) contract = 1.0;
-   return ((ask - bid) / bid + InpCommissionLot / (contract * bid)) * 100.0;
-}
-
-//+------------------------------------------------------------------+
-//| H1 trend rejimi (kapanmis H1 mumlarindan, durum makinesi)          |
-//+------------------------------------------------------------------+
-bool UpdateRegime()
-{
-   datetime h1 = iTime(_Symbol, PERIOD_H1, 0);
-   if(h1 == 0) return false;
-   if(h1 == g_regimeBar) return true;
-   int need = 1000 + InpRegimeBB;
-   double cl[];
-   ArraySetAsSeries(cl, false);                       // eski -> yeni
-   int got = CopyClose(_Symbol, PERIOD_H1, 1, need, cl);   // kapanmis mumlar
-   if(got < InpRegimeBB + 10) return false;
-   int r = 0;
-   for(int i = InpRegimeBB - 1; i < got; i++)
-   {
-      double sum = 0.0, sq = 0.0;
-      for(int j = i - InpRegimeBB + 1; j <= i; j++) { sum += cl[j]; sq += cl[j] * cl[j]; }
-      double m  = sum / InpRegimeBB;
-      double v  = sq / InpRegimeBB - m * m;
-      double sd = (v > 0.0) ? MathSqrt(v) : 0.0;
-      if(r == 1 && cl[i] < m) r = 0;
-      else if(r == -1 && cl[i] > m) r = 0;
-      if(r == 0)
-      {
-         if(cl[i] > m + InpRegimeDev * sd) r = 1;
-         else if(cl[i] < m - InpRegimeDev * sd) r = -1;
-      }
-   }
-   g_regime = r;
-   g_regimeBar = h1;
+   double up[], mid[], lo[], at[];
+   ArraySetAsSeries(up, true); ArraySetAsSeries(mid, true);
+   ArraySetAsSeries(lo, true); ArraySetAsSeries(at, true);
+   if(CopyBuffer(g_bbHandle, 0, 1, 1, mid) < 1) return false;   // BASE_LINE
+   if(CopyBuffer(g_bbHandle, 1, 1, 1, up)  < 1) return false;   // UPPER_BAND
+   if(CopyBuffer(g_bbHandle, 2, 1, 1, lo)  < 1) return false;   // LOWER_BAND
+   if(CopyBuffer(g_atrHandle, 0, 1, 1, at) < 1) return false;
+   double cl = iClose(_Symbol, InpTF, 1);
+   if(cl <= 0.0 || at[0] <= 0.0) return false;
+   g_mid = mid[0]; g_up = up[0]; g_lo = lo[0]; g_atr = at[0]; g_close1 = cl;
    return true;
-}
-
-// Kapanmis M1 mumu icin kirilim seviyeleri ve ATR
-bool ReadM1()
-{
-   double at[];
-   ArraySetAsSeries(at, true);
-   if(CopyBuffer(g_atrHandle, 0, 1, 1, at) < 1 || at[0] <= 0.0) return false;
-   int ih = iHighest(_Symbol, PERIOD_M1, MODE_HIGH, InpDonchian, 2);
-   int il = iLowest(_Symbol, PERIOD_M1, MODE_LOW, InpDonchian, 2);
-   if(ih < 0 || il < 0) return false;
-   g_dHi = iHigh(_Symbol, PERIOD_M1, ih);
-   g_dLo = iLow(_Symbol, PERIOD_M1, il);
-   g_atr = at[0];
-   return (g_dHi > 0.0 && g_dLo > 0.0);
 }
 
 void UpdateStats()
@@ -427,12 +408,8 @@ bool OpenTrade(int dir)
    bool   isBuy = (dir > 0);
    double price = isBuy ? tk.ask : tk.bid;
 
-   double cost = CostPct(tk.bid, tk.ask);
-   if(InpMaxCostPct > 0.0 && cost > InpMaxCostPct)
-   {
-      SetStatus("Spread y{u}ksek: %" + DoubleToString(cost, 3) + " > %" + DoubleToString(InpMaxCostPct, 3), CLR_ORANGE);
-      return false;
-   }
+   if((tk.ask - tk.bid) > price * InpMaxSpreadPct / 100.0)
+   { SetStatus("Spread y{u}ksek, bekleniyor", CLR_ORANGE); return false; }
 
    long tm = SymbolInfoInteger(_Symbol, SYMBOL_TRADE_MODE);
    if(tm == SYMBOL_TRADE_MODE_DISABLED || tm == SYMBOL_TRADE_MODE_CLOSEONLY ||
@@ -457,79 +434,47 @@ bool OpenTrade(int dir)
    if(ok && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_PLACED || rc == TRADE_RETCODE_DONE_PARTIAL))
    {
       Print((isBuy ? "BUY " : "SELL "), DoubleToString(lot, 2), " @ ", DoubleToString(price, _Digits),
-            " SL ", DoubleToString(sl, _Digits), " maliyet %", DoubleToString(cost, 4));
-      SetStatus(isBuy ? "LONG a{c}{i}ld{i}" : "SHORT a{c}{i}ld{i}", CLR_GREEN);
+            " SL ", DoubleToString(sl, _Digits), " (ATR ", DoubleToString(g_atr, _Digits), ")");
+      SetStatus(isBuy ? "LONG pozisyon a{c}{i}ld{i}" : "SHORT pozisyon a{c}{i}ld{i}", CLR_GREEN);
       return true;
    }
    Print("Emir hatasi: ", rc, " ", trade.ResultRetcodeDescription(), " lot=", DoubleToString(lot, 2),
          " fiyat=", DoubleToString(price, _Digits), " sl=", DoubleToString(sl, _Digits));
    SetStatus("Emir hatas{i} " + IntegerToString((int)rc), CLR_RED);
-   g_errorUntil = TimeCurrent() + 5;
+   g_errorUntil = TimeCurrent() + 10;
    return false;
-}
-
-// Iz suren stop: girisden beri en iyi M1 kapanisi -/+ InpTrailATR x ATR
-void TrailStop(ulong ticket, int pos)
-{
-   if(!PositionSelectByTicket(ticket)) return;
-   double open = PositionGetDouble(POSITION_PRICE_OPEN);
-   double sl   = PositionGetDouble(POSITION_SL);
-   datetime ot = (datetime)PositionGetInteger(POSITION_TIME);
-   int sh = iBarShift(_Symbol, PERIOD_M1, ot, false);   // giris mumunun indeksi
-   if(sh < 1) return;                                   // giris mumu henuz kapanmadi
-   double best = open;
-   if(pos > 0) { int k = iHighest(_Symbol, PERIOD_M1, MODE_CLOSE, sh, 1); if(k >= 0) best = MathMax(open, iClose(_Symbol, PERIOD_M1, k)); }
-   else        { int k = iLowest(_Symbol, PERIOD_M1, MODE_CLOSE, sh, 1);  if(k >= 0) best = MathMin(open, iClose(_Symbol, PERIOD_M1, k)); }
-   double ns = NormalizePrice(pos > 0 ? best - InpTrailATR * g_atr : best + InpTrailATR * g_atr);
-
-   MqlTick tk;
-   if(!SymbolInfoTick(_Symbol, tk)) return;
-   double minD = StopsDistance();
-   double pt = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
-   if(pos > 0)
-   {
-      if(ns > sl + pt && ns < tk.bid - minD) trade.PositionModify(ticket, ns, 0.0);
-   }
-   else
-   {
-      if((sl == 0.0 || ns < sl - pt) && ns > tk.ask + minD) trade.PositionModify(ticket, ns, 0.0);
-   }
 }
 
 void OnNewBar()
 {
-   if(!ReadM1()) { SetStatus("M1 verisi bekleniyor", CLR_MUTED); return; }
-   if(!UpdateRegime()) { SetStatus("H1 verisi bekleniyor", CLR_MUTED); return; }
-
-   double c1 = iClose(_Symbol, PERIOD_M1, 1);
-   int sig = 0;
-   if(g_regime > 0 && c1 > g_dHi) sig = 1;
-   else if(g_regime < 0 && c1 < g_dLo) sig = -1;
+   if(!ReadIndicators()) { SetStatus("G{o}sterge verisi bekleniyor", CLR_MUTED); return; }
 
    ulong ticket;
    int pos = OurPosition(ticket);
-   if(pos != 0)
-   {
-      if(sig == -pos)
-      {
-         if(trade.PositionClose(ticket)) Print("Ters sinyal: pozisyon kapandi");
-         SetStatus("Ters sinyal, pozisyon kapand{i}", CLR_MUTED);
-         return;                                   // ayni mumda yeni giris yok (testteki gibi)
-      }
-      TrailStop(ticket, pos);
-      SetStatus(pos > 0 ? "LONG a{c}{i}k, iz s{u}ren stop" : "SHORT a{c}{i}k, iz s{u}ren stop", CLR_GREEN);
-      return;
-   }
+   bool closedNow = false;
 
-   if(g_regime == 0) { SetStatus("H1 trend yok, bekleniyor", CLR_MUTED); return; }
-   if(sig == 0)
+   // cikis: orta banda donus
+   if(pos == 1 && g_close1 < g_mid)
    {
-      SetStatus(g_regime > 0 ? "H1 YUKARI: M1 k{i}r{i}l{i}m bekleniyor" : "H1 A{S}A{G}I: M1 k{i}r{i}l{i}m bekleniyor", CLR_YELLOW);
-      return;
+      if(trade.PositionClose(ticket)) { closedNow = true; Print("LONG kapandi: kapanis orta bandin altinda"); }
    }
-   if(g_userPaused) return;
-   g_pendDir = sig; g_pendBar = iTime(_Symbol, PERIOD_M1, 0);
-   if(TradingAllowed() && OpenTrade(sig)) g_pendDir = 0;
+   else if(pos == -1 && g_close1 > g_mid)
+   {
+      if(trade.PositionClose(ticket)) { closedNow = true; Print("SHORT kapandi: kapanis orta bandin ustunde"); }
+   }
+   if(pos != 0 && !closedNow) { SetStatus(pos > 0 ? "LONG pozisyonda, trend s{u}r{u}yor" : "SHORT pozisyonda, trend s{u}r{u}yor", CLR_GREEN); return; }
+   if(closedNow) { SetStatus("Pozisyon kapand{i}, yeni sinyal bekleniyor", CLR_MUTED); return; }
+
+   // giris
+   int dir = 0;
+   if(g_close1 > g_up && InpDirection != TB_SHORT) dir = 1;
+   else if(g_close1 < g_lo && InpDirection != TB_LONG) dir = -1;
+   if(dir == 0) { SetStatus("Bant k{i}r{i}l{i}m{i} bekleniyor", CLR_YELLOW); return; }
+
+   if(g_userPaused) { g_pendDir = 0; return; }
+   if(!TradingAllowed()) { g_pendDir = dir; g_pendBar = iTime(_Symbol, InpTF, 0); return; }
+   if(!OpenTrade(dir)) { g_pendDir = dir; g_pendBar = iTime(_Symbol, InpTF, 0); }
+   else g_pendDir = 0;
 }
 
 //+------------------------------------------------------------------+
@@ -547,8 +492,8 @@ void BuildPanel()
    int x = InpPanelX, y = InpPanelY;
    PRect("bg",  x, y, PNL_W, 548, CLR_BG, CLR_BORDER);
    PRect("hdr", x, y, PNL_W, 38, CLR_HEADER, CLR_HEADER);
-   PText("title", x + 14, y + 10, "BTC M1 TREND SCALPER", clrWhite, 10, "Segoe UI Semibold", ANCHOR_LEFT_UPPER);
-   PText("ver", x + PNL_W - 14, y + 12, "v1.0.0", C'200,220,255', 8, "Segoe UI", ANCHOR_RIGHT_UPPER);
+   PText("title", x + 14, y + 10, "BTC TREND BREAKOUT", clrWhite, 10, "Segoe UI Semibold", ANCHOR_LEFT_UPPER);
+   PText("ver", x + PNL_W - 14, y + 12, TR("H1  S{u}r{u}m 2"), C'200,220,255', 8, "Segoe UI", ANCHOR_RIGHT_UPPER);
    PText("dot",    x + 14, y + 47, ShortToString(0x25CF), CLR_MUTED, 12, "Segoe UI", ANCHOR_LEFT_UPPER);
    PText("status", x + 34, y + 50, "-", CLR_TEXT, 9, "Segoe UI Semibold", ANCHOR_LEFT_UPPER);
 
@@ -561,18 +506,18 @@ void BuildPanel()
    PSection("s_pos", x, y + 195, "POZ{I}SYON");
    PRow("dir",  x, y + 219, "Y{o}n");
    PRow("ent",  x, y + 240, "Giri{s} / lot");
-   PRow("sl",   x, y + 261, "Stop (iz s{u}ren)");
-   PRow("flt",  x, y + 282, "Anl{i}k K/Z");
+   PRow("sl",   x, y + 261, "Stop loss");
+   PRow("ext",  x, y + 282, "{C}{i}k{i}{s} (orta bant)");
+   PRow("flt",  x, y + 303, "Anl{i}k K/Z");
 
-   PSection("s_mkt", x, y + 310, "P{I}YASA");
-   PRow("cost", x, y + 334, "Spread / limit");
-   PRow("reg",  x, y + 355, "H1 trend rejimi");
-   PRow("up",   x, y + 376, "M1 al{i}{s} tetik");
-   PRow("lo",   x, y + 397, "M1 sat{i}{s} tetik");
-   PRow("atr",  x, y + 418, "ATR(M1) / stop");
+   PSection("s_mkt", x, y + 331, "P{I}YASA (" + TfName() + ")");
+   PRow("prc",  x, y + 355, "Fiyat");
+   PRow("up",   x, y + 376, "{U}st bant (al{i}{s} tetik)");
+   PRow("lo",   x, y + 397, "Alt bant (sat{i}{s} tetik)");
+   PRow("atr",  x, y + 418, "ATR / stop mesafesi");
 
    PSection("s_st", x, y + 446, "SONU{C}LAR");
-   PRow("day",  x, y + 470, "Bug{u}n K/Z (i{s}lem)");
+   PRow("day",  x, y + 470, "Bug{u}n K/Z");
    PRow("all",  x, y + 491, "Toplam K/Z (i{s}lem, kazan{c})");
 
    int bw = (PNL_W - 28 - 8) / 2;
@@ -603,7 +548,7 @@ void UpdatePanel()
    PSetText("bal_v", Money(bal, false), CLR_TEXT);
    PSetText("eq_v",  Money(eq, false), eq >= bal ? CLR_GREEN : CLR_RED);
    PSetText("lev_v", "1:" + IntegerToString(AccountInfoInteger(ACCOUNT_LEVERAGE)), CLR_TEXT);
-   PSetText("risk_v", "%" + DoubleToString(InpRiskPct, 2) + "  (" + Money(bal * InpRiskPct / 100.0, false) + ")", CLR_TEXT);
+   PSetText("risk_v", "%" + DoubleToString(InpRiskPct, 1) + "  (" + Money(bal * InpRiskPct / 100.0, false) + ")", CLR_TEXT);
 
    if(pos != 0)
    {
@@ -614,6 +559,7 @@ void UpdatePanel()
       PSetText("dir_v", pos > 0 ? ShortToString(0x25B2) + " LONG" : ShortToString(0x25BC) + " SHORT", pos > 0 ? CLR_GREEN : CLR_RED);
       PSetText("ent_v", DoubleToString(open, _Digits) + "  /  " + DoubleToString(vol, 2), CLR_TEXT);
       PSetText("sl_v",  sl > 0.0 ? DoubleToString(sl, _Digits) : "-", CLR_RED);
+      PSetText("ext_v", g_mid > 0.0 ? DoubleToString(g_mid, _Digits) : "-", CLR_BLUE);
       PSetText("flt_v", Money(pr, true), pr > 0 ? CLR_GREEN : (pr < 0 ? CLR_RED : CLR_TEXT));
    }
    else
@@ -621,22 +567,16 @@ void UpdatePanel()
       PSetText("dir_v", "Yok", CLR_MUTED);
       PSetText("ent_v", "-", CLR_MUTED);
       PSetText("sl_v",  "-", CLR_MUTED);
+      PSetText("ext_v", "-", CLR_MUTED);
       PSetText("flt_v", "-", CLR_MUTED);
    }
 
-   double cost = CostPct(bid, ask);
-   PSetText("cost_v", DoubleToString(ask - bid, _Digits) + " (%" + DoubleToString(cost, 3) + ") / " +
-            (InpMaxCostPct > 0.0 ? "%" + DoubleToString(InpMaxCostPct, 3) : TR("s{i}n{i}r yok")),
-            (InpMaxCostPct <= 0.0 || cost <= InpMaxCostPct) ? CLR_GREEN : CLR_RED);
-   if(g_regime > 0)      PSetText("reg_v", ShortToString(0x25B2) + TR(" YUKARI"), CLR_GREEN);
-   else if(g_regime < 0) PSetText("reg_v", ShortToString(0x25BC) + TR(" A{S}A{G}I"), CLR_RED);
-   else                  PSetText("reg_v", TR("YOK (i{s}lem yok)"), CLR_MUTED);
-   PSetText("up_v",  g_dHi > 0.0 ? DoubleToString(g_dHi, _Digits) : "-", g_regime > 0 ? CLR_GREEN : CLR_MUTED);
-   PSetText("lo_v",  g_dLo > 0.0 ? DoubleToString(g_dLo, _Digits) : "-", g_regime < 0 ? CLR_RED : CLR_MUTED);
+   PSetText("prc_v", DoubleToString(bid, _Digits) + "   spr " + DoubleToString(ask - bid, _Digits), CLR_TEXT);
+   PSetText("up_v",  g_up  > 0.0 ? DoubleToString(g_up, _Digits) : "-", CLR_GREEN);
+   PSetText("lo_v",  g_lo  > 0.0 ? DoubleToString(g_lo, _Digits) : "-", CLR_RED);
    PSetText("atr_v", g_atr > 0.0 ? DoubleToString(g_atr, _Digits) + "  /  " + DoubleToString(g_atr * InpSLATR, _Digits) : "-", CLR_TEXT);
 
-   PSetText("day_v", Money(g_todayPL, true) + "  (" + IntegerToString(g_todayTrades) + ")",
-            g_todayPL > 0 ? CLR_GREEN : (g_todayPL < 0 ? CLR_RED : CLR_TEXT));
+   PSetText("day_v", Money(g_todayPL, true), g_todayPL > 0 ? CLR_GREEN : (g_todayPL < 0 ? CLR_RED : CLR_TEXT));
    string wr = (g_allTrades > 0) ? ("%" + DoubleToString(100.0 * g_allWins / g_allTrades, 0)) : "-";
    PSetText("all_v", Money(g_allPL, true) + "  (" + IntegerToString(g_allTrades) + ", " + wr + ")",
             g_allPL > 0 ? CLR_GREEN : (g_allPL < 0 ? CLR_RED : CLR_TEXT));
@@ -646,8 +586,9 @@ void UpdatePanel()
    ObjectSetInteger(0, bn, OBJPROP_BGCOLOR, g_userPaused ? CLR_GREEN : CLR_ORANGE);
    ObjectSetInteger(0, bn, OBJPROP_BORDER_COLOR, g_userPaused ? CLR_GREEN : CLR_ORANGE);
 
-   DrawLevel("lvl_up", g_dHi, C'38,200,140', "M1 alis tetik (H1 YUKARI iken)");
-   DrawLevel("lvl_lo", g_dLo, C'240,84,84', "M1 satis tetik (H1 ASAGI iken)");
+   DrawLevel("lvl_up",  g_up,  C'38,200,140', "Ust bant - alis tetik");
+   DrawLevel("lvl_mid", g_mid, C'90,150,255', "Orta bant - cikis");
+   DrawLevel("lvl_lo",  g_lo,  C'240,84,84', "Alt bant - satis tetik");
 
    ChartRedraw(0);
 }
@@ -670,7 +611,7 @@ void OnChartEvent(const int id, const long &lparam, const double &dparam, const 
       {
          bool yes = true;
          if(MQLInfoInteger(MQL_TESTER) == 0)
-            yes = (MessageBox(TR("A{c}{i}k pozisyon kapat{i}ls{i}n m{i}?"), "BTC M1 Trend Scalper",
+            yes = (MessageBox(TR("A{c}{i}k pozisyon kapat{i}ls{i}n m{i}?"), "BTC Trend Breakout",
                               MB_YESNO | MB_ICONQUESTION) == IDYES);
          if(yes && trade.PositionClose(ticket)) Print("Kullanici: pozisyon kapatildi");
       }
@@ -683,10 +624,9 @@ void OnChartEvent(const int id, const long &lparam, const double &dparam, const 
 //+------------------------------------------------------------------+
 int OnInit()
 {
-   if(InpDonchian < 2 || InpSLATR <= 0.0 || InpTrailATR <= 0.0 || InpATRPeriod < 1 ||
-      InpRegimeBB < 2 || InpRegimeDev <= 0.0 || InpRiskPct <= 0.0)
+   if(InpBBPeriod < 2 || InpBBDev <= 0.0 || InpATRPeriod < 1 || InpSLATR <= 0.0 || InpRiskPct <= 0.0)
    {
-      Print("BTC_M1_Trend_Scalper: gecersiz girdi.");
+      Print("BTC_Trend_Breakout: gecersiz girdi.");
       return INIT_PARAMETERS_INCORRECT;
    }
    trade.SetExpertMagicNumber(InpMagic);
@@ -694,20 +634,21 @@ int OnInit()
    trade.SetAsyncMode(false);
    SetupFilling();
 
-   g_atrHandle = iATR(_Symbol, PERIOD_M1, InpATRPeriod);
-   if(g_atrHandle == INVALID_HANDLE)
+   g_bbHandle  = iBands(_Symbol, InpTF, InpBBPeriod, 0, InpBBDev, PRICE_CLOSE);
+   g_atrHandle = iATR(_Symbol, InpTF, InpATRPeriod);
+   if(g_bbHandle == INVALID_HANDLE || g_atrHandle == INVALID_HANDLE)
    {
-      Print("BTC_M1_Trend_Scalper: ATR olusturulamadi, hata ", GetLastError());
+      Print("BTC_Trend_Breakout: gosterge olusturulamadi, hata ", GetLastError());
       return INIT_FAILED;
    }
 
-   g_lastBar = iTime(_Symbol, PERIOD_M1, 0);   // ilk sinyal icin sonraki M1 kapanisini bekle
-   ReadM1();
-   UpdateRegime();
+   // mevcut mumu islenmis say: sinyal icin sonraki kapanisi bekle
+   g_lastBar = iTime(_Symbol, InpTF, 0);
+   ReadIndicators();
    ulong t;
    int pos = OurPosition(t);
-   if(pos != 0) SetStatus(pos > 0 ? "LONG a{c}{i}k, iz s{u}ren stop" : "SHORT a{c}{i}k, iz s{u}ren stop", CLR_GREEN);
-   else         SetStatus("Sonraki M1 kapan{i}{s}{i} bekleniyor", CLR_MUTED);
+   if(pos != 0) SetStatus(pos > 0 ? "LONG pozisyonda, trend s{u}r{u}yor" : "SHORT pozisyonda, trend s{u}r{u}yor", CLR_GREEN);
+   else         SetStatus("Sonraki mum kapan{i}{s}{i} bekleniyor", CLR_MUTED);
 
    bool showPanel = InpShowPanel && (MQLInfoInteger(MQL_TESTER) == 0 || MQLInfoInteger(MQL_VISUAL_MODE) != 0);
    if(showPanel)
@@ -715,8 +656,8 @@ int OnInit()
       if(InpStyleChart) StyleChart();
       BuildPanel();
    }
-   Print("BTC_M1_Trend_Scalper basladi: ", _Symbol, " risk %", DoubleToString(InpRiskPct, 2),
-         " maks maliyet %", DoubleToString(InpMaxCostPct, 3), " kaldirac 1:", AccountInfoInteger(ACCOUNT_LEVERAGE));
+   Print("BTC_Trend_Breakout basladi: ", _Symbol, " ", TfName(), " risk %", DoubleToString(InpRiskPct, 1),
+         " kaldirac 1:", AccountInfoInteger(ACCOUNT_LEVERAGE));
    EventSetTimer(1);
    return INIT_SUCCEEDED;
 }
@@ -724,6 +665,7 @@ int OnInit()
 void OnDeinit(const int reason)
 {
    EventKillTimer();
+   if(g_bbHandle  != INVALID_HANDLE) IndicatorRelease(g_bbHandle);
    if(g_atrHandle != INVALID_HANDLE) IndicatorRelease(g_atrHandle);
    ObjectsDeleteAll(0, PNL);
    Comment("");
@@ -737,7 +679,7 @@ void OnTimer()
 
 void OnTick()
 {
-   datetime bar = iTime(_Symbol, PERIOD_M1, 0);
+   datetime bar = iTime(_Symbol, InpTF, 0);
    if(bar == 0) return;
    if(bar != g_lastBar)
    {
@@ -746,11 +688,11 @@ void OnTick()
       OnNewBar();
       return;
    }
-   // giris gonderilemediyse (orn. o an spread yuksek) ayni mumun ilk saniyelerinde tekrar dene
+   // ayni mumda gonderilemeyen girisi tekrar dene (en fazla 15 dk)
    if(g_pendDir != 0 && !g_userPaused && TimeCurrent() >= g_errorUntil)
    {
       ulong t;
-      if(OurPosition(t) != 0 || bar != g_pendBar || TimeCurrent() - bar > InpEntryWindowSec) { g_pendDir = 0; return; }
+      if(OurPosition(t) != 0 || bar != g_pendBar || TimeCurrent() - bar > 900) { g_pendDir = 0; return; }
       if(TradingAllowed() && OpenTrade(g_pendDir)) g_pendDir = 0;
    }
 }

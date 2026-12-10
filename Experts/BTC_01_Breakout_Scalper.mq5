@@ -1,6 +1,6 @@
 //+------------------------------------------------------------------+
-//|                                BTC_Breakout_Scalper_v1.2.0.mq5  |
-//|        Tick-tabanli mikro kirilim scalper'i (cok islemli) v1.2.0 |
+//|                                  BTC_01_Breakout_Scalper.mq5  |
+//|   Tick-tabanli mikro kirilim scalper'i (cok islemli)  SURUM 1    |
 //+------------------------------------------------------------------+
 //
 // SURUM GECMISI (dosya adindaki numara = surum)
@@ -46,7 +46,7 @@
 // tum ayarlarda zarar etti (README'ye bakin). Sadece DEMO'da kullanin.
 //+------------------------------------------------------------------+
 #property copyright "Educational BTC Breakout Scalper EA"
-#property version   "1.20"
+#property version   "1.00"
 
 #include <Trade\Trade.mqh>
 
@@ -448,7 +448,7 @@ void BuildPanel()
    PRect("bg",  x, y, PNL_W, H, CLR_BG, CLR_BORDER);
    PRect("hdr", x, y, PNL_W, 38, CLR_HEADER, CLR_HEADER);
    PText("title", x + 14, y + 10, "BTC BREAKOUT SCALPER", clrWhite, 10, "Segoe UI Semibold", ANCHOR_LEFT_UPPER);
-   PText("ver", x + PNL_W - 14, y + 12, "v1.2.0", C'200,220,255', 8, "Segoe UI", ANCHOR_RIGHT_UPPER);
+   PText("ver", x + PNL_W - 14, y + 12, TR("S{u}r{u}m 1"), C'200,220,255', 8, "Segoe UI", ANCHOR_RIGHT_UPPER);
 
    // durum
    PText("dot",    x + 14, y + 47, ShortToString(0x25CF), CLR_MUTED, 12, "Segoe UI", ANCHOR_LEFT_UPPER);

@@ -146,25 +146,30 @@ move against an open basket can still lose more than intended between
 ticks. Backtest with "every tick based on real ticks" and forward-test
 on demo before risking real funds.
 
-## Surum adlandirma
+## Surum numarasi (sira no)
 
-Bu depodaki BTC EA'larinin dosya adinda surum numarasi vardir:
-`AD_vX.Y.Z.mq5`. X = buyuk degisiklik (strateji degisti), Y = yeni
-ozellik, Z = hata duzeltmesi. Yeni surum geldiginde MT5'teki
-`MQL5/Experts` klasorunden eski surumun `.mq5` ve `.ex5` dosyalarini
-silin. (MT5'in `#property version` alani "1.20" bicimini zorunlu
-tuttugu icin EA ozelliklerinde surum "1.20" gibi gorunur; bu,
-dosya adindaki v1.2.0 ile aynidir.)
+Her BTC botu dosya adinin basinda bir SIRA NUMARASI tasir:
+`BTC_01_...`, `BTC_02_...`, `BTC_03_...`. **Numara buyudukce dosya
+yenidir; en buyuk numara en son verilendir.** Yeni bir dosya (yeni bot
+ya da eski bir botun duzeltmesi) her zaman bir sonraki numarayi alir
+(04, 05, ...), eski numaralar hic degismez. Ayni numara panelin sag
+ustunde "Surum 3" gibi ve EA ozelliklerinde "3.00" olarak gorunur, yani
+grafikte hangi surumun calistigi panelden okunur. MT5 Gezgini'nde dosyalar
+numara sirasina gore dizilir.
 
-| Dosya | Surum | Ne |
+Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
+`.ex5` dosyalarini silin. Eski adli dosyalar (`..._v1.2.0`,
+`..._v1.0.0`) bu sistemden oncekilerdir; silinebilir.
+
+| Sira | Dosya | Ne |
 |---|---|---|
-| `Experts/BTC_Breakout_Scalper_v1.2.0.mq5` | 1.2.0 | Videodaki cok islemli scalper + panel (testte ZARAR etti; tick kirilim hatasi yuzunden neredeyse hic islem acmaz - KULLANMAYIN) |
-| `Experts/BTC_Trend_Breakout_v1.0.0.mq5` | 1.0.0 | Test edilmis H1 trend kirilim botu |
-| `Experts/BTC_M1_Trend_Scalper_v1.0.0.mq5` | 1.0.0 | M1 hizli bot (gunde ~9 islem), H1 trend yonunde; DUSUK spread ister |
+| 1 | `Experts/BTC_01_Breakout_Scalper.mq5` | Videodaki cok islemli tick scalper + panel. Testte ZARAR etti; tick kirilim hatasi yuzunden neredeyse hic islem acmaz - KULLANMAYIN |
+| 2 | `Experts/BTC_02_Trend_Breakout_H1.mq5` | Test edilmis H1 trend kirilim botu (haftada ~3 islem) |
+| 3 | `Experts/BTC_03_M1_Trend_Scalper.mq5` | M1 hizli bot (gunde ~9 islem), H1 trend yonunde; DUSUK spread ister |
 
-## BTC Breakout Scalper EA
+## 1 - BTC Breakout Scalper EA
 
-`Experts/BTC_Breakout_Scalper_v1.2.0.mq5` — referans videodaki (BTCUSD,
+`Experts/BTC_01_Breakout_Scalper.mq5` — referans videodaki (BTCUSD,
 0.10 lot, ayni anda 3-6 BUY pozisyonu, her biri ~+3.5 $ TP ile kapanan)
 cok islemli scalper'in tekrari.
 
@@ -230,9 +235,9 @@ Strateji testte zarar ettigi icin duzeltilmedi; yerine M1 botu yazildi.
 Tekrar calistirmak icin: `python3 Tools/btc_breakout_sim.py "veri/*.zip" '{"test":{}}' .`
 (veri: data.binance.vision -> spot/daily/klines/BTCUSDT/1s).
 
-## BTC Trend Breakout EA (test edilmis strateji)
+## 2 - BTC Trend Breakout EA (test edilmis strateji)
 
-`Experts/BTC_Trend_Breakout_v1.0.0.mq5` — "kazanan bot" arastirmasinin
+`Experts/BTC_02_Trend_Breakout_H1.mq5` — "kazanan bot" arastirmasinin
 sonucu. Scalper'lar spread yuzunden kaybettigi icin daha seyrek ama
 buyuk hareketleri yakalayan bir trend takipcisi.
 
@@ -291,9 +296,9 @@ medyan sonuc zarardir. 14 kat bile en iyi durumda dakikalar degil
 aylar surer. (156 $'da %1-2 riskte bile batma sansinin %17 olmasi
 BTC min lotu 0.01 yuzundendir: gercek risk ~%4'tur.)
 
-## BTC M1 Trend Scalper EA (hizli bot)
+## 3 - BTC M1 Trend Scalper EA (hizli bot)
 
-`Experts/BTC_M1_Trend_Scalper_v1.0.0.mq5` — M1'de calisan, gunde ~9
+`Experts/BTC_03_M1_Trend_Scalper.mq5` — M1'de calisan, gunde ~9
 islem acan bot. M1 arastirmasinin (`Tools/research/m1search.py`, 1638
 test) en iyi sonucu.
 
