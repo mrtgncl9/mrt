@@ -1,7 +1,14 @@
 //+------------------------------------------------------------------+
 //|                                     BTC_Breakout_Scalper_EA.mq5  |
-//|        Tick-tabanli mikro kirilim scalper'i (cok islemli)  v1.10 |
+//|        Tick-tabanli mikro kirilim scalper'i (cok islemli)  v1.20 |
 //+------------------------------------------------------------------+
+//
+// v1.20 - GRAFIK PANEL
+// ---------------------
+//   - Duz yazi (Comment) yerine renkli panel: durum, hesap, islemler,
+//     pozisyon slotlari, gunluk K/Z ve kazanma orani, spread, trend.
+//   - DURDUR/BASLAT ve HEPSINI KAPAT dugmeleri.
+//   - Istege bagli koyu grafik temasi (InpStyleChart).
 //
 // v1.10 - HATA DUZELTMELERI
 // -------------------------
@@ -36,7 +43,7 @@
 // tum ayarlarda zarar etti (README'ye bakin). Sadece DEMO'da kullanin.
 //+------------------------------------------------------------------+
 #property copyright "Educational BTC Breakout Scalper EA"
-#property version   "1.10"
+#property version   "1.20"
 
 #include <Trade\Trade.mqh>
 
@@ -88,6 +95,11 @@ input int             InpLossPauseSec     = 60;           // SL / sepet stopu so
 input double          InpDailyTargetUSD   = 0.0;          // Gunluk kar hedefi $ (0 = kapali)
 input double          InpDailyMaxLossUSD  = 0.0;          // Gunluk max zarar $ (0 = kapali)
 input int             InpSlippagePoints   = 300;          // Maksimum kayma (point)
+//--- Panel
+input bool            InpShowPanel        = true;         // Grafik paneli goster
+input int             InpPanelX           = 12;           // Panel X konumu
+input int             InpPanelY           = 28;           // Panel Y konumu
+input bool            InpStyleChart       = true;         // Koyu grafik temasi uygula
 
 //--- Global
 #define BUF_SIZE 8192
@@ -101,9 +113,60 @@ datetime g_lastOpen   = 0;
 datetime g_pauseUntil = 0;
 datetime g_errorUntil = 0;
 bool     g_hedging    = true;
-string   g_status     = "Starting...";
+string   g_status     = "Ba{s}lat{i}l{i}yor...";
 double   g_todayPL    = 0.0;
 datetime g_todayPLAt  = 0;
+
+//+------------------------------------------------------------------+
+//| GRAFIK PANEL                                                       |
+//+------------------------------------------------------------------+
+const string PNL = "BRKPNL_";
+#define PNL_W 290
+
+color  CLR_BG      = C'17,21,31';
+color  CLR_BORDER  = C'44,52,72';
+color  CLR_HEADER  = C'24,96,205';
+color  CLR_TEXT    = C'225,230,240';
+color  CLR_MUTED   = C'125,135,158';
+color  CLR_LINE    = C'38,45,62';
+color  CLR_GREEN   = C'38,200,140';
+color  CLR_RED     = C'240,84,84';
+color  CLR_ORANGE  = C'245,166,35';
+color  CLR_YELLOW  = C'240,210,70';
+color  CLR_BLUE    = C'90,150,255';
+color  CLR_SLOT    = C'40,47,64';
+
+double g_dpi        = 1.0;
+bool   g_panelOn    = false;
+bool   g_userPaused = false;
+color  g_statusClr  = C'125,135,158';
+int    g_todayTrades = 0;
+int    g_todayWins   = 0;
+int    g_slots       = 0;
+
+// Turkce karakterler: dosya ASCII kalsin diye kod ile uretilir
+string TR(string s)
+{
+   StringReplace(s, "{i}", ShortToString(0x0131));
+   StringReplace(s, "{I}", ShortToString(0x0130));
+   StringReplace(s, "{s}", ShortToString(0x015F));
+   StringReplace(s, "{S}", ShortToString(0x015E));
+   StringReplace(s, "{g}", ShortToString(0x011F));
+   StringReplace(s, "{u}", ShortToString(0x00FC));
+   StringReplace(s, "{U}", ShortToString(0x00DC));
+   StringReplace(s, "{o}", ShortToString(0x00F6));
+   StringReplace(s, "{O}", ShortToString(0x00D6));
+   StringReplace(s, "{c}", ShortToString(0x00E7));
+   StringReplace(s, "{C}", ShortToString(0x00C7));
+   return s;
+}
+
+void SetStatus(string s, color c)
+{
+   g_status    = s;
+   g_statusClr = c;
+}
+
 
 //+------------------------------------------------------------------+
 //| Yardimcilar                                                        |
@@ -199,6 +262,7 @@ double TodayClosedPL()
    dt.hour = 0; dt.min = 0; dt.sec = 0;
    datetime dayStart = StructToTime(dt);
    double pl = 0.0;
+   int nTr = 0, nWin = 0;
    if(HistorySelect(dayStart, TimeCurrent() + 60))
    {
       int total = HistoryDealsTotal();
@@ -210,11 +274,16 @@ double TodayClosedPL()
          if(HistoryDealGetString(d, DEAL_SYMBOL) != _Symbol) continue;
          long entry = HistoryDealGetInteger(d, DEAL_ENTRY);
          if(entry != DEAL_ENTRY_OUT && entry != DEAL_ENTRY_OUT_BY) continue;
-         pl += HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP)
-             + HistoryDealGetDouble(d, DEAL_COMMISSION);
+         double dp = HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP)
+                   + HistoryDealGetDouble(d, DEAL_COMMISSION);
+         pl += dp;
+         nTr++;
+         if(dp > 0.0) nWin++;
       }
    }
-   g_todayPL = pl;
+   g_todayPL     = pl;
+   g_todayTrades = nTr;
+   g_todayWins   = nWin;
    return pl;
 }
 
@@ -222,8 +291,8 @@ bool DailyLimitsOk()
 {
    if(InpDailyTargetUSD <= 0.0 && InpDailyMaxLossUSD <= 0.0) return true;
    double pl = TodayClosedPL();
-   if(InpDailyTargetUSD > 0.0 && pl >= InpDailyTargetUSD)   { g_status = "Gunluk hedef tamam"; return false; }
-   if(InpDailyMaxLossUSD > 0.0 && pl <= -InpDailyMaxLossUSD) { g_status = "Gunluk zarar limiti"; return false; }
+   if(InpDailyTargetUSD > 0.0 && pl >= InpDailyTargetUSD)   { SetStatus("G{u}nl{u}k hedef tamam", CLR_GREEN); return false; }
+   if(InpDailyMaxLossUSD > 0.0 && pl <= -InpDailyMaxLossUSD) { SetStatus("G{u}nl{u}k zarar limiti", CLR_RED); return false; }
    return true;
 }
 
@@ -264,6 +333,269 @@ bool WindowHiLo(long nowMs, double &hi, double &lo)
    }
    // pencerenin tamami gorulmeli (en eski tick cutoff'tan once) ve en az 3 tick
    return (full && used >= 3);
+}
+
+int Px(int v) { return (int)MathRound(v * g_dpi); }
+
+void PRect(string name, int x, int y, int w, int h, color bg, color border)
+{
+   string n = PNL + name;
+   if(ObjectFind(0, n) < 0) ObjectCreate(0, n, OBJ_RECTANGLE_LABEL, 0, 0, 0);
+   ObjectSetInteger(0, n, OBJPROP_CORNER, CORNER_LEFT_UPPER);
+   ObjectSetInteger(0, n, OBJPROP_XDISTANCE, Px(x));
+   ObjectSetInteger(0, n, OBJPROP_YDISTANCE, Px(y));
+   ObjectSetInteger(0, n, OBJPROP_XSIZE, Px(w));
+   ObjectSetInteger(0, n, OBJPROP_YSIZE, MathMax(1, Px(h)));
+   ObjectSetInteger(0, n, OBJPROP_BGCOLOR, bg);
+   ObjectSetInteger(0, n, OBJPROP_BORDER_TYPE, BORDER_FLAT);
+   ObjectSetInteger(0, n, OBJPROP_COLOR, border);
+   ObjectSetInteger(0, n, OBJPROP_WIDTH, 1);
+   ObjectSetInteger(0, n, OBJPROP_BACK, false);
+   ObjectSetInteger(0, n, OBJPROP_SELECTABLE, false);
+   ObjectSetInteger(0, n, OBJPROP_HIDDEN, true);
+}
+
+void PText(string name, int x, int y, string txt, color c, int size, string font, ENUM_ANCHOR_POINT anchor)
+{
+   string n = PNL + name;
+   if(ObjectFind(0, n) < 0) ObjectCreate(0, n, OBJ_LABEL, 0, 0, 0);
+   ObjectSetInteger(0, n, OBJPROP_CORNER, CORNER_LEFT_UPPER);
+   ObjectSetInteger(0, n, OBJPROP_XDISTANCE, Px(x));
+   ObjectSetInteger(0, n, OBJPROP_YDISTANCE, Px(y));
+   ObjectSetInteger(0, n, OBJPROP_ANCHOR, anchor);
+   ObjectSetString(0, n, OBJPROP_TEXT, txt);
+   ObjectSetString(0, n, OBJPROP_FONT, font);
+   ObjectSetInteger(0, n, OBJPROP_FONTSIZE, size);
+   ObjectSetInteger(0, n, OBJPROP_COLOR, c);
+   ObjectSetInteger(0, n, OBJPROP_BACK, false);
+   ObjectSetInteger(0, n, OBJPROP_SELECTABLE, false);
+   ObjectSetInteger(0, n, OBJPROP_HIDDEN, true);
+}
+
+void PSetText(string name, string txt, color c)
+{
+   string n = PNL + name;
+   ObjectSetString(0, n, OBJPROP_TEXT, txt);
+   ObjectSetInteger(0, n, OBJPROP_COLOR, c);
+}
+
+void PButton(string name, int x, int y, int w, int h, string txt, color bg, color fg)
+{
+   string n = PNL + name;
+   if(ObjectFind(0, n) < 0) ObjectCreate(0, n, OBJ_BUTTON, 0, 0, 0);
+   ObjectSetInteger(0, n, OBJPROP_CORNER, CORNER_LEFT_UPPER);
+   ObjectSetInteger(0, n, OBJPROP_XDISTANCE, Px(x));
+   ObjectSetInteger(0, n, OBJPROP_YDISTANCE, Px(y));
+   ObjectSetInteger(0, n, OBJPROP_XSIZE, Px(w));
+   ObjectSetInteger(0, n, OBJPROP_YSIZE, Px(h));
+   ObjectSetString(0, n, OBJPROP_TEXT, txt);
+   ObjectSetString(0, n, OBJPROP_FONT, "Segoe UI Semibold");
+   ObjectSetInteger(0, n, OBJPROP_FONTSIZE, 9);
+   ObjectSetInteger(0, n, OBJPROP_COLOR, fg);
+   ObjectSetInteger(0, n, OBJPROP_BGCOLOR, bg);
+   ObjectSetInteger(0, n, OBJPROP_BORDER_COLOR, bg);
+   ObjectSetInteger(0, n, OBJPROP_STATE, false);
+   ObjectSetInteger(0, n, OBJPROP_BACK, false);
+   ObjectSetInteger(0, n, OBJPROP_SELECTABLE, false);
+   ObjectSetInteger(0, n, OBJPROP_HIDDEN, true);
+}
+
+// Sol etiket + sag deger satiri
+void PRow(string key, int x0, int y, string label)
+{
+   PText(key + "_l", x0 + 14, y, TR(label), CLR_MUTED, 9, "Segoe UI", ANCHOR_LEFT_UPPER);
+   PText(key + "_v", x0 + PNL_W - 14, y, "-", CLR_TEXT, 9, "Segoe UI Semibold", ANCHOR_RIGHT_UPPER);
+}
+
+void PSection(string key, int x0, int y, string title)
+{
+   PText(key, x0 + 14, y, TR(title), CLR_BLUE, 8, "Segoe UI Semibold", ANCHOR_LEFT_UPPER);
+   PRect(key + "_ln", x0 + 14, y + 17, PNL_W - 28, 1, CLR_LINE, CLR_LINE);
+}
+
+void StyleChart()
+{
+   ChartSetInteger(0, CHART_MODE, CHART_CANDLES);
+   ChartSetInteger(0, CHART_SHOW_GRID, false);
+   ChartSetInteger(0, CHART_COLOR_BACKGROUND, C'13,16,24');
+   ChartSetInteger(0, CHART_COLOR_FOREGROUND, C'140,150,170');
+   ChartSetInteger(0, CHART_COLOR_GRID, C'28,33,45');
+   ChartSetInteger(0, CHART_COLOR_CHART_UP, C'38,200,140');
+   ChartSetInteger(0, CHART_COLOR_CANDLE_BULL, C'38,200,140');
+   ChartSetInteger(0, CHART_COLOR_CHART_DOWN, C'240,84,84');
+   ChartSetInteger(0, CHART_COLOR_CANDLE_BEAR, C'240,84,84');
+   ChartSetInteger(0, CHART_COLOR_CHART_LINE, C'90,150,255');
+   ChartSetInteger(0, CHART_COLOR_BID, C'90,150,255');
+   ChartSetInteger(0, CHART_COLOR_ASK, C'245,166,35');
+   ChartSetInteger(0, CHART_SHOW_ASK_LINE, true);
+   ChartSetInteger(0, CHART_SHIFT, true);
+}
+
+void UpdatePanel();   // ileri bildirim
+
+void BuildPanel()
+{
+   long dpi = TerminalInfoInteger(TERMINAL_SCREEN_DPI);
+   g_dpi = (dpi > 96) ? dpi / 96.0 : 1.0;
+   ChartSetInteger(0, CHART_FOREGROUND, false);   // panel mumlarin ustunde
+   Comment("");
+
+   int x = InpPanelX, y = InpPanelY;
+   int H = 500;
+   PRect("bg",  x, y, PNL_W, H, CLR_BG, CLR_BORDER);
+   PRect("hdr", x, y, PNL_W, 38, CLR_HEADER, CLR_HEADER);
+   PText("title", x + 14, y + 10, "BTC BREAKOUT SCALPER", clrWhite, 10, "Segoe UI Semibold", ANCHOR_LEFT_UPPER);
+   PText("ver", x + PNL_W - 14, y + 12, "v1.20", C'200,220,255', 8, "Segoe UI", ANCHOR_RIGHT_UPPER);
+
+   // durum
+   PText("dot",    x + 14, y + 47, ShortToString(0x25CF), CLR_MUTED, 12, "Segoe UI", ANCHOR_LEFT_UPPER);
+   PText("status", x + 34, y + 50, "-", CLR_TEXT, 10, "Segoe UI Semibold", ANCHOR_LEFT_UPPER);
+
+   // hesap
+   PSection("s_acc", x, y + 80, "HESAP");
+   PRow("bal", x, y + 104, "Bakiye");
+   PRow("eq",  x, y + 125, "Varl{i}k");
+   PRow("fm",  x, y + 146, "Serbest teminat");
+   PRow("ml",  x, y + 167, "Marjin seviyesi");
+   PRow("lev", x, y + 188, "Kald{i}ra{c}");
+
+   // islemler
+   PSection("s_trd", x, y + 216, "{I}{S}LEMLER");
+   PRow("pos", x, y + 240, "A{c}{i}k pozisyon");
+   g_slots = (int)MathMin(12, MathMax(1, InpMaxPositions));
+   int gap = 4;
+   int sw  = (PNL_W - 28 - gap * (g_slots - 1)) / g_slots;
+   for(int i = 0; i < g_slots; i++)
+      PRect("slot" + IntegerToString(i), x + 14 + i * (sw + gap), y + 262, sw, 6, CLR_SLOT, CLR_SLOT);
+   PRow("flt", x, y + 276, "Anl{i}k K/Z");
+   PRow("day", x, y + 297, "Bug{u}n kapanan K/Z");
+   PRow("cnt", x, y + 318, "Bug{u}n i{s}lem / kazan{c}");
+
+   // piyasa
+   PSection("s_mkt", x, y + 346, "P{I}YASA");
+   PRow("sym", x, y + 370, "Sembol");
+   PRow("prc", x, y + 391, "Fiyat");
+   PRow("spr", x, y + 412, "Spread");
+   PRow("trd", x, y + 433, "Trend (EMA " + IntegerToString(InpEMAPeriod) + ")");
+
+   // dugmeler
+   int bw = (PNL_W - 28 - 8) / 2;
+   PButton("btnPause", x + 14,          y + 460, bw, 28, "DURDUR", CLR_ORANGE, clrBlack);
+   PButton("btnClose", x + 14 + bw + 8, y + 460, bw, 28, TR("HEPS{I}N{I} KAPAT"), CLR_RED, clrWhite);
+
+   g_panelOn = true;
+   UpdatePanel();
+}
+
+string Money(double v, bool sign)
+{
+   string s = DoubleToString(MathAbs(v), 2) + " $";
+   if(v < 0.0)       return "-" + s;
+   if(sign && v > 0) return "+" + s;
+   return s;
+}
+
+void UpdatePanel()
+{
+   if(!g_panelOn) return;
+
+   int    count = 0;
+   double floating = 0.0;
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(t == 0 || !IsOurs()) continue;
+      count++;
+      floating += PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
+   }
+   double bal  = AccountInfoDouble(ACCOUNT_BALANCE);
+   double eq   = AccountInfoDouble(ACCOUNT_EQUITY);
+   double ml   = AccountInfoDouble(ACCOUNT_MARGIN_LEVEL);
+   double bid  = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double ask  = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double dayPL = TodayClosedPL();
+   int    maxPos = g_hedging ? InpMaxPositions : 1;
+
+   // durum
+   string st = g_userPaused ? TR("Durduruldu (yeni i{s}lem yok)") : TR(g_status);
+   color  sc = g_userPaused ? CLR_ORANGE : g_statusClr;
+   PSetText("dot", ShortToString(0x25CF), sc);
+   PSetText("status", st, sc);
+
+   // hesap
+   PSetText("bal_v", Money(bal, false), CLR_TEXT);
+   PSetText("eq_v",  Money(eq, false), eq >= bal ? CLR_GREEN : CLR_RED);
+   PSetText("fm_v",  Money(AccountInfoDouble(ACCOUNT_MARGIN_FREE), false), CLR_TEXT);
+   if(AccountInfoDouble(ACCOUNT_MARGIN) > 0.0)
+      PSetText("ml_v", "%" + DoubleToString(ml, 0),
+               ml >= InpMinMarginLevel ? CLR_GREEN : (ml >= 150.0 ? CLR_ORANGE : CLR_RED));
+   else
+      PSetText("ml_v", "-", CLR_MUTED);
+   PSetText("lev_v", "1:" + IntegerToString(AccountInfoInteger(ACCOUNT_LEVERAGE)), CLR_TEXT);
+
+   // islemler
+   PSetText("pos_v", IntegerToString(count) + " / " + IntegerToString(maxPos), count > 0 ? CLR_BLUE : CLR_TEXT);
+   for(int i = 0; i < g_slots; i++)
+   {
+      color c = CLR_SLOT;
+      if(i < count) c = (floating >= 0.0) ? CLR_GREEN : CLR_RED;
+      ObjectSetInteger(0, PNL + "slot" + IntegerToString(i), OBJPROP_BGCOLOR, c);
+      ObjectSetInteger(0, PNL + "slot" + IntegerToString(i), OBJPROP_COLOR, c);
+   }
+   PSetText("flt_v", Money(floating, true), floating > 0 ? CLR_GREEN : (floating < 0 ? CLR_RED : CLR_TEXT));
+   PSetText("day_v", Money(dayPL, true), dayPL > 0 ? CLR_GREEN : (dayPL < 0 ? CLR_RED : CLR_TEXT));
+   string wr = (g_todayTrades > 0) ? ("%" + DoubleToString(100.0 * g_todayWins / g_todayTrades, 0)) : "-";
+   PSetText("cnt_v", IntegerToString(g_todayTrades) + "  |  " + wr, CLR_TEXT);
+
+   // piyasa
+   PSetText("sym_v", _Symbol, CLR_TEXT);
+   PSetText("prc_v", DoubleToString(bid, _Digits), CLR_TEXT);
+   double spr = ask - bid;
+   PSetText("spr_v", DoubleToString(spr, _Digits),
+            spr > InpMaxSpreadPrice * DistScale(bid) ? CLR_RED : CLR_TEXT);
+   if(!InpUseTrend)
+      PSetText("trd_v", TR("Kapal{i}"), CLR_MUTED);
+   else
+   {
+      int tr = TrendDir(bid);
+      if(tr > 0)      PSetText("trd_v", ShortToString(0x25B2) + TR(" YUKARI"), CLR_GREEN);
+      else if(tr < 0) PSetText("trd_v", ShortToString(0x25BC) + TR(" A{S}A{G}I"), CLR_RED);
+      else            PSetText("trd_v", TR("YATAY"), CLR_MUTED);
+   }
+
+   // durdur / baslat dugmesi
+   string bn = PNL + "btnPause";
+   ObjectSetString(0, bn, OBJPROP_TEXT, g_userPaused ? TR("BA{S}LAT") : "DURDUR");
+   ObjectSetInteger(0, bn, OBJPROP_BGCOLOR, g_userPaused ? CLR_GREEN : CLR_ORANGE);
+   ObjectSetInteger(0, bn, OBJPROP_BORDER_COLOR, g_userPaused ? CLR_GREEN : CLR_ORANGE);
+
+   ChartRedraw(0);
+}
+
+void OnChartEvent(const int id, const long &lparam, const double &dparam, const string &sparam)
+{
+   if(id != CHARTEVENT_OBJECT_CLICK) return;
+   if(sparam == PNL + "btnPause")
+   {
+      g_userPaused = !g_userPaused;
+      ObjectSetInteger(0, sparam, OBJPROP_STATE, false);
+      Print(g_userPaused ? "Kullanici: yeni islemler durduruldu" : "Kullanici: yeni islemler baslatildi");
+      UpdatePanel();
+   }
+   else if(sparam == PNL + "btnClose")
+   {
+      ObjectSetInteger(0, sparam, OBJPROP_STATE, false);
+      bool yes = true;
+      if(MQLInfoInteger(MQL_TESTER) == 0)
+         yes = (MessageBox(TR("Bu EA'n{i}n t{u}m a{c}{i}k pozisyonlar{i} kapat{i}ls{i}n m{i}?"),
+                           "BTC Breakout Scalper", MB_YESNO | MB_ICONQUESTION) == IDYES);
+      if(yes)
+      {
+         CloseAll();
+         Print("Kullanici: tum pozisyonlar kapatildi");
+      }
+      UpdatePanel();
+   }
 }
 
 //+------------------------------------------------------------------+
@@ -322,25 +654,26 @@ void TryEntry(double bid, double ask, long nowMs)
 {
    bool tester = (MQLInfoInteger(MQL_TESTER) != 0);
    if(!tester && (!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)))
-   { g_status = "AutoTrading (Algo Trading) kapali"; return; }
+   { SetStatus("Algo Trading kapal{i}", CLR_RED); return; }
 
    long tradeMode = SymbolInfoInteger(_Symbol, SYMBOL_TRADE_MODE);
    if(tradeMode == SYMBOL_TRADE_MODE_DISABLED || tradeMode == SYMBOL_TRADE_MODE_CLOSEONLY)
-   { g_status = "Sembolde islem kapali"; return; }
+   { SetStatus("Sembolde i{s}lem kapal{i}", CLR_RED); return; }
 
    datetime now = TimeCurrent();
+   if(g_userPaused) return;
    if(now < g_errorUntil) return;
-   if(now < g_pauseUntil) { g_status = "Paused (loss cooldown)..."; return; }
+   if(now < g_pauseUntil) { SetStatus("Zarar sonras{i} bekleme", CLR_ORANGE); return; }
    if(!DailyLimitsOk()) return;
 
    double sc = DistScale(bid);
-   if(ask - bid > InpMaxSpreadPrice * sc) { g_status = "Scanning... (spread yuksek)"; return; }
+   if(ask - bid > InpMaxSpreadPrice * sc) { SetStatus("Spread y{u}ksek, bekleniyor", CLR_ORANGE); return; }
 
    double hi, lo;
-   if(!WindowHiLo(nowMs, hi, lo)) { g_status = "Scanning..."; return; }
-   if(hi - lo < InpMinRangePrice * sc) { g_status = "Scanning..."; return; }
+   if(!WindowHiLo(nowMs, hi, lo)) { SetStatus("Piyasa taran{i}yor", CLR_MUTED); return; }
+   if(hi - lo < InpMinRangePrice * sc) { SetStatus("Piyasa taran{i}yor", CLR_MUTED); return; }
 
-   g_status = "Checking for breakouts...";
+   SetStatus("K{i}r{i}l{i}m bekleniyor", CLR_YELLOW);
    bool brkUp   = (bid > hi + InpBreakoutPrice * sc);
    bool brkDown = (bid < lo - InpBreakoutPrice * sc);
    if(!brkUp && !brkDown) return;
@@ -370,10 +703,10 @@ void TryEntry(double bid, double ask, long nowMs)
       if(t == 0 || !IsOurs()) continue;
       count++;
       if(MathAbs(PositionGetDouble(POSITION_PRICE_OPEN) - price) < InpMinGapPrice * sc)
-      { g_status = "Running..."; return; }
+      { SetStatus("Pozisyonlar a{c}{i}k", CLR_GREEN); return; }
    }
-   if(count >= maxPos) { g_status = "Running..."; return; }
-   if(now - g_lastOpen < InpCooldownSec) { g_status = "Running..."; return; }
+   if(count >= maxPos) { SetStatus("Pozisyonlar a{c}{i}k", CLR_GREEN); return; }
+   if(now - g_lastOpen < InpCooldownSec) { SetStatus("Pozisyonlar a{c}{i}k", CLR_GREEN); return; }
 
    // lot + marjin
    double lot = CalcLot();
@@ -381,12 +714,12 @@ void TryEntry(double bid, double ask, long nowMs)
    ENUM_ORDER_TYPE otype = isBuy ? ORDER_TYPE_BUY : ORDER_TYPE_SELL;
    double needMargin = 0.0;
    if(!OrderCalcMargin(otype, _Symbol, lot, price, needMargin) || needMargin <= 0.0)
-   { g_status = "Marjin hesaplanamadi"; return; }
+   { SetStatus("Marjin hesaplanamad{i}", CLR_RED); return; }
    double equity    = AccountInfoDouble(ACCOUNT_EQUITY);
    double usedAfter = AccountInfoDouble(ACCOUNT_MARGIN) + needMargin;
-   if(needMargin >= AccountInfoDouble(ACCOUNT_MARGIN_FREE)) { g_status = "Yetersiz marjin"; return; }
+   if(needMargin >= AccountInfoDouble(ACCOUNT_MARGIN_FREE)) { SetStatus("Yetersiz marjin", CLR_ORANGE); return; }
    if(InpMinMarginLevel > 0.0 && equity / usedAfter * 100.0 < InpMinMarginLevel)
-   { g_status = "Marjin seviyesi limiti"; return; }
+   { SetStatus("Marjin seviyesi limiti", CLR_ORANGE); return; }
 
    // SL / TP - kapanis fiyatina (buy: bid, sell: ask) gore stops level kontrolu
    double minDist = StopsDistance();
@@ -403,53 +736,26 @@ void TryEntry(double bid, double ask, long nowMs)
    {
       tp = NormalizePrice(MathMin(price - tpDist, ask - minDist));
       if(slDist > 0.0) sl = NormalizePrice(MathMax(price + slDist, ask + minDist));
-      if(tp <= 0.0) { g_status = "TP gecersiz"; return; }
+      if(tp <= 0.0) { SetStatus("TP ge{c}ersiz", CLR_RED); return; }
    }
 
-   g_status = "Found entry...";
+   SetStatus("Giri{s} bulundu!", CLR_GREEN);
    bool ok = isBuy ? trade.Buy(lot, _Symbol, price, sl, tp, InpComment)
                    : trade.Sell(lot, _Symbol, price, sl, tp, InpComment);
    uint rc = trade.ResultRetcode();
    if(ok && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_PLACED || rc == TRADE_RETCODE_DONE_PARTIAL))
    {
       g_lastOpen = now;
-      g_status   = "Running...";
+      SetStatus("Pozisyonlar a{c}{i}k", CLR_GREEN);
    }
    else
    {
       Print("Emir hatasi: ", rc, " ", trade.ResultRetcodeDescription(),
             " | lot=", DoubleToString(lot, 2), " fiyat=", DoubleToString(price, _Digits),
             " sl=", DoubleToString(sl, _Digits), " tp=", DoubleToString(tp, _Digits));
-      g_status     = "Emir hatasi " + IntegerToString((int)rc);
+      SetStatus("Emir hatas{i} " + IntegerToString((int)rc), CLR_RED);
       g_errorUntil = now + 10;
    }
-}
-
-//+------------------------------------------------------------------+
-//| Grafik durumu                                                      |
-//+------------------------------------------------------------------+
-void ShowStatus()
-{
-   if(MQLInfoInteger(MQL_TESTER) != 0 && MQLInfoInteger(MQL_VISUAL_MODE) == 0) return;
-   int    count    = 0;
-   double floating = 0.0;
-   for(int i = PositionsTotal() - 1; i >= 0; i--)
-   {
-      ulong t = PositionGetTicket(i);
-      if(t == 0 || !IsOurs()) continue;
-      count++;
-      floating += PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
-   }
-   string txt = "BTC Breakout Scalper v1.10\n";
-   txt += "Bot: " + g_status + "\n";
-   txt += "Leverage: 1:" + IntegerToString(AccountInfoInteger(ACCOUNT_LEVERAGE)) + "\n";
-   txt += "Balance: " + DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2)
-        + "   Equity: " + DoubleToString(AccountInfoDouble(ACCOUNT_EQUITY), 2)
-        + "   Free margin: " + DoubleToString(AccountInfoDouble(ACCOUNT_MARGIN_FREE), 2) + "\n";
-   txt += "Positions: " + IntegerToString(count) + " / " + IntegerToString(g_hedging ? InpMaxPositions : 1)
-        + "   Floating: " + DoubleToString(floating, 2) + "\n";
-   txt += "Today closed P/L: " + DoubleToString(TodayClosedPL(), 2);
-   Comment(txt);
 }
 
 //+------------------------------------------------------------------+
@@ -499,6 +805,12 @@ int OnInit()
 
    Print("BTC_Breakout_Scalper basladi. Sembol=", _Symbol, " kaldirac=1:", AccountInfoInteger(ACCOUNT_LEVERAGE),
          " hedging=", (g_hedging ? "evet" : "hayir"), " olcek=", DoubleToString(DistScale(SymbolInfoDouble(_Symbol, SYMBOL_BID)), 4));
+   bool showPanel = InpShowPanel && (MQLInfoInteger(MQL_TESTER) == 0 || MQLInfoInteger(MQL_VISUAL_MODE) != 0);
+   if(showPanel)
+   {
+      if(InpStyleChart) StyleChart();
+      BuildPanel();
+   }
    EventSetTimer(1);
    return INIT_SUCCEEDED;
 }
@@ -507,12 +819,14 @@ void OnDeinit(const int reason)
 {
    EventKillTimer();
    if(g_emaHandle != INVALID_HANDLE) IndicatorRelease(g_emaHandle);
+   ObjectsDeleteAll(0, PNL);
    Comment("");
+   ChartRedraw(0);
 }
 
 void OnTimer()
 {
-   ShowStatus();
+   UpdatePanel();
 }
 
 void OnTick()

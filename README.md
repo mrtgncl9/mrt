@@ -164,6 +164,12 @@ cok islemli scalper'in tekrari.
 - `InpDirection = Sadece BUY` videodaki davranisin birebir aynisidir.
 - Grafikte durum: Scanning / Checking for breakouts / Found entry / Running.
 
+**v1.20 (panel):** grafikte koyu temali panel - durum (renkli),
+bakiye/varlik/teminat/marjin seviyesi/kaldirac, acik pozisyon slotlari,
+anlik ve gunluk K/Z, gunluk islem sayisi ve kazanma orani, spread, EMA
+trendi; DURDUR/BASLAT ve HEPSINI KAPAT dugmeleri. `InpShowPanel`,
+`InpPanelX/Y`, `InpStyleChart` ile ayarlanir.
+
 **v1.10 (hata duzeltmeleri):** eski MT5 build'lerinde hata veren
 `input group` / `ArrayRemove` / `#property strict` kaldirildi; mesafeler
 fiyata gore otomatik olceklenir (`InpAutoScale`, BTC disi grafikte
