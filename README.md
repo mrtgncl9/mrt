@@ -168,6 +168,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 3 | `Experts/BTC_03_M1_Trend_Scalper.mq5` | M1 hizli bot (gunde ~9 islem), H1 trend yonunde; DUSUK spread ister |
 | **4** | `Experts/BTC_04_Akilli_Bot.mq5` | **ONERILEN.** M15 trend botu (gunde ~1.2 islem), normal spread'de (~18-36 $) de testte karli; her grafige takilir |
 | 5 | `Experts/BTC_05_Hizli_Bot.mq5` | Surekli islem (gunde ~100+, hic bosta kalmaz). Istek uzerine yapildi; testte ZARAR eder, sadece demo |
+| 6 | `Experts/BTC_06_Stopsuz_Hedge.mq5` | Stopsuz 1 alis + 1 satis, sadece karla kapanir. Bakiye artar ama VARLIK spread+swap kadar erir; sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -445,3 +446,26 @@ kaybetti; sadece satis tersi. Hedge en kotusu: iki kat spread oder, iki
 taraf birbirini goturur. Bot 5'te tek yonun daha az kaybetmesi daha
 iyi oldugundan degil, yarisi kadar islem acip yarisi kadar spread
 odedigindendir. Videodaki "hep alis" en cok kaybeden moddur.
+
+## 6 - BTC Stopsuz Hedge ("hep karla kapansin" istegi)
+
+`Experts/BTC_06_Stopsuz_Hedge.mq5` — her zaman 1 alis + 1 satis (0.01)
+acik tutar, stop yok, her pozisyonda sadece TP (`InpTPPrice` 300 $ fiyat
+= +3 $). TP olunca ayni yonde yenisi acilir. Hedge hesap ister. Grid /
+ek pozisyon yok. Panel bakiye ile birlikte VARLIK, acik pozisyon K/Z ve
+"gercek sonuc" (varlik - ilk kurulumdaki varlik) gosterir.
+
+**Test** (`Tools/research/tponly.py`, `tponly2.py`; 1m veri, 2022-2026
+her ay basindan 56 baslangic, 124.82 $, spread %0.013, gunluk swap %0.03):
+
+| Mod | TP | 90 gunde kapanan islem | Bakiye artisi | VARLIK 90. gun (medyan) | Baslangicin ustunde | Batan |
+|---|---|---|---|---|---|---|
+| 1 alis + 1 satis (SURUM 6) | 300 $ | 73 (hepsi karli) | +180 $ | 89 $ | %2 | %0 |
+| 1 alis + 1 satis | 1000 $ | 22 (hepsi karli) | +182 $ | 93 $ | %2 | %0 |
+| Grid (1000 $ adimla ek pozisyon) | 300 $ | 70 (hepsi karli) | +192 $ | 0 $ | %9 | %91 |
+
+Kapanan her islem karli ve bakiye artar, ama fiyat bir yone gidince
+ters taraftaki pozisyon acik zarar biriktirir: alis ile satis
+birbirini dengeler, varlik yerinde sayar ve spread + swap kadar erir.
+Swap'siz hesapta varlik medyani ~118-124 $ (yine hafif zarar). Zarar
+gizlenir, kaybolmaz. Grid'li versiyon 90 gunde %84-91 oraninda batti.
