@@ -469,3 +469,19 @@ ters taraftaki pozisyon acik zarar biriktirir: alis ile satis
 birbirini dengeler, varlik yerinde sayar ve spread + swap kadar erir.
 Swap'siz hesapta varlik medyani ~118-124 $ (yine hafif zarar). Zarar
 gizlenir, kaybolmaz. Grid'li versiyon 90 gunde %84-91 oraninda batti.
+
+## "Hizli hareket gelince o yone gir, kar al cik" testi (`Tools/research/burst.py`)
+
+1 saniyelik veri (30 gun; son L sn'de D $ hareket -> o yone gir, TP/SL $,
+en fazla H sn) 256 ayar ve 1 dakikalik veri (2022-2026; son k mumda
+m x ATR hareket -> o yone gir, TP/SL ATR, H1 trend filtreli/filtresiz)
+216 ayar, spread %0.0136 (47 000 $'da 6.4 $):
+
+- 1 sn: egitimde karli 0/256. TP = SL iken kazanma orani %49-51: hizli
+  hareketten sonraki hareket yazi-tura; spread ile zarar.
+- 1 dk: egitimde karli 0/216 (en iyi PF 0.76).
+
+Lot buyutmek kazanma oranini degistirmez, zarari carpar: en iyi 1 sn
+ayari 0.01 lotla son 15 gunde -68 $; 0.10 lotla -680 $ olurdu.
+Trend takibi M15/H1 olceginde ve kazananlari kosturunca ise yariyor
+(bot 4); saniyeler olceginde ve kucuk TP ile yaramiyor.
