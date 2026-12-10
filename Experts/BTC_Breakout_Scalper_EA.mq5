@@ -307,7 +307,7 @@ void TryEntry(const MqlTick &tick)
       if(trend >= 0) allowSell = false;
    }
 
-   ENUM_ORDER_TYPE type;
+   ENUM_ORDER_TYPE type = ORDER_TYPE_BUY;
    if(brkUp && allowBuy)         type = ORDER_TYPE_BUY;
    else if(brkDown && allowSell) type = ORDER_TYPE_SELL;
    else return;

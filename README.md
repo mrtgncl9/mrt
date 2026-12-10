@@ -168,3 +168,28 @@ cok islemli scalper'in tekrari.
 Yuksek kaldirac sadece marjini kucultur; 50 $ hesapta 0.10 lot BTC ile
 6 pozisyon acikken ~80 $'lik dusus hesabi siler. Hedging hesap gerekir.
 Once demoda ve "Every tick based on real ticks" backtest ile deneyin.
+
+### Test sonucu (gercek BTC verisi, 10 Kas - 9 Ara 2026)
+
+MT5 Strategy Tester bulut ortaminda calismadigi icin (terminalin kopya
+korumasi sanal makinede acilmayi reddediyor), EA mantigi
+`Tools/btc_breakout_sim.py` ile Binance'in 1 saniyelik BTCUSDT verisinde
+(2.592.000 saniye) birebir simule edildi: alis ask'tan, TP/SL bid'den,
+spread 15 $, 50 $ bakiye, 1:2000, %50 stop-out.
+
+| Senaryo | Son bakiye | Islem | Kazanma % | Max DD |
+|---|---|---|---|---|
+| Videodaki gibi (sadece BUY, 0.10) | 2.14 $ | 17 | 29 | %96 |
+| Varsayilan (Auto + EMA, 0.10) | 2.61 $ | 54 | 48 | %95 |
+| Auto, 0.02 lot | 0.07 $ (bitti) | 294 | 53 | %100 |
+| Auto, 0.10, spread 8 $ | 0.56 $ (bitti) | 61 | 51 | %99 |
+
+Hesap her senaryoda 2-3 gun icinde bitiyor. `Tools/btc_breakout_grid.py`
+ile 48 ayar kombinasyonu (TP 20/35/80, SL 60/150, pencere 20/120 sn,
+Auto/BUY, spread 5/15 $) ilk 15 gun / son 15 gun ayri test edildi:
+**48'in 48'i de iki donemde de zararda.** Islem basina ortalama kazanc
+spread'den kucuk; yani stratejinin bir avantaji yok, bol islem sadece
+spread odemek demek. Gercek parayla kullanmayin.
+
+Tekrar calistirmak icin: `python3 Tools/btc_breakout_sim.py "veri/*.zip" '{"test":{}}' .`
+(veri: data.binance.vision -> spot/daily/klines/BTCUSDT/1s).
