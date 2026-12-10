@@ -206,3 +206,44 @@ spread odemek demek. Gercek parayla kullanmayin.
 
 Tekrar calistirmak icin: `python3 Tools/btc_breakout_sim.py "veri/*.zip" '{"test":{}}' .`
 (veri: data.binance.vision -> spot/daily/klines/BTCUSDT/1s).
+
+## BTC Trend Breakout EA (test edilmis strateji)
+
+`Experts/BTC_Trend_Breakout_EA.mq5` — "kazanan bot" arastirmasinin
+sonucu. Scalper'lar spread yuzunden kaybettigi icin daha seyrek ama
+buyuk hareketleri yakalayan bir trend takipcisi.
+
+**Kural (H1, kapanmis mum):** kapanis Bollinger(50, 2.5) ust bandinin
+ustundeyse BUY, alt bandinin altindaysa SELL. Stop = 1.5 x ATR(14).
+TP yok; kapanis orta bandin (SMA50) karsi tarafina gecince cikis. Tek
+pozisyon, lot = bakiye x `InpRiskPct` / stop riski (varsayilan %1).
+Panelde durum, pozisyon, bantlar, ATR, gunluk/toplam K/Z; DURDUR ve
+POZISYONU KAPAT dugmeleri; bant seviyeleri grafikte cizilir.
+
+**Nasil secildi** (`Tools/research/`): Binance 1m BTCUSDT, Ocak 2022 -
+Kasim 2026. 4 strateji ailesinde (Donchian, EMA kesisimi, RSI2 ortalamaya
+donus, Bollinger kirilimi) 540 ayar; spread %0.02 + gunluk %0.03 tutma
+maliyeti. Ayarlar sadece egitim doneminde secildi, sonra hic gormedigi
+donemlerde sinandi. MT5'in iBands/iATR hesabiyla:
+
+| Donem | Islem | Kazanma % | PF | Toplam R | Max DD (R) |
+|---|---|---|---|---|---|
+| Egitim 2022-01 - 2024-06 | 359 | 26 | 1.75 | +190 | 29 |
+| Dogrulama 2024-07 - 2025-08 | 177 | 23 | 1.13 | +17.5 | 37.5 |
+| Son sinav 2025-09 - 2026-11 | 174 | 21 | 1.51 | +68 | 23 |
+
+Kontroller: rastgele giris sinyalleri PF ~1.0 verir (motorda gelecege
+bakma yok); komsu ayarlarin neredeyse tamami uc donemde de karli; spread
+4 kat, swap 3 kat artirilinca hala karli; 2022-2026 her yil karli.
+
+Dolar simulasyonu (min lot 0.01, %1 risk): 1000 $ 2022 basinda baslasa
+~8 800 $, max dusus %33; 2026 basinda baslasa ~1 260 $, max dusus %16.
+**156 $ gibi kucuk bakiyede** min lot (0.01) zorunlu riski ~%4'e cikarir;
+simulasyonda %40-65 dusus goruldu. En az ~500 $ onerilir.
+
+![Bakiye egrisi](docs/trend_equity.png)
+
+**Gercekci beklenti:** islemlerin ~%75'i kucuk zararla kapanir, kar az
+sayidaki buyuk trendden gelir; ust uste 10-15 zarar normaldir. Haftada
+~3 islem. Gecmis sonuc gelecegi garanti etmez - once demoda en az birkac
+hafta calistirin.
