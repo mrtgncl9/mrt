@@ -167,6 +167,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 2 | `Experts/BTC_02_Trend_Breakout_H1.mq5` | Test edilmis H1 trend kirilim botu (haftada ~3 islem) |
 | 3 | `Experts/BTC_03_M1_Trend_Scalper.mq5` | M1 hizli bot (gunde ~9 islem), H1 trend yonunde; DUSUK spread ister |
 | **4** | `Experts/BTC_04_Akilli_Bot.mq5` | **ONERILEN.** M15 trend botu (gunde ~1.2 islem), normal spread'de (~18-36 $) de testte karli; her grafige takilir |
+| 5 | `Experts/BTC_05_Hizli_Bot.mq5` | Surekli islem (gunde ~100+, hic bosta kalmaz). Istek uzerine yapildi; testte ZARAR eder, sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -397,3 +398,23 @@ bakiye cok daha rahat calisir.
 **Beklenti:** islemlerin ~%70'i kucuk zararla kapanir, kar az sayidaki
 buyuk trendden gelir; ust uste 8-12 zarar normaldir. Gecmis sonuc
 gelecegi garanti etmez.
+
+## 5 - BTC Hizli Bot (istek uzerine, testte zarar)
+
+`Experts/BTC_05_Hizli_Bot.mq5` — "cok islem, en fazla 5 dk islemsiz, iki
+yon" istegi icin. Pozisyon yoksa her M1 mumunda kapanmis H1 mumunun
+EMA(50)'ye gore yonunde hemen girer; stop 2 x ATR(M1), iz suren stop
+3 x ATR; H1 yonu donunce kapatir ve ters yone gecer. Gunde ~100-110
+islem, bot neredeyse hep pozisyondadir. Sabit lot (`InpLot` 0.01),
+gunluk zarar limiti (`InpDailyLossPct` %10, gun basi bakiyeye gore;
+asilinca o gun yeni islem yok) ve spread limiti (`InpMaxCostPct` %0.015).
+
+**Test** (`Tools/research/hfsearch.py`, `hfsearch2.py`): surekli islem
+acan 729 ayar (6 yon filtresi, stop/TP/sure/iz kombinasyonlari, 3 maliyet)
+denendi. **Hicbiri %0.013 maliyette (Exness demoda gorulen 6.4 $ spread)
+egitim doneminde karli degil.** En az kaybeden bu ayar: PF egitim 0.91,
+dogrulama 0.97, son donem 0.92. 0.01 lotla 2026'da ortalama gunluk
+sonuc yaklasik -0.05 $ ile -0.16 $ arasi ama cok dalgali (bazi
+baslangiclarda hesap 1 gunde yariya indi). %0.010'da yaklasik basa bas,
+%0.020'de gunde ~6 $ zarar. Gunluk zarar limiti testte yoktu; sadece
+koruma icindir. Bol islem = bol spread odemek; kazanan bot 4'tur.
