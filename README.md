@@ -145,3 +145,26 @@ this is still not a "safe" strategy in an absolute sense — a fast enough
 move against an open basket can still lose more than intended between
 ticks. Backtest with "every tick based on real ticks" and forward-test
 on demo before risking real funds.
+
+## BTC Breakout Scalper EA
+
+`Experts/BTC_Breakout_Scalper_EA.mq5` — referans videodaki (BTCUSD,
+0.10 lot, ayni anda 3-6 BUY pozisyonu, her biri ~+3.5 $ TP ile kapanan)
+cok islemli scalper'in tekrari.
+
+- Son `InpLookbackSec` (20) saniyenin tick tepesi/dibi `InpBreakoutPrice`
+  kadar kirilinca giris; EMA(50, M1) trend filtresi yonunde.
+- Ayni anda en fazla `InpMaxPositions` (6) pozisyon, girisler arasi en
+  az `InpMinGapPrice` (2 $), islemler arasi `InpCooldownSec` (3 sn).
+- Her pozisyonda sabit TP `InpTPPrice` (35 $ fiyat = 0.10 lotta ~3.5 $)
+  ve guvenlik SL `InpSLPrice` (60 $ fiyat).
+- Sepet stopu: toplam floating zarar bakiyenin `InpBasketMaxLossPct`
+  (%30) seviyesine gelirse hepsi kapanir; marjin seviyesi
+  `InpMinMarginLevel` (%300) altina dusecekse yeni islem acilmaz.
+- `InpDirection = Sadece BUY` videodaki davranisin birebir aynisidir.
+- Grafikte durum: Scanning / Checking for breakouts / Found entry / Running.
+
+**Kaldirac (1:2000) broker'da hesap acilirken secilir, EA degistiremez.**
+Yuksek kaldirac sadece marjini kucultur; 50 $ hesapta 0.10 lot BTC ile
+6 pozisyon acikken ~80 $'lik dusus hesabi siler. Hedging hesap gerekir.
+Once demoda ve "Every tick based on real ticks" backtest ile deneyin.
