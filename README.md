@@ -166,6 +166,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 1 | `Experts/BTC_01_Breakout_Scalper.mq5` | Videodaki cok islemli tick scalper + panel. Testte ZARAR etti; tick kirilim hatasi yuzunden neredeyse hic islem acmaz - KULLANMAYIN |
 | 2 | `Experts/BTC_02_Trend_Breakout_H1.mq5` | Test edilmis H1 trend kirilim botu (haftada ~3 islem) |
 | 3 | `Experts/BTC_03_M1_Trend_Scalper.mq5` | M1 hizli bot (gunde ~9 islem), H1 trend yonunde; DUSUK spread ister |
+| **4** | `Experts/BTC_04_Akilli_Bot.mq5` | **ONERILEN.** M15 trend botu (gunde ~1.2 islem), normal spread'de (~18-36 $) de testte karli; her grafige takilir |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -347,3 +348,52 @@ Dolar simulasyonu (156 $, %1 risk, min lot 0.01, spread %0.01):
 364 $ (dusus %80), 2025-09 -> 548 $ (%45), 2026 basi -> 146 $ (%64).
 Uzun zarar serileri normaldir. H1 trend botu maliyete cok daha
 dayaniklidir (%0.08'e kadar karli) ve daha az dalgalanir.
+
+## 4 - BTC Akilli Bot (ONERILEN)
+
+`Experts/BTC_04_Akilli_Bot.mq5` — 1 ile 3 arasindaki botlarin dersleriyle
+yapildi: M1 cok spread'e duyarli, H1 cok seyrek. Arada M15'te normal
+(yuksek) spread'e dayanikli ve her gun islem acan bir trend botu.
+
+**Kural:** yon kapanmis H1 mumundan: H1 kapanis EMA(50) ustundeyse
+sadece BUY, altindaysa sadece SELL. M15 kapanisi onceki 40 M15 mumunun
+en yuksegini gecerse BUY (trend asagiyken en dusugun altina inerse
+SELL). Ilk stop 3 x ATR(M15, 14), sonra girisden beri en iyi M15
+kapanisinin 6 x ATR gerisinden iz suren stop. TP yok, tek pozisyon,
+ters sinyalde kapanir. Bot M15 ve H1 verisini kendisi okur; M1 dahil
+her grafige takilabilir. Spread + komisyon fiyatin %0.06'sini (~36 $)
+asarsa giris yapmaz (`InpMaxCostPct`, 0 = sinirsiz).
+
+**Nasil secildi** (`Tools/research/mtfsearch.py`, `mtfrobust.py`,
+`mtfcheck.py`): M5/M15/M30'da 4 aile (Donchian, Bollinger kirilimi,
+trend yonunde geri cekilme, EMA kesisimi), 3 maliyet seviyesi, 2160 test;
+sonra Donchian ailesinde 240 ayarlik ince arama. M5'te %0.02 ve ustu
+maliyette hicbir ayar karli degil. M15 + H1 EMA filtresinde 60 ayarin
+54'u %0.03 maliyette uc donemde de karli (genis bir plato); bot bu
+platonun ortasindaki ayari kullanir.
+
+Maliyet %0.03 (~18 $ spread) ile:
+
+| Donem | Islem | Kazanma % | PF | Toplam R | Max DD (R) |
+|---|---|---|---|---|---|
+| Egitim 2022-01 - 2024-06 | 1055 | 29 | 1.14 | +96 | 64 |
+| Dogrulama 2024-07 - 2025-08 | 538 | 32 | 1.23 | +73 | 26 |
+| Son sinav 2025-09 - 2026-11 | 570 | 29 | 1.14 | +50 | 30 |
+
+Yillar: 2022 PF 1.12, 2023 1.15, 2024 1.26, 2025 1.08, 2026 1.22 (hepsi
+karli). Maliyet stresi (tum donem PF): %0.01 -> 1.22, %0.02 -> 1.19,
+%0.03 -> 1.17, %0.04 -> 1.14, %0.05 -> 1.11, %0.06 -> 1.09, %0.08 -> 1.04.
+Ayni sayida rastgele giris ayni stoplarla PF 0.92 (20 denemenin en iyisi
+1.01) verir; yani kar giris kuralindan geliyor.
+
+**Dolar simulasyonu** (min lot 0.01, %1 risk, min lot riski en fazla %5,
+maliyet %0.03): 156 $ ile 2026 basindan -> 333 $ (max dusus %41),
+2025-09'dan -> 232 $ (%56), 2025 basindan -> 276 $ (%52). 1000 $ ile
+2026 basindan -> 1 375 $ (%23). 156 $'da 0.01 lot zorunlu oldugu icin
+islem basina gercek risk ~%3.6 (medyan stop ~560 $); stop %5'ten
+buyukse o islem atlanir ve panel "Bakiye dusuk" yazar. ~500 $ ve ustu
+bakiye cok daha rahat calisir.
+
+**Beklenti:** islemlerin ~%70'i kucuk zararla kapanir, kar az sayidaki
+buyuk trendden gelir; ust uste 8-12 zarar normaldir. Gecmis sonuc
+gelecegi garanti etmez.
