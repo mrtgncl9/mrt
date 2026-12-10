@@ -418,3 +418,30 @@ sonuc yaklasik -0.05 $ ile -0.16 $ arasi ama cok dalgali (bazi
 baslangiclarda hesap 1 gunde yariya indi). %0.010'da yaklasik basa bas,
 %0.020'de gunde ~6 $ zarar. Gunluk zarar limiti testte yoktu; sadece
 koruma icindir. Bol islem = bol spread odemek; kazanan bot 4'tur.
+
+## Yon testi: cift yon mu, tek yon mu, hedge mi? (`Tools/research/dirtest.py`)
+
+Sabit 0.01 lot, $ cinsinden toplam (maliyet %0.013 = Exness demoda gorulen
+~6.4 $ spread). Hedge = alis ve satis stratejisi ayni anda, ayri pozisyonlar.
+
+**Bot 4 (M15):**
+
+| Mod | 2022-24 | 2024-25 | 2025-26 | Yillar (2022..2026) |
+|---|---|---|---|---|
+| Cift yon + H1 trend filtresi (SURUM 4) | +58 $ | +131 $ | +129 $ | -36 / +136 / +70 / +31 / +117 |
+| Sadece alis + trend | +154 $ | +55 $ | -228 $ | -55 / +174 / +130 / -186 / -81 |
+| Sadece satis + trend | -80 $ | +74 $ | +356 $ | +25 / -37 / -50 / +214 / +198 |
+| Cift yon, filtresiz | -87 $ | -243 $ | +109 $ | |
+| Hedge (alis+satis ayni anda) | -16 $ | -202 $ | +89 $ | |
+
+**Bot 5 (surekli M1):** cift yon -580 / -145 / -73 $; sadece alis -401 / +109 / -381 $;
+sadece satis -167 / -67 / +309 $; videodaki gibi hep alis -959 / +207 / -882 $;
+hedge -1446 / +186 / -464 $. %0.02 maliyette butun modlar her donemde zararda.
+
+Sonuc: en tutarlisi **cift yon + trend filtresi** (botlar 4 ve 5 zaten
+boyle). Tek yon, piyasanin aylarca hangi yone gidecegini dogru tahmin
+etmeye baglidir: sadece alis 2023-24 yukselisinde kazandi, 2025-26'da
+kaybetti; sadece satis tersi. Hedge en kotusu: iki kat spread oder, iki
+taraf birbirini goturur. Bot 5'te tek yonun daha az kaybetmesi daha
+iyi oldugundan degil, yarisi kadar islem acip yarisi kadar spread
+odedigindendir. Videodaki "hep alis" en cok kaybeden moddur.
