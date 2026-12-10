@@ -158,8 +158,9 @@ dosya adindaki v1.2.0 ile aynidir.)
 
 | Dosya | Surum | Ne |
 |---|---|---|
-| `Experts/BTC_Breakout_Scalper_v1.2.0.mq5` | 1.2.0 | Videodaki cok islemli scalper + panel (testte ZARAR etti) |
+| `Experts/BTC_Breakout_Scalper_v1.2.0.mq5` | 1.2.0 | Videodaki cok islemli scalper + panel (testte ZARAR etti; tick kirilim hatasi yuzunden neredeyse hic islem acmaz - KULLANMAYIN) |
 | `Experts/BTC_Trend_Breakout_v1.0.0.mq5` | 1.0.0 | Test edilmis H1 trend kirilim botu |
+| `Experts/BTC_M1_Trend_Scalper_v1.0.0.mq5` | 1.0.0 | M1 hizli bot (gunde ~9 islem), H1 trend yonunde; DUSUK spread ister |
 
 ## BTC Breakout Scalper EA
 
@@ -218,6 +219,13 @@ Auto/BUY, spread 5/15 $) ilk 15 gun / son 15 gun ayri test edildi:
 **48'in 48'i de iki donemde de zararda.** Islem basina ortalama kazanc
 spread'den kucuk; yani stratejinin bir avantaji yok, bol islem sadece
 spread odemek demek. Gercek parayla kullanmayin.
+
+**Neden islem acmiyor:** kirilim olcusu son `InpLookbackSec` saniyenin tick
+tepesine son tick dahil ediliyor; `bid > tepe + InpBreakoutPrice` olmasi icin
+TEK bir tick'in o ana kadarki tepeyi 1 $'dan fazla asmasi gerekir. Exness
+BTC tick'leri genelde 1 $'dan kucuk adimlarla ilerledigi icin bu nadiren olur
+(hata v1.0.0'dan beri vardi; 1 sn'lik mum simulasyonu bunu gostermedi).
+Strateji testte zarar ettigi icin duzeltilmedi; yerine M1 botu yazildi.
 
 Tekrar calistirmak icin: `python3 Tools/btc_breakout_sim.py "veri/*.zip" '{"test":{}}' .`
 (veri: data.binance.vision -> spot/daily/klines/BTCUSDT/1s).
@@ -282,3 +290,55 @@ Riski buyutmek hizi degil, batma olasiligini artirir; %10'un ustunde
 medyan sonuc zarardir. 14 kat bile en iyi durumda dakikalar degil
 aylar surer. (156 $'da %1-2 riskte bile batma sansinin %17 olmasi
 BTC min lotu 0.01 yuzundendir: gercek risk ~%4'tur.)
+
+## BTC M1 Trend Scalper EA (hizli bot)
+
+`Experts/BTC_M1_Trend_Scalper_v1.0.0.mq5` — M1'de calisan, gunde ~9
+islem acan bot. M1 arastirmasinin (`Tools/research/m1search.py`, 1638
+test) en iyi sonucu.
+
+**Kural:** yon H1 trend rejiminden gelir (H1 kapanisi Bollinger(50, 2.5)
+ust bandini kirinca YUKARI, SMA50'nin altina inince biter; alt bant icin
+tersi). YUKARI rejimde M1 kapanisi son 30 M1 mumunun en yuksegini
+gecerse BUY, ASAGI rejimde son 30 mumun en dusugunun altinda kapanirsa
+SELL. Ilk stop 4 x ATR(M1, 14), ardindan girisden beri en iyi M1
+kapanisinin 4 x ATR gerisinden iz suren stop. TP yok, tek pozisyon, ters
+sinyalde kapanir. Rejim YOK iken islem acmaz (panel "H1 trend yok" der).
+
+**Spread korumasi:** spread + komisyon fiyatin `InpMaxCostPct` (%0.010,
+BTC 60 000 $'da ~6 $) degerini asarsa giris yapilmaz ve panel
+"Spread yuksek" yazar. `InpMaxCostPct = 0` sinirsiz yapar (sadece
+demoda denemek icin; asagidaki tabloya gore yuksek spread'de zarar eder).
+Raw/Zero hesapta komisyonu `InpCommissionLot` ile girin.
+
+**Test** (Binance 1m BTCUSDT, sinyal M1 kapanisinda, giris sonraki M1
+acilisinda, stop once kontrol edilir, gunluk %0.03 tutma maliyeti):
+
+| Donem | Gunde islem | Kazanma % | PF | Toplam R | Max DD (R) |
+|---|---|---|---|---|---|
+| Egitim 2022-01 - 2024-06 | 8.5 | 34 | 1.10 | +327 | 78 |
+| Dogrulama 2024-07 - 2025-08 | 9.7 | 35 | 1.06 | +102 | 85 |
+| Son sinav 2025-09 - 2026-11 | 8.8 | 34 | 1.11 | +186 | 69 |
+
+(spread %0.01). Komsu ayarlar (pencere 20-60, stop 3-6 ATR) uc donemde
+de karli; 2022-2026 her yil karli. **Ama kenar cok ince, sonuc tamamen
+spread'e bagli:**
+
+| Toplam maliyet (fiyatin %'si) | ~$ (BTC 60k) | Tum donem PF |
+|---|---|---|
+| %0.005 | 3 $ | 1.19 |
+| %0.010 | 6 $ | 1.09 |
+| %0.013 | 8 $ | 1.04 |
+| %0.015 | 9 $ | 1.00 |
+| %0.020 | 12 $ | 0.93 (zarar) |
+| %0.030 | 18 $ | ~0.79 (hizli zarar) |
+
+%0.02 ve %0.03 spread'de 546 M1 ayarinin hicbiri egitim doneminde bile
+karli degil; yani M1'de "cok islem + kar" sadece dusuk maliyetli hesapta
+mumkun.
+
+Dolar simulasyonu (156 $, %1 risk, min lot 0.01, spread %0.01):
+2022 basindan ~5 500 $, ama max dusus %71. Baslangica gore: 2025 basi ->
+364 $ (dusus %80), 2025-09 -> 548 $ (%45), 2026 basi -> 146 $ (%64).
+Uzun zarar serileri normaldir. H1 trend botu maliyete cok daha
+dayaniklidir (%0.08'e kadar karli) ve daha az dalgalanir.
