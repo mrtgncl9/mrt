@@ -52,3 +52,36 @@ print(f'\nC (bant kirilimi) 1-10 Aralik: {len(Dc)} islem, 0.01 lotta {Dc.usd_001
       ', '.join(f'{k.strftime("%m-%d")}:{v}' for k, v in Dc.groupby(Dc.giris.dt.normalize()).size().items()))
 allt = pd.concat([D.giris, Dc.giris]).sort_values(); g2 = allt.diff().dt.total_seconds() / 3600
 print(f'A+B+C: {len(allt)} islem, bekleme medyan {g2.median():.1f} saat, en uzun {g2.max():.1f} saat; 6-10 Aralik gunde {((allt >= "2026-12-06")).sum() / 5:.1f}')
+
+# D (surum 14 "ultra"): ayni kural, Bollinger(20, 2.0)
+mid2 = pd.Series(c).rolling(20).mean().values; sd2 = pd.Series(c).rolling(20).std(ddof=0).values
+sD = np.where((c > mid2 + 2 * sd2) & (side > 0), 1, np.where((c < mid2 - 2 * sd2) & (side < 0), -1, 0)).astype(np.int64); sD[:start] = 0
+exD = (np.where(c < mid2, 1, 0) + np.where(c > mid2, -1, 0)).astype(np.int64)
+td = run(o, h, l, c, sD, exD, np.nan_to_num(1.5 * A), 0.0, np.nan_to_num(A), 0.0, 0, 0.000136, 0.0)
+Dd = pd.DataFrame([dict(giris=m.index[int(e)], usd_001=ret * o[int(e)] * 0.01) for e, x, p, R, ret in td])
+print(f'\nD (ultra bant) 1-10 Aralik: {len(Dd)} islem, 0.01 lotta {Dd.usd_001.sum():+.2f} $ (0.20 lotta {20 * Dd.usd_001.sum():+.2f} $)')
+allu = pd.concat([D.giris, Dc.giris, Dd.giris]).sort_values(); g3 = allu.diff().dt.total_seconds() / 3600
+tot = D.usd_001.sum() + Dc.usd_001.sum() + Dd.usd_001.sum()
+print(f'A+B+C+D: {len(allu)} islem, bekleme medyan {g3.median():.1f} saat, en uzun {g3.max():.1f} saat; '
+      f'6-10 Aralik gunde {((allu >= "2026-12-06")).sum() / 5:.1f}; 0.01 lotta {tot:+.2f} $, 0.20 lotta {20 * tot:+.2f} $')
+
+# 200 $ hesap, 0.20 lot, YOL BAZLI (her M15 mumunda acik pozisyonlarin en kotu fiyati); her gun 05:00 UTC (08:00 TR) baslangic
+def acct(sets, t0, L=0.20, bal=200.0):
+    T = sorted((int(e), int(x), int(p), o[int(e)], o[int(e)] * (1 + p * (ret + 0.000136))) for S_ in sets for e, x, p, R, ret in S_)
+    i0 = np.searchsorted(m.index, pd.Timestamp(t0)); T = [t for t in T if t[0] >= i0]; op = []; k = 0
+    pl = lambda t, px: L * (t[2] * (px - t[3]) - 0.000136 * t[3])
+    for i in range(i0, len(m)):
+        while k < len(T) and T[k][0] == i: op.append(T[k]); k += 1
+        if not op: continue
+        if min(bal + sum(pl(t, t[4] if i == t[1] else px) for t in op) for px in (l[i], h[i])) <= 0:
+            return 0.0, m.index[i]
+        for t in [t for t in op if t[1] == i]: bal += pl(t, t[4])
+        op = [t for t in op if t[1] != i]
+    return bal + sum(pl(t, c[-1]) for t in op), None
+print('\n200 $, 0.20 lot, baslangic 08:00 TR -> 10 Aralik sonu (yol bazli, mum ici en kotu fiyat):')
+for name, sets in [('surum 13 (A+B+C)', [ta, tb, tc]), ('surum 14 (A+B+C+D)', [ta, tb, tc, td])]:
+    out = []
+    for d in pd.date_range('2026-12-01 05:00', '2026-12-10 05:00', freq='D'):
+        b, dead = acct(sets, d)
+        out.append(f'{d.strftime("%d")}: ' + (f'BATTI {dead.strftime("%d %H:%M")}' if dead is not None else f'{b:.0f} $'))
+    print(f'  {name:20s} ' + ' | '.join(out))

@@ -58,16 +58,18 @@ def sim(d, start, end, minlot=0.2, risk=0.01, reset=False):
     for j in range(len(ei)): starts.setdefault(int(ei[j]), []).append(j)
     sidx = np.array(sorted(starts))
     bal = 200.0; peak = 200.0; mdd = 0.0; openp = []        # (j, lot)
-    dep = 200.0; wd = 0.0; days = 1; blown = win = big = 0; dead = False; ntr = 0
+    dep = 200.0; wd = 0.0; days = 1; blown = win = big = 0; dead = False; ntr = 0; cum = []; streak = mstreak = 0
     def pl(j, lot, px, i):
         return lot * PX * (pos[j] * (px / ep[j] - 1) - COST - HB * (i - ei[j] + 1))
     i = i0
     while i < i1:
         if reset and morning[i] and i > i0:
-            if dead: dep += 200.0
-            elif bal > 200: wd += bal - 200; win += 1; big += bal - 200 >= 400
-            else: dep += 200 - bal
-            days += 1; bal = 200.0; dead = False
+            if dead: dep += 200.0; streak += 1; mstreak = max(mstreak, streak)
+            else:
+                streak = 0
+                if bal > 200: wd += bal - 200; win += 1; big += bal - 200 >= 400
+                else: dep += 200 - bal
+            days += 1; bal = 200.0; dead = False; cum.append((idx[i], wd - dep + 200.0))
         if dead:
             k = np.searchsorted(MORN, i + 1)
             if not reset or k >= len(MORN): break
@@ -94,7 +96,13 @@ def sim(d, start, end, minlot=0.2, risk=0.01, reset=False):
         peak = max(peak, bal); mdd = max(mdd, 1 - bal / peak)
         i += 1
     if reset:
-        return dict(days=days, wd=wd, dep=dep, net=wd - dep + (0.0 if dead else bal), blown=blown, win=win, big=big)
+        net = wd - dep + (0.0 if dead else bal)
+        cs = pd.Series([v for _, v in cum], index=[t for t, _ in cum])
+        yrs = [cs[cs.index < pd.Timestamp(f'{y+1}-01-01')].iloc[-1] - (cs[cs.index < pd.Timestamp(f'{y}-01-01')].iloc[-1] if (cs.index < pd.Timestamp(f'{y}-01-01')).any() else 0.0)
+               for y in range(2022, 2027)]
+        mon = cs.resample('MS').last().diff().fillna(cs.resample('MS').last().iloc[0])
+        return dict(days=days, wd=wd, dep=dep, net=net, blown=blown, win=win, big=big, worst=cs.min(),
+                    ddmax=(cs.cummax() - cs).max(), streak=mstreak, yrs=yrs, mpos=(mon > 0).sum(), mn=len(mon))
     return dict(bal=bal + sum(pl(j, lot, c[min(i1 - 1, xi[j])], i1 - 1) for j, lot in openp), dead_at=None, mdd=mdd, n=ntr)
 
 if __name__ == '__main__':
@@ -129,3 +137,9 @@ if __name__ == '__main__':
             x = sim(D[name], '2022-02-01', '2026-12-01', L, reset=True)
             print(f'  {name:32s} {L:5.2f} | {x["days"]} | {100*x["blown"]/x["days"]:13.0f}% | {100*x["win"]/x["days"]:8.0f}% | '
                   f'{100*x["big"]/x["days"]:8.1f}% | {x["wd"]:8.0f}$ | {x["dep"]:8.0f}$ | {x["net"]:+8.0f}$')
+
+    print('\n2c) HER SABAH 200 $, lot 0.20: ayrinti')
+    for name in ['surum 13: B3 + C(50,3)', 'B3 + C(50,3) + C2(20,2.0)']:
+        x = sim(D[name], '2022-02-01', '2026-12-01', 0.20, reset=True)
+        print(f'  {name:32s} NET {x["net"]:+.0f}$ | en kotu an {x["worst"]:+.0f}$ | zirveden en buyuk dusus {x["ddmax"]:.0f}$ | '
+              f'ust uste batan gun {x["streak"]} | arti ay {x["mpos"]}/{x["mn"]} | yillar ' + ' '.join(f'{v:+.0f}' for v in x['yrs']))

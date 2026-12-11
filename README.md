@@ -176,6 +176,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 11 | `Experts/BTC_11_Gecerli_Bot.mq5` | Surum 10 duzeltmesi: sinir %8 (surum 7 ile ayni kurallar ve ayar). 124.82 $'da da islem acar; 200 $ gercek hesap testinde her baslangicta kazancla bitti (255-1840 $), dususler %40-78 |
 | 12 | `Experts/BTC_12_Gecerli_Bot.mq5` | Surum 11 ile ayni kurallar; panelde Algo Trading durumu, son kontrol saati ve islem icin gereken fiyat; "Uzmanlar" sekmesine her M15 kapanisinda kontrol satiri |
 | **13** | `Experts/BTC_13_Uc_Kural.mq5` | **ONERILEN.** Surum 12 + ucuncu kural C (M15 Bollinger 50/3.0 kirilimi, H1 trend yonunde, orta cizgide cikis), sinir %5. Gunde ~3.4 islem (12: ~2.5); 0.01 lotta 3 donem +411/+478/+530 $, her yil arti, spread %0.03'te de arti |
+| 14 | `Experts/BTC_14_Ultra.mq5` | Istek uzerine ("daha cok islem, ultra, lot en az 0.2"): surum 13 + D kurali (Bollinger 20/2.0), her islem en az 0.20 lot. Gunde ~6.2 islem. DIKKAT: 0.01 lotta surum 13'ten zayif; 200 $ + 0.20 lotta 58 baslangicin 57'sinde hesap sifirlandi (medyan 1.6 gun) |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -701,3 +702,47 @@ secildi, gercekte daha zayif olabilir.
 1-10 Aralik 2026 tekrari (1 sn veriden M15): C 4 islem ekler (+29 $),
 toplam 49 islem; 6-10 Aralik gunde ~2.2 islem, iki islem arasi medyan
 2.0 saat, en uzun 19 saat. Sakin piyasada bot yine saatlerce bekler.
+
+## 14 - BTC Ultra Bot (istek uzerine, testte surum 13'ten kotu)
+
+`Experts/BTC_14_Ultra.mq5` — istek: "isleme daha da artir, Ultra olsun,
+lot en az 0.2". Surum 13'un A, B, C kurallari + D: ayni bant kurali
+Bollinger(20, 2.0) ile (gunde ~2.8 islem ekler, `InpUltraOn` ile
+kapatilir). Her islem en az `InpMinLot` = 0.20 lot; %1 risk lotu daha
+buyukse o kullanilir. Min lot risk siniri yok. Panelde "Lot / A stop
+riski" satiri o anki lotla A stopunun kac $ ve bakiyenin yuzde kaci
+oldugunu gosterir (200 $'da ~114 $, %57).
+
+### Test (`Tools/research/ultra.py`, `son_gunler.py`)
+
+Kural setleri, 0.01 lot $, donemler 2022-24 / 2024-25 / 2025-26 (A her setde):
+
+| set | gunde islem | spread %0.0136 | spread %0.03 |
+|---|---|---|---|
+| **surum 13: B3 + C(50,3)** | **3.4** | **+411 / +478 / +530** | **+235 / +276 / +318** |
+| B2.5 + C(50,2.5) | 4.6 | +290 / +396 / +218 | +59 / +114 / -76 |
+| B2.5 + C(50,2.0) | 5.1 | +271 / +331 / +122 | +15 / +14 / -205 |
+| B2.0 + C(50,2.0) | 6.2 | +257 / +306 / +6 | -52 / -90 / -402 |
+| surum 14: B3 + C(50,3) + D(20,2.0) | 6.2 | +336 / +414 / +390 | +13 / +41 / +10 |
+| B3 + C(20,2.0) | 5.3 | +143 / +266 / +58 | -128 / -58 / -273 |
+| B2.0 + C(50,2.0) + D(20,2.0) | 9.0 | +182 / +243 / -133 | -274 / -324 / -710 |
+
+200 $ hesap, lot = max(0.20, %1 risk lotu), yol bazli (her M15 mumunda acik
+pozisyonlarin en kotu fiyati; varlik 0'a inince biter), 58 ay basi baslangic:
+
+| set | 0.01 lot batan | 0.20 lot batan | 0.20 batis suresi medyan |
+|---|---|---|---|
+| surum 13 | 0/58 | 54/58 | 1.9 gun |
+| surum 14 | 14/58 | 57/58 | 1.6 gun |
+
+Her sabah 05:00 UTC bakiye 200 $'a getirilirse (fazlasi cekilir, eksigi /
+batinca 200 $ eklenir), 0.20 lot, 1765 gun:
+
+| | 200 $ biten gun | +400 $ gun | cekilen / eklenen | NET | yillar 2022..2026 | zirveden dusus | ust uste batis |
+|---|---|---|---|---|---|---|---|
+| surum 13 | %18 | %7.0 | 157709 / 126605 $ | +31269 $ | +6959 / +10200 / +7530 / +2240 / +4376 | 4383 $ | 5 gun |
+| surum 14 | %33 | %9.0 | 192403 / 170318 $ | +22085 $ | +4632 / +9425 / +8993 / +302 / -1067 | 6835 $ | 8 gun |
+
+1-10 Aralik 2026 (1 sn veri): D 20 islem ekler; A+B+C+D 69 islem, 6-10
+Aralik gunde ~3.8, en uzun bekleme 14 saat. 200 $ + 0.20 lot, her gun
+08:00 TR baslangic: surum 14 10 gunun 8'inde, surum 13 7'sinde batti.
