@@ -170,6 +170,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 5 | `Experts/BTC_05_Hizli_Bot.mq5` | Surekli islem (gunde ~100+, hic bosta kalmaz). Istek uzerine yapildi; testte ZARAR eder, sadece demo |
 | 6 | `Experts/BTC_06_Stopsuz_Hedge.mq5` | Stopsuz 1 alis + 1 satis, sadece karla kapanir. Bakiye artar ama VARLIK spread+swap kadar erir; sadece demo |
 | **7** | `Experts/BTC_07_Trend_Momentum.mq5` | **ONERILEN.** Surum 4 trend kurali + M15 hizli hareket takibi (gunde ~2.5 islem); 2022-2026 her yil karli. Hedge hesap ister (degilse sadece trend calisir) |
+| 8 | `Experts/BTC_08_Gunluk_Hedef.mq5` | Surum 7 + sabit lot (0.80) + gunluk hedef (+400 $ olunca hepsini kapat, ertesi sabaha kadar dur). Istek uzerine; 0.80 lotta gunlerin ~%55'inde 200 $ gider, sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -545,3 +546,32 @@ Kaynaklar: https://research.birmingham.ac.uk/en/publications/bitcoin-intraday-ti
 https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232 ,
 https://arxiv.org/pdf/2109.12142v1 ,
 https://link.springer.com/article/10.1007/s11408-025-00474-9
+
+## 8 - BTC Gunluk Hedef ("200 $ ile gunde en az 400 $" istegi)
+
+`Experts/BTC_08_Gunluk_Hedef.mq5` — kurallar surum 7 ile ayni. Farklar:
+`InpFixedLot` (sabit lot, varsayilan 0.80; 0 = surum 7 gibi risk bazli),
+`InpDailyTarget` (varsayilan 400 $: varlik gun basina gore +400 $ olunca
+botun tum pozisyonlari kapanir, ertesi sabaha kadar yeni islem yok) ve
+`InpDayStartHour` (gun baslangici, sunucu saati; Exness UTC, 5 = TR 08:00).
+
+### Test (`Tools/research/gunluk500.py`, `gunluk400.py`, `gunluk500_rastgele.py`)
+
+Her gun ayri deneme: sabah 200 $, fazlasi cekilir / eksigi eklenir. Her
+15 dk mumda acik pozisyonlarin en kotu fiyatiyla varlik hesaplanir;
+0'a inerse hesap biter (stop out). 2022-01 - 2026-11, spread %0.0136:
+
+| Lot | +400 $ olan gun | 200 $ giden gun | Rastgele giris (+400 / 200 giden) |
+|---|---|---|---|
+| 0.20 | %11 | %14 | %5 / %13 |
+| 0.40 | %20 | %35 | %13 / %38 |
+| 0.80 | %24 | %55 | %21 / %60 |
+| 1.50 | %22 | %65 | %23 / %70 |
+| 3.00 | %18 | %72 | %23 / %75 |
+
+- Teori: adil bir oyunda 200 $'in ayni gun 600 $ olma sansi en fazla
+  200/600 = %33. Botun kenari kucuk; bu lotlarda sonucu sans belirler
+  (0.80 lotta 8 rastgele deneme 15 ayda -15 330 $ ile +21 187 $ arasi).
+- 0.80 lotta fiyatin ~250 $ (%0.5) ters gitmesi 200 $'i bitirir; botun
+  stopu (~600 $) uzakta oldugu icin hesap stoptan once biter.
+- Hic batmayan duzenli ayar 0.05 lot: gunde ortalama ~2 $.

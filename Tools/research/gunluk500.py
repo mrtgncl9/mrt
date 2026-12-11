@@ -18,7 +18,7 @@ def trades(sig, stopk, trail, maxb):
 T_ALL = sorted(trades(C.SIG_A, 3.0, 6.0, 0) + trades(C.SIG_B, 2.0, 0.0, 4))
 morning = (idx.hour == 5) & (idx.minute == 0)
 
-def sim(L, start, end, target=0.0):
+def sim(L, start, end, target=0.0, goal=500.0):
     """target > 0: varlik 200 + target'a ulasinca (mum kapanisinda) hepsi kapanir, ertesi sabaha kadar islem yok."""
     i0, i1 = np.searchsorted(idx, pd.Timestamp(start)), np.searchsorted(idx, pd.Timestamp(end))
     starts = {}
@@ -38,7 +38,7 @@ def sim(L, start, end, target=0.0):
                 dep += 200; bal = 200.0; dead = False; streak += 1; mstreak = max(mstreak, streak)
             else:
                 streak = 0
-                if bal > 200: x = bal - 200; wd += x; big += x >= 500 - 1e-6
+                if bal > 200: x = bal - 200; wd += x; big += x >= goal - 1e-6
                 else: dep += 200 - bal
                 bal = 200.0
             done = False
@@ -59,11 +59,12 @@ def sim(L, start, end, target=0.0):
     net = wd - dep + (0 if dead else bal)
     return dict(days=days, wd=wd, dep=dep, net=net, big=big, blown=blown, worst=min(cum) if cum else 0, streak=mstreak)
 
-for target in [0.0, 500.0]:
-    print('\n' + ('HEDEF YOK (kazanan kosar)' if target == 0 else 'HEDEF +500 $: ulasinca kapat, o gun dur'))
-    for name, st, en in C.P:
-        print(f'  {name}  (gun, islem/gun: {len([t for t in T_ALL if np.searchsorted(idx, pd.Timestamp(st)) <= t[0] < np.searchsorted(idx, pd.Timestamp(en))]) / ((pd.Timestamp(en) - pd.Timestamp(st)).days):.1f})')
-        print(f'  {"lot":>5} | {"cekilen":>8} | {"eklenen":>8} | {"NET":>8} | {"+500$ gun":>9} | {"200$ biten gun":>14} | {"en kotu an":>10} | ust uste batis')
-        for L in [0.01, 0.05, 0.10, 0.20, 0.40, 0.80, 1.50]:
-            r = sim(L, st, en, target)
-            print(f'  {L:5.2f} | {r["wd"]:7.0f}$ | {r["dep"]:7.0f}$ | {r["net"]:+7.0f}$ | {100*r["big"]/r["days"]:8.1f}% | {100*r["blown"]/r["days"]:13.0f}% | {r["worst"]:+9.0f}$ | {r["streak"]} gun')
+if __name__ == '__main__':
+ for target in [0.0, 500.0]:
+     print('\n' + ('HEDEF YOK (kazanan kosar)' if target == 0 else 'HEDEF +500 $: ulasinca kapat, o gun dur'))
+     for name, st, en in C.P:
+         print(f'  {name}  (gun, islem/gun: {len([t for t in T_ALL if np.searchsorted(idx, pd.Timestamp(st)) <= t[0] < np.searchsorted(idx, pd.Timestamp(en))]) / ((pd.Timestamp(en) - pd.Timestamp(st)).days):.1f})')
+         print(f'  {"lot":>5} | {"cekilen":>8} | {"eklenen":>8} | {"NET":>8} | {"+500$ gun":>9} | {"200$ biten gun":>14} | {"en kotu an":>10} | ust uste batis')
+         for L in [0.01, 0.05, 0.10, 0.20, 0.40, 0.80, 1.50]:
+             r = sim(L, st, en, target)
+             print(f'  {L:5.2f} | {r["wd"]:7.0f}$ | {r["dep"]:7.0f}$ | {r["net"]:+7.0f}$ | {100*r["big"]/r["days"]:8.1f}% | {100*r["blown"]/r["days"]:13.0f}% | {r["worst"]:+9.0f}$ | {r["streak"]} gun')
