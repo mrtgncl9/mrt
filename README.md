@@ -166,9 +166,10 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 1 | `Experts/BTC_01_Breakout_Scalper.mq5` | Videodaki cok islemli tick scalper + panel. Testte ZARAR etti; tick kirilim hatasi yuzunden neredeyse hic islem acmaz - KULLANMAYIN |
 | 2 | `Experts/BTC_02_Trend_Breakout_H1.mq5` | Test edilmis H1 trend kirilim botu (haftada ~3 islem) |
 | 3 | `Experts/BTC_03_M1_Trend_Scalper.mq5` | M1 hizli bot (gunde ~9 islem), H1 trend yonunde; DUSUK spread ister |
-| **4** | `Experts/BTC_04_Akilli_Bot.mq5` | **ONERILEN.** M15 trend botu (gunde ~1.2 islem), normal spread'de (~18-36 $) de testte karli; her grafige takilir |
+| 4 | `Experts/BTC_04_Akilli_Bot.mq5` | M15 trend botu (gunde ~1.2 islem), normal spread'de (~18-36 $) de testte karli; her grafige takilir |
 | 5 | `Experts/BTC_05_Hizli_Bot.mq5` | Surekli islem (gunde ~100+, hic bosta kalmaz). Istek uzerine yapildi; testte ZARAR eder, sadece demo |
 | 6 | `Experts/BTC_06_Stopsuz_Hedge.mq5` | Stopsuz 1 alis + 1 satis, sadece karla kapanir. Bakiye artar ama VARLIK spread+swap kadar erir; sadece demo |
+| **7** | `Experts/BTC_07_Trend_Momentum.mq5` | **ONERILEN.** Surum 4 trend kurali + M15 hizli hareket takibi (gunde ~2.5 islem); 2022-2026 her yil karli. Hedge hesap ister (degilse sadece trend calisir) |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -351,7 +352,7 @@ Dolar simulasyonu (156 $, %1 risk, min lot 0.01, spread %0.01):
 Uzun zarar serileri normaldir. H1 trend botu maliyete cok daha
 dayaniklidir (%0.08'e kadar karli) ve daha az dalgalanir.
 
-## 4 - BTC Akilli Bot (ONERILEN)
+## 4 - BTC Akilli Bot
 
 `Experts/BTC_04_Akilli_Bot.mq5` — 1 ile 3 arasindaki botlarin dersleriyle
 yapildi: M1 cok spread'e duyarli, H1 cok seyrek. Arada M15'te normal
@@ -485,3 +486,62 @@ Lot buyutmek kazanma oranini degistirmez, zarari carpar: en iyi 1 sn
 ayari 0.01 lotla son 15 gunde -68 $; 0.10 lotla -680 $ olurdu.
 Trend takibi M15/H1 olceginde ve kazananlari kosturunca ise yariyor
 (bot 4); saniyeler olceginde ve kucuk TP ile yaramiyor.
+
+## 7 - BTC Trend Momentum (ONERILEN)
+
+`Experts/BTC_07_Trend_Momentum.mq5` — "yukselis gelince hizli girip kar al
+cik; buy ise buy, sell ise sell" istegi uzerine arastirildi. Saniye ve
+dakika olceginde ise yaramadi (yukaridaki test). Ise yarayan hali: kapanan
+**M15 mumu** son 30 gunun normal M15 hareketinin 3 katindan buyukse o yone
+girip 1 saat tutmak. Bu, surum 4'un trend kuraliyla AYRI pozisyon olarak
+birlesti (iki ayri magic: `InpMagic` ve `InpMagic+1`, Hedge hesap gerekir).
+
+**A) Trend:** surum 4 ile ayni (H1 EMA50 yonu, M15 40 mum kirilimi, stop
+3 x ATR, iz suren stop 6 x ATR).
+**B) Hizli hareket:** son M15 getirisi > 3 x (30 gunluk M15 standart
+sapmasi) -> o yone gir; stop 2 x ATR(M15); 4 mum (1 saat) sonra ya da ters
+hizli harekette kapat. Martingale / grid / lot ekleme yok. Lot risk bazli
+(%1, min lot riski en fazla %8).
+
+### Test (`Tools/research/research2.py`, `research3.py`, `combo.py`, `combo2.py`, `final7.py`)
+
+Binance BTCUSDT 1 dk 2022-2026, giris sonraki mum acilisinda, maliyet
+%0.0136 (47 000 $'da 6.4 $ spread) + gunluk %0.03 swap. 0.01 lot ile $:
+
+| | 2022-01 - 2024-06 | 2024-07 - 2025-08 | 2025-09 - 2026-11 | Yillar 2022..2026 |
+|---|---|---|---|---|
+| A trend (surum 4) | +56 $ | +129 $ | +126 $ | -37 / +136 / +68 / +28 / +116 |
+| B hizli hareket | +162 $ | +201 $ | +72 $ | +75 / -8 / +282 / +41 / +45 |
+| **Surum 7 = A + B** | **+218 $** | **+329 $** | **+198 $** | **+39 / +127 / +349 / +69 / +160** |
+
+- B: M15'te 36 ayardan 35'i, H1'de 48 ayardan 45'i uc donemde de karli;
+  ayni sikliktaki rastgele girisler PF 0.93, strateji 1.10.
+- Maliyet stresi: %0.03'te (+94 / +177 / +35 $) hala karli, %0.05'te
+  zarar. Bu yuzden `InpMaxCostPct` = 0.030: spread %0.03'u gecince yeni
+  islem acilmaz.
+- 124.82 $ ile hesap simulasyonu (%1 risk, cap %8):
+
+| Baslangic | Surum 4 | Surum 7 | Surum 7 en buyuk dusus |
+|---|---|---|---|
+| 2022-01 | 443 $ | 1073 $ | %64 |
+| 2025-09 | 311 $ | 381 $ | %50 |
+| 2026-01 | 297 $ | 309 $ | %49 |
+| 2026-06 | 78 $ | 151 $ | %72 |
+
+Kucuk hesapta min lot (0.01) bile islem basina %3-5 risk demek; bu yuzden
+dususler buyuk. Sadece demo.
+
+### Arastirilip ELENENLER (`research2.py`, `research3.py`)
+
+- Gun ici momentum (gunun ilk saatleri -> son saat; Shen, Urquhart & Wang
+  2022): bu veride tutarli kenar yok.
+- Saatlik buyuk hareketin tersine islem (1-4 saatlik geri donus; De
+  Nicola 2021): zarar. Ayni hareketin YONUNDE islem karli (B'nin temeli).
+- Seans/saat filtresi (M1, en hareketli saatler): 128 ayarin hepsi zarar.
+- Kazanana lot ekleme (piramit, +1R'de 0.01 ek): sadece +1R'de ekleme
+  iyi; 0.5 / 0.75 / 1.5 / 2R'de 2024-25 zarar. Saglam degil, konmadi.
+
+Kaynaklar: https://research.birmingham.ac.uk/en/publications/bitcoin-intraday-time-series-momentum/ ,
+https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232 ,
+https://arxiv.org/pdf/2109.12142v1 ,
+https://link.springer.com/article/10.1007/s11408-025-00474-9
