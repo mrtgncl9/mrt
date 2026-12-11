@@ -173,7 +173,8 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 8 | `Experts/BTC_08_Gunluk_Hedef.mq5` | Surum 7 + sabit lot (0.80) + gunluk hedef (+400 $ olunca hepsini kapat, ertesi sabaha kadar dur). Istek uzerine; 0.80 lotta gunlerin ~%55'inde 200 $ gider, sadece demo |
 | 9 | `Experts/BTC_09_Hedef_Avcisi.mq5` | Gunluk hedefe (+400 $) ulasma sansini en yuksege cikaran "tek atis" modu: gunde 1 islem, stopta tum kasa, TP tam hedefte. 200 $ ile testte gunlerin %33.5'inde hedef, %62'sinde kasa biter. Sadece demo |
 | 10 | `Experts/BTC_10_Gecerli_Bot.mq5` | Surum 7 kurallari, min lot riski %4'u gecen islem atlanir. DIKKAT: 2026-12 dususunden sonraki yuksek oynaklikta 124.82 $ bakiyede neredeyse hic islem acmaz (surum 11 ile duzeltildi). 200 $ gercek hesap testinde her baslangic tarihinde kazancla bitti (252-2401 $), dususler %33-53 |
-| **11** | `Experts/BTC_11_Gecerli_Bot.mq5` | **ONERILEN.** Surum 10 duzeltmesi: sinir %8 (surum 7 ile ayni kurallar ve ayar). 124.82 $'da da islem acar; 200 $ gercek hesap testinde her baslangicta kazancla bitti (255-1840 $), dususler %40-78 |
+| 11 | `Experts/BTC_11_Gecerli_Bot.mq5` | Surum 10 duzeltmesi: sinir %8 (surum 7 ile ayni kurallar ve ayar). 124.82 $'da da islem acar; 200 $ gercek hesap testinde her baslangicta kazancla bitti (255-1840 $), dususler %40-78 |
+| **12** | `Experts/BTC_12_Gecerli_Bot.mq5` | **ONERILEN.** Surum 11 ile ayni kurallar; panelde Algo Trading durumu, son kontrol saati ve islem icin gereken fiyat; "Uzmanlar" sekmesine her M15 kapanisinda kontrol satiri |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -637,7 +638,7 @@ demekse o islem atlanir (surum 7'de %8). Lot islem basina %1 risk.
 - 124.82 $ ile: 245 - 1996 $. Bu kasada trend islemlerinin bir kismi
   (min lot riski %4'u asinca) atlanir; 200 $ ile daha az atlanir.
 
-## 11 - BTC Gecerli Bot, islem acmama duzeltmesi (ONERILEN)
+## 11 - BTC Gecerli Bot, islem acmama duzeltmesi
 
 `Experts/BTC_11_Gecerli_Bot.mq5` — surum 10 "islem acmiyor" sikayeti.
 Neden (`Tools/research/neden_islem_yok.py`, son 31 gun 1 sn veri):
@@ -648,3 +649,15 @@ Surum 11'de sinir %8: atlanan A %21, B %3 (200 $ bakiyede ~%0).
 Kurallar surum 7 ile ayni. 200 $ gercek hesap testi (%8): 2022-02 ->
 1840 $, 2023-01 -> 1070 $, 2024-01 -> 1071 $, 2025-01 -> 399 $, 2025-09
 -> 426 $, 2026-01 -> 364 $, 2026-06 -> 255 $; dususler %40-78.
+
+## 12 - BTC Gecerli Bot, bekleme nedeni gorunur (ONERILEN)
+
+`Experts/BTC_12_Gecerli_Bot.mq5` — kurallar ve ayarlar surum 11 ile ayni.
+Eklenen: panelde "Algo Trading" satiri (ACIK / KAPALI), durum satirinda
+son M15 kontrolunun saati ve islem icin gereken kapanis fiyati, "Uzmanlar"
+sekmesine her M15 kapanisinda bir kontrol satiri.
+
+Neden: "hic islem acmiyor". `Tools/research/son_gunler.py` (1-10 Aralik
+2026, 1 sn veri): bu kurallar 45 islem acardi (cogu 3-5 Aralik
+dususunde); dusus sakinlesince 6-10 Aralik gunde 1-3 islem, iki islem
+arasi bekleme medyan 2.4 saat, en uzun 19 saat. 0.01 lotta toplam +106 $.
