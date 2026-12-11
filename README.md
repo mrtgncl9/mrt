@@ -172,7 +172,8 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 7 | `Experts/BTC_07_Trend_Momentum.mq5` | Surum 4 trend kurali + M15 hizli hareket takibi (gunde ~2.5 islem); 2022-2026 her yil karli. Hedge hesap ister (degilse sadece trend calisir) |
 | 8 | `Experts/BTC_08_Gunluk_Hedef.mq5` | Surum 7 + sabit lot (0.80) + gunluk hedef (+400 $ olunca hepsini kapat, ertesi sabaha kadar dur). Istek uzerine; 0.80 lotta gunlerin ~%55'inde 200 $ gider, sadece demo |
 | 9 | `Experts/BTC_09_Hedef_Avcisi.mq5` | Gunluk hedefe (+400 $) ulasma sansini en yuksege cikaran "tek atis" modu: gunde 1 islem, stopta tum kasa, TP tam hedefte. 200 $ ile testte gunlerin %33.5'inde hedef, %62'sinde kasa biter. Sadece demo |
-| **10** | `Experts/BTC_10_Gecerli_Bot.mq5` | **ONERILEN.** Surum 7 kurallari, 200 $ kasaya ayarli: min lot riski %4'u gecen islem atlanir. 200 $ gercek hesap testinde her baslangic tarihinde kazancla bitti (252-2401 $), dususler %33-53 |
+| 10 | `Experts/BTC_10_Gecerli_Bot.mq5` | Surum 7 kurallari, min lot riski %4'u gecen islem atlanir. DIKKAT: 2026-12 dususunden sonraki yuksek oynaklikta 124.82 $ bakiyede neredeyse hic islem acmaz (surum 11 ile duzeltildi). 200 $ gercek hesap testinde her baslangic tarihinde kazancla bitti (252-2401 $), dususler %33-53 |
+| **11** | `Experts/BTC_11_Gecerli_Bot.mq5` | **ONERILEN.** Surum 10 duzeltmesi: sinir %8 (surum 7 ile ayni kurallar ve ayar). 124.82 $'da da islem acar; 200 $ gercek hesap testinde her baslangicta kazancla bitti (255-1840 $), dususler %40-78 |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -610,7 +611,7 @@ Binance 1 dk 2022-02 - 2026-11 (1763 gun), her gun 200 $, spread %0.0136:
   hedef orani.
 - 124.82 $ kasa ile (hedef yine +400 $) teorik en fazla %24, testte %22.
 
-## 10 - BTC Gecerli Bot (ONERILEN)
+## 10 - BTC Gecerli Bot
 
 `Experts/BTC_10_Gecerli_Bot.mq5` — testi gecen tek kural seti (surum 7:
 A trend + B hizli hareket), kucuk kasaya ayarli. Tek fark
@@ -635,3 +636,15 @@ demekse o islem atlanir (surum 7'de %8). Lot islem basina %1 risk.
   iyi ve dususler daha kucuk. Gunluk zarar siniri denendi, faydasi yok.
 - 124.82 $ ile: 245 - 1996 $. Bu kasada trend islemlerinin bir kismi
   (min lot riski %4'u asinca) atlanir; 200 $ ile daha az atlanir.
+
+## 11 - BTC Gecerli Bot, islem acmama duzeltmesi (ONERILEN)
+
+`Experts/BTC_11_Gecerli_Bot.mq5` — surum 10 "islem acmiyor" sikayeti.
+Neden (`Tools/research/neden_islem_yok.py`, son 31 gun 1 sn veri):
+3 Aralik 2026 dususunden sonra ATR(M15) 260-770 $; 0.01 lotta stop
+riski trend (A) 7.7-23 $, hizli hareket (B) 5-15 $. 124.82 $ bakiyede
+%4 siniri 5 $: son 3 gunde A islemlerinin %99'u, B'nin %60'i atlandi.
+Surum 11'de sinir %8: atlanan A %21, B %3 (200 $ bakiyede ~%0).
+Kurallar surum 7 ile ayni. 200 $ gercek hesap testi (%8): 2022-02 ->
+1840 $, 2023-01 -> 1070 $, 2024-01 -> 1071 $, 2025-01 -> 399 $, 2025-09
+-> 426 $, 2026-01 -> 364 $, 2026-06 -> 255 $; dususler %40-78.
