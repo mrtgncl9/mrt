@@ -171,6 +171,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 6 | `Experts/BTC_06_Stopsuz_Hedge.mq5` | Stopsuz 1 alis + 1 satis, sadece karla kapanir. Bakiye artar ama VARLIK spread+swap kadar erir; sadece demo |
 | **7** | `Experts/BTC_07_Trend_Momentum.mq5` | **ONERILEN.** Surum 4 trend kurali + M15 hizli hareket takibi (gunde ~2.5 islem); 2022-2026 her yil karli. Hedge hesap ister (degilse sadece trend calisir) |
 | 8 | `Experts/BTC_08_Gunluk_Hedef.mq5` | Surum 7 + sabit lot (0.80) + gunluk hedef (+400 $ olunca hepsini kapat, ertesi sabaha kadar dur). Istek uzerine; 0.80 lotta gunlerin ~%55'inde 200 $ gider, sadece demo |
+| 9 | `Experts/BTC_09_Hedef_Avcisi.mq5` | Gunluk hedefe (+400 $) ulasma sansini en yuksege cikaran "tek atis" modu: gunde 1 islem, stopta tum kasa, TP tam hedefte. 200 $ ile testte gunlerin %33.5'inde hedef, %62'sinde kasa biter. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -575,3 +576,35 @@ Her gun ayri deneme: sabah 200 $, fazlasi cekilir / eksigi eklenir. Her
 - 0.80 lotta fiyatin ~250 $ (%0.5) ters gitmesi 200 $'i bitirir; botun
   stopu (~600 $) uzakta oldugu icin hesap stoptan once biter.
 - Hic batmayan duzenli ayar 0.05 lot: gunde ortalama ~2 $.
+
+## 9 - BTC Hedef Avcisi ("hedefe elinden geldigince ulastir" istegi)
+
+`Experts/BTC_09_Hedef_Avcisi.mq5` — gunde TEK islem ("cesur oyun"). Gun
+basinda (sunucu saati `InpDayStartHour`, Exness UTC 5 = TR 08:00) varlik
+kaydedilir. Surum 7'nin ilk sinyali beklenir (M15 trend kirilimi ya da
+M15 hizli hareket); `InpWaitHours` (3) saat icinde sinyal yoksa H1 trend
+yonunde girilir. Stop fiyatin %0.5'i uzakta; lot, stopta kasanin tamami
+(eksi `InpReserveUSD`) gidecek kadar; TP tam kalan hedefte (+400 $).
+TP ya da stop olunca o gun biter; gun biterken acik islem kapanir.
+Martingale / grid / ek islem yok.
+
+Neden tek atis: adil bir oyunda 200 $'in ayni gun 600 $ olma sansi hangi
+yontemle olursa olsun en fazla 200/600 = %33. Her ek islem spread oder ve
+bu sansi dusurur.
+
+### Test (`Tools/research/hedef_cesur.py`, `hedef_cesur2.py`)
+
+Binance 1 dk 2022-02 - 2026-11 (1763 gun), her gun 200 $, spread %0.0136:
+
+| Yontem | +400 $ olan gun | 200 $ giden gun | Arada kalan |
+|---|---|---|---|
+| Surum 8 (0.80 lot, surekli islem) | %24 | %55 | %21 |
+| **Surum 9 (tek atis, stop %0.5, 3 saat bekle)** | **%33.5** | **%62** | %4 |
+| Tek atis, rastgele yon | %32 | %64 | %4 |
+| Yari kasa riskle tekrar tekrar deneme | %19 | %1-9 | cogu gun arada |
+
+- Yillara gore (2022..2026) +400 orani: %30 / %31 / %36 / %33 / %38.
+- Stop %0.4 - %0.6 arasi hep %31-34; %0.75'te %29 (gun icinde sonuclanmayan
+  artar). Sinyalin katkisi kucuk; sansi asil belirleyen tek atis ve kasa /
+  hedef orani.
+- 124.82 $ kasa ile (hedef yine +400 $) teorik en fazla %24, testte %22.
