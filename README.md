@@ -169,9 +169,10 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 4 | `Experts/BTC_04_Akilli_Bot.mq5` | M15 trend botu (gunde ~1.2 islem), normal spread'de (~18-36 $) de testte karli; her grafige takilir |
 | 5 | `Experts/BTC_05_Hizli_Bot.mq5` | Surekli islem (gunde ~100+, hic bosta kalmaz). Istek uzerine yapildi; testte ZARAR eder, sadece demo |
 | 6 | `Experts/BTC_06_Stopsuz_Hedge.mq5` | Stopsuz 1 alis + 1 satis, sadece karla kapanir. Bakiye artar ama VARLIK spread+swap kadar erir; sadece demo |
-| **7** | `Experts/BTC_07_Trend_Momentum.mq5` | **ONERILEN.** Surum 4 trend kurali + M15 hizli hareket takibi (gunde ~2.5 islem); 2022-2026 her yil karli. Hedge hesap ister (degilse sadece trend calisir) |
+| 7 | `Experts/BTC_07_Trend_Momentum.mq5` | Surum 4 trend kurali + M15 hizli hareket takibi (gunde ~2.5 islem); 2022-2026 her yil karli. Hedge hesap ister (degilse sadece trend calisir) |
 | 8 | `Experts/BTC_08_Gunluk_Hedef.mq5` | Surum 7 + sabit lot (0.80) + gunluk hedef (+400 $ olunca hepsini kapat, ertesi sabaha kadar dur). Istek uzerine; 0.80 lotta gunlerin ~%55'inde 200 $ gider, sadece demo |
 | 9 | `Experts/BTC_09_Hedef_Avcisi.mq5` | Gunluk hedefe (+400 $) ulasma sansini en yuksege cikaran "tek atis" modu: gunde 1 islem, stopta tum kasa, TP tam hedefte. 200 $ ile testte gunlerin %33.5'inde hedef, %62'sinde kasa biter. Sadece demo |
+| **10** | `Experts/BTC_10_Gecerli_Bot.mq5` | **ONERILEN.** Surum 7 kurallari, 200 $ kasaya ayarli: min lot riski %4'u gecen islem atlanir. 200 $ gercek hesap testinde her baslangic tarihinde kazancla bitti (252-2401 $), dususler %33-53 |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -489,7 +490,7 @@ ayari 0.01 lotla son 15 gunde -68 $; 0.10 lotla -680 $ olurdu.
 Trend takibi M15/H1 olceginde ve kazananlari kosturunca ise yariyor
 (bot 4); saniyeler olceginde ve kucuk TP ile yaramiyor.
 
-## 7 - BTC Trend Momentum (ONERILEN)
+## 7 - BTC Trend Momentum
 
 `Experts/BTC_07_Trend_Momentum.mq5` — "yukselis gelince hizli girip kar al
 cik; buy ise buy, sell ise sell" istegi uzerine arastirildi. Saniye ve
@@ -608,3 +609,29 @@ Binance 1 dk 2022-02 - 2026-11 (1763 gun), her gun 200 $, spread %0.0136:
   artar). Sinyalin katkisi kucuk; sansi asil belirleyen tek atis ve kasa /
   hedef orani.
 - 124.82 $ kasa ile (hedef yine +400 $) teorik en fazla %24, testte %22.
+
+## 10 - BTC Gecerli Bot (ONERILEN)
+
+`Experts/BTC_10_Gecerli_Bot.mq5` — testi gecen tek kural seti (surum 7:
+A trend + B hizli hareket), kucuk kasaya ayarli. Tek fark
+`InpMaxRiskPct` = 4: en kucuk lot (0.01) bakiyenin %4'unden fazla risk
+demekse o islem atlanir (surum 7'de %8). Lot islem basina %1 risk.
+
+### Test (`Tools/research/gecerli.py`)
+
+200 $ GERCEK hesap (para eklenmez / cekilmez, kar birikir), spread %0.0136:
+
+| Baslangic | Son bakiye | En buyuk dusus |
+|---|---|---|
+| 2022-02 | 2401 $ | %50 |
+| 2023-01 | 1996 $ | %53 |
+| 2024-01 | 1540 $ | %36 |
+| 2025-01 | 491 $ | %43 |
+| 2025-09 | 515 $ | %33 |
+| 2026-01 | 452 $ | %35 |
+| 2026-06 | 252 $ | %47 |
+
+- Sinir %3 - %5 arasi benzer (plato); %8'e gore cogu baslangicta daha
+  iyi ve dususler daha kucuk. Gunluk zarar siniri denendi, faydasi yok.
+- 124.82 $ ile: 245 - 1996 $. Bu kasada trend islemlerinin bir kismi
+  (min lot riski %4'u asinca) atlanir; 200 $ ile daha az atlanir.
