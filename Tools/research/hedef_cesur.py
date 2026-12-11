@@ -77,10 +77,11 @@ def evaluate(mode, p, frac, ndays=None, seed=0):
     E = np.array([x[0] for x in out]); n = np.array([x[1] for x in out])
     return (E >= 600 - 1e-6).mean(), (E <= 1.0).mean(), E.mean() - 200, n.mean()
 
-print(f'{len(d1) - 1} gun (2022-02 .. 2026-11)')
-print(f'{"giris":>12} {"stop %":>6} {"risk":>6} | {"+400 gun":>8} | {"200 giden":>9} | {"ort. gun":>8} | islem/gun')
-for mode in ['sinyal', 'trend_hemen', 'rastgele']:
-    for p in [0.0025, 0.005, 0.01]:
-        for frac in [1.0, 0.5]:
-            w, b, m, n = evaluate(mode, p, frac)
-            print(f'{mode:>12} {100*p:6.2f} {frac:6.1f} | {100*w:7.1f}% | {100*b:8.1f}% | {m:+8.1f}$ | {n:.2f}')
+if __name__ == '__main__':
+    print(f'{len(d1) - 1} gun (2022-02 .. 2026-11)')
+    print(f'{"giris":>12} {"stop %":>6} {"risk":>6} | {"+400 gun":>8} | {"200 giden":>9} | {"ort. gun":>8} | islem/gun')
+    for mode in ['sinyal', 'trend_hemen', 'rastgele']:
+        for p in [0.0025, 0.005, 0.01]:
+            for frac in [1.0, 0.5]:
+                w, b, m, n = evaluate(mode, p, frac)
+                print(f'{mode:>12} {100*p:6.2f} {frac:6.1f} | {100*w:7.1f}% | {100*b:8.1f}% | {m:+8.1f}$ | {n:.2f}')

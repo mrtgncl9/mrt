@@ -22,13 +22,14 @@ def one(di, p, wait_h, start=200.0, target=400.0):
     xp, res, kx = H.walk(H.o1, H.h1, H.l1, H.c1, j, jend, pos, ep - pos * d, ep + pos * tpd)
     return max(0.0, E + lot * pos * (xp - ep) - lot * ep * H.SPREAD), res
 yrs = pd.DatetimeIndex(H.days[:-1].astype('datetime64[ns]')).year.values
-for start in [200.0, 124.82]:
-    print(f'\nBASLANGIC {start} $, hedef +400 $ (teori en fazla %{100*start/(start+400):.0f})')
-    print(f'{"stop %":>6} {"bekle":>7} | {"+400":>6} | {"giden":>6} | {"arada":>6} | yillar +400 % (2022..2026)')
-    for p in [0.004, 0.005, 0.006, 0.0075]:
-        for wh in [None, 6, 3, 0]:
-            r = [one(di, p, wh, start) for di in range(len(H.d1) - 1)]
-            E = np.array([x[0] for x in r]); goal = start + 400
-            w = E >= goal - 1e-6; b = E <= 1.0
-            yy = ' '.join(f'{100*w[yrs == y].mean():4.0f}' for y in range(2022, 2027))
-            print(f'{100*p:6.2f} {"sinyal" if wh is None else f"{wh}s/trend":>7} | {100*w.mean():5.1f}% | {100*b.mean():5.1f}% | {100*(1-w.mean()-b.mean()):5.1f}% | {yy}')
+if __name__ == '__main__':
+    for start in [200.0, 124.82]:
+        print(f'\nBASLANGIC {start} $, hedef +400 $ (teori en fazla %{100*start/(start+400):.0f})')
+        print(f'{"stop %":>6} {"bekle":>7} | {"+400":>6} | {"giden":>6} | {"arada":>6} | yillar +400 % (2022..2026)')
+        for p in [0.004, 0.005, 0.006, 0.0075]:
+            for wh in [None, 6, 3, 0]:
+                r = [one(di, p, wh, start) for di in range(len(H.d1) - 1)]
+                E = np.array([x[0] for x in r]); goal = start + 400
+                w = E >= goal - 1e-6; b = E <= 1.0
+                yy = ' '.join(f'{100*w[yrs == y].mean():4.0f}' for y in range(2022, 2027))
+                print(f'{100*p:6.2f} {"sinyal" if wh is None else f"{wh}s/trend":>7} | {100*w.mean():5.1f}% | {100*b.mean():5.1f}% | {100*(1-w.mean()-b.mean()):5.1f}% | {yy}')
