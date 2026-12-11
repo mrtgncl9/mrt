@@ -174,7 +174,8 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 9 | `Experts/BTC_09_Hedef_Avcisi.mq5` | Gunluk hedefe (+400 $) ulasma sansini en yuksege cikaran "tek atis" modu: gunde 1 islem, stopta tum kasa, TP tam hedefte. 200 $ ile testte gunlerin %33.5'inde hedef, %62'sinde kasa biter. Sadece demo |
 | 10 | `Experts/BTC_10_Gecerli_Bot.mq5` | Surum 7 kurallari, min lot riski %4'u gecen islem atlanir. DIKKAT: 2026-12 dususunden sonraki yuksek oynaklikta 124.82 $ bakiyede neredeyse hic islem acmaz (surum 11 ile duzeltildi). 200 $ gercek hesap testinde her baslangic tarihinde kazancla bitti (252-2401 $), dususler %33-53 |
 | 11 | `Experts/BTC_11_Gecerli_Bot.mq5` | Surum 10 duzeltmesi: sinir %8 (surum 7 ile ayni kurallar ve ayar). 124.82 $'da da islem acar; 200 $ gercek hesap testinde her baslangicta kazancla bitti (255-1840 $), dususler %40-78 |
-| **12** | `Experts/BTC_12_Gecerli_Bot.mq5` | **ONERILEN.** Surum 11 ile ayni kurallar; panelde Algo Trading durumu, son kontrol saati ve islem icin gereken fiyat; "Uzmanlar" sekmesine her M15 kapanisinda kontrol satiri |
+| 12 | `Experts/BTC_12_Gecerli_Bot.mq5` | Surum 11 ile ayni kurallar; panelde Algo Trading durumu, son kontrol saati ve islem icin gereken fiyat; "Uzmanlar" sekmesine her M15 kapanisinda kontrol satiri |
+| **13** | `Experts/BTC_13_Uc_Kural.mq5` | **ONERILEN.** Surum 12 + ucuncu kural C (M15 Bollinger 50/3.0 kirilimi, H1 trend yonunde, orta cizgide cikis), sinir %5. Gunde ~3.4 islem (12: ~2.5); 0.01 lotta 3 donem +411/+478/+530 $, her yil arti, spread %0.03'te de arti |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -650,7 +651,7 @@ Kurallar surum 7 ile ayni. 200 $ gercek hesap testi (%8): 2022-02 ->
 1840 $, 2023-01 -> 1070 $, 2024-01 -> 1071 $, 2025-01 -> 399 $, 2025-09
 -> 426 $, 2026-01 -> 364 $, 2026-06 -> 255 $; dususler %40-78.
 
-## 12 - BTC Gecerli Bot, bekleme nedeni gorunur (ONERILEN)
+## 12 - BTC Gecerli Bot, bekleme nedeni gorunur
 
 `Experts/BTC_12_Gecerli_Bot.mq5` — kurallar ve ayarlar surum 11 ile ayni.
 Eklenen: panelde "Algo Trading" satiri (ACIK / KAPALI), durum satirinda
@@ -661,3 +662,42 @@ Neden: "hic islem acmiyor". `Tools/research/son_gunler.py` (1-10 Aralik
 2026, 1 sn veri): bu kurallar 45 islem acardi (cogu 3-5 Aralik
 dususunde); dusus sakinlesince 6-10 Aralik gunde 1-3 islem, iki islem
 arasi bekleme medyan 2.4 saat, en uzun 19 saat. 0.01 lotta toplam +106 $.
+
+## 13 - BTC Uc Kural Bot (ONERILEN)
+
+`Experts/BTC_13_Uc_Kural.mq5` — istek: "bekliyor bos bos". Surum 12'nin
+A (trend) ve B (hizli hareket) kurallari aynen; eklenen C kurali:
+
+- M15 kapanisi Bollinger(50, 3.0) ust bandinin ustunde ve H1 kapanis
+  EMA(50) ustunde -> BUY; alt bandin altinda ve H1 EMA altinda -> SELL.
+- Stop 1.5 x ATR(M15). M15 kapanisi orta cizgiye (50 mum ortalamasi)
+  donunce kapanir. Ayri magic (Magic+2), Hedge hesap gerekir.
+- Min lot riski siniri %5 (surum 11/12: %8); A+B+C ile %8'de 2025-01
+  baslangicinda dusus %93'e cikiyordu.
+- Panel: "Bant kirilimi (C)" pozisyon satiri ve "Bant ust / alt (C)"
+  piyasa satiri; durum satiri A ve C tetiklerinden en yakinini gosterir.
+
+### Test (`Tools/research/daha_sik.py`, `son_gunler.py`)
+
+Binance 2022-2026, 0.01 lot, donemler 2022-24 / 2024-25 / 2025-26:
+
+| | gunde islem | spread %0.0136 | spread %0.03 | yillar (%0.0136) |
+|---|---|---|---|---|
+| Surum 12 = A + B | 2.5 | +218 / +329 / +198 $ | +94 / +177 / +35 $ | +39 / +127 / +349 / +69 / +160 |
+| C tek basina (k=3.0) | 0.9 | +193 / +149 / +332 $ | +141 / +99 / +283 $ | +36 / +34 / +237 / +262 / +105 |
+| **Surum 13 = A + B + C** | **3.4** | **+411 / +478 / +530 $** | **+235 / +276 / +318 $** | **+74 / +162 / +586 / +331 / +266** |
+| A + B(K2.5) + C(k2.5) | 4.6 | +290 / +396 / +218 $ | +59 / +114 / -76 $ | +7 / +170 / +495 / +72 / +158 |
+
+200 $ gercek hesap (para eklenmez/cekilmez, %1 risk, sinir %5): 2022-02
+baslangic 16254 $ (en buyuk dusus %63), 2023-01 13877 $ (%65), 2024-01
+12453 $ (%50), 2025-01 1326 $ (%64), 2025-09 1327 $ (%49), 2026-01 545 $
+(%59), 2026-06 314 $ (%57). Dususler surum 12'den buyuk.
+
+Daha sik ayarlar (bant k=2.0 / 2.5, B esigi 2.5) spread %0.03'te eksi
+donem ve eksi yil verdi. C'nin komsu ayarlari (n=30/50, stop 1.0-2.5)
+cogunlukla arti; n=80'de orta donem eksi. C ayari sonuclara bakilarak
+secildi, gercekte daha zayif olabilir.
+
+1-10 Aralik 2026 tekrari (1 sn veriden M15): C 4 islem ekler (+29 $),
+toplam 49 islem; 6-10 Aralik gunde ~2.2 islem, iki islem arasi medyan
+2.0 saat, en uzun 19 saat. Sakin piyasada bot yine saatlerce bekler.
