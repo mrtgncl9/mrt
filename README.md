@@ -177,6 +177,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 12 | `Experts/BTC_12_Gecerli_Bot.mq5` | Surum 11 ile ayni kurallar; panelde Algo Trading durumu, son kontrol saati ve islem icin gereken fiyat; "Uzmanlar" sekmesine her M15 kapanisinda kontrol satiri |
 | **13** | `Experts/BTC_13_Uc_Kural.mq5` | **ONERILEN.** Surum 12 + ucuncu kural C (M15 Bollinger 50/3.0 kirilimi, H1 trend yonunde, orta cizgide cikis), sinir %5. Gunde ~3.4 islem (12: ~2.5); 0.01 lotta 3 donem +411/+478/+530 $, her yil arti, spread %0.03'te de arti |
 | 14 | `Experts/BTC_14_Ultra.mq5` | Istek uzerine ("daha cok islem, ultra, lot en az 0.2"): surum 13 + D kurali (Bollinger 20/2.0), her islem en az 0.20 lot. Gunde ~6.2 islem. DIKKAT: 0.01 lotta surum 13'ten zayif; 200 $ + 0.20 lotta 58 baslangicin 57'sinde hesap sifirlandi (medyan 1.6 gun) |
+| 15 | `Experts/BTC_15_Hizli_Hedef.mq5` | Istek uzerine ("yuksek lot, cok islem, az karda olsa, gunde en az 400 $"): pozisyon yoksa hemen H1 trend yonunde girer, 0.50 lot, fiyat 50 $ gidince kar al, stop yok, gunluk +400 $ hedefte durur. DIKKAT: 4 yil testinde gunlerin %19'unda +400 $, %66'sinda 200 $ biter, ortalama gun -45 $ |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -746,3 +747,35 @@ batinca 200 $ eklenir), 0.20 lot, 1765 gun:
 1-10 Aralik 2026 (1 sn veri): D 20 islem ekler; A+B+C+D 69 islem, 6-10
 Aralik gunde ~3.8, en uzun bekleme 14 saat. 200 $ + 0.20 lot, her gun
 08:00 TR baslangic: surum 14 10 gunun 8'inde, surum 13 7'sinde batti.
+
+## 15 - BTC Hizli Hedef Bot (istek uzerine, testte ortalama gun eksi)
+
+`Experts/BTC_15_Hizli_Hedef.mq5` — istek: "yuksek lotla gunde en az 400 $
+kazandirsin, ne olursa olsun cok islem acsin, az karda olsa". Pozisyon
+yoksa hemen girer (tek pozisyon); yon kapanmis H1 mumunun EMA(50) tarafi
+(`InpDirMode` = momentum: son M1 mumunun yonu). `InpLot` 0.50, `InpTPUSD`
+50 $ (fiyat bu kadar gidince kar al), `InpSLUSD` 0 (stop yok). Gun sunucu
+saati 05:00'te (08:00 TR) baslar; varlik gun basina gore +400 $ olunca
+kapatir ve sabaha kadar durur; yeni gunde acik islemi kapatir. Gun icindeki
+para yatirma/cekme hedefe sayilmaz.
+
+### Test (`Tools/research/kucuk_kar_uzun.py`, `kucuk_kar.py`)
+
+Her sabah 200 $, +400 $'da gun biter, spread 6.40 $ / BTC. 4 yil: 2022-2026,
+1763 gun, 1 dk veri (mum icinde once ters uc). 29 gun: 11 Kas - 9 Ara 2026,
+1 sn veri. 96 ayar (yon trend/momentum, lot 0.2/0.5/1.0, TP 20-200 $, stop
+1x/2x/4x TP ya da yok):
+
+| ayar | veri | gunde islem | +400 gun | 200 $ biten gun | gun ortalama |
+|---|---|---|---|---|---|
+| **varsayilan: 0.5 lot, TP 50, stop yok, trend** | 4 yil | 7 | %19 | %66 | -45 $ |
+| | 29 gun | 12 | %38 | %62 | +33 $ |
+| 1.0 lot, TP 100, stop yok, trend | 4 yil | 2 | %26 | %72 | -23 $ |
+| | 29 gun | 3 | %45 | %55 | +109 $ |
+| 0.2 lot, TP 20, stop 20, trend | 4 yil | 135 | %0 | %99 | -199 $ |
+| | 29 gun | 168 | %0 | %100 | -200 $ |
+
+4 yilda 96 ayarin hepsinde ortalama gun eksi; en cok +400 gunu %26.5
+(momentum, 1.0 lot, TP 100, stop yok). Kucuk TP + stop + cok islem en
+kotusu. Son 29 gun guclu dusus trendiydi, sonuclar o yuzden daha iyi.
+Karsilastirma: surum 9 (gunde tek islem) %33 / %62.
