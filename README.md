@@ -182,6 +182,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 17 | `Experts/BTC_17_Mum_3dk.mq5` | Istek uzerine ("3 dk mumda yonu bil, al cik, o kadar bekle"): her M3 mumunun basinda tahmin edilen yone girer, mum bitince kapatir (saatte 20 islem), 0.50 lot, gunluk +400 $ hedef. DIKKAT: 2022-2026 testinde 4 tahmin kuralinin hicbiri yonu %50.5'ten fazla bilmedi (basa bas icin ~%59 gerekir); 0.50 lotta gunlerin %97-99'unda 200 $ bitti |
 | **18** | `Experts/BTC_18_Rejim_Kollar.mq5` | **ONERILEN (13'un yerine).** Istek uzerine ("tahmin eden, kazanan, bol islemli"): H1 bant rejimi (Bollinger 50/2.5) + 9 kol (surum 14'un A/B/C/D'si + 2022-2024'e gore onceden kurala bagli secilen 5 kol). 0.01 lot her yil arti (2022..2026: +506/+571/+1099/+940/+708 $; 2025-2026 secimde kullanilmadi), limitsiz gunde 7.3 islem. Ayni anda en fazla pozisyon OTO (200 $'da 2, gunde ~3 islem; 1000 $ ustu 9, gunde ~7), %5 risk siniri. 200 $ / 0.01 lot: son bakiye medyan 470 $, ama 57 baslangicin 7'sinde 200 $ alti, 2'sinde fiilen bitti. Gunde 400 $ YOK |
 | 19 | `Experts/BTC_19_Hedef_200.mq5` | Istek uzerine ("gunluk kazanc en az 200 $"): surum 18 kurallari + gunluk hedef (varlik gun basi + 200 $ olunca hepsi kapanir, 08:00 TR'ye kadar durur), 0.20 lot, en fazla 2 pozisyon, risk siniri yok. DIKKAT: her sabah 200 $ ile gunlerin %28'inde +200 $, %16'sinda 200 $ biter, ortalama gun ~+3 $; 200 $ gercek hesapta 57 baslangicin 51'inde hesap sifirlandi (medyan 5 gun). Ortalama 200 $/gun icin ~1 lot ve ~100 000 $ gerekir |
+| 20 | `Experts/BTC_20_Volatilite_Sistemi.mq5` | Istek uzerine ("GitHub arastir, bol islemli guzel bot bul"): GitHub'da 20 freqtrade stratejisi + GridMaster Pro izgara BTC verisinde test edildi; cok islem yapanlarin hepsi spread yuzunden zararda. Tek saglam cikan freqtrade VolatilitySystem (degisim > 2 x ATR -> yon, ters sinyalde cevir, 1 ek birim) M15'e alindi + 2 ATR stop (ikisi 2022-2024'e gore onceden kurala bagli secildi). 0.01 lot her yil arti (2022..2026: +244/+336/+474/+387/+270 $), gunde 1.6 islem, en buyuk dusus 239 $. 200 $ / 0.01 lot, 57 baslangic: 0 bitti, son bakiye medyan 1 319 $ (surum 18: 470 $). DIKKAT: 1-10 Aralik 2026 (gorulmemis veri, 3-5 Aralik coku) 200 $ -> 98 $. Gunde 200 $ YOK (0.20 lotta gunlerin %28'inde +200, %15'inde -200) |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -935,3 +936,93 @@ Her sabah 200 $ (fazlasi cekilir, biterse 200 $ eklenir):
 sifirlandi (medyan 5 gun), 0.05 / 2 ile 37/57 (medyan 36 gun). Ortalama gunde
 ~200 $ icin 1.0 lot ve ~100 000 $ hesap: ortalama gun +209 $, gunlerin %54'u
 eksi, en kotu gun -19 114 $, en dusuk bakiye 57 317 $.
+
+## 20 - BTC Volatilite Sistemi (GitHub'dan, istek uzerine)
+
+`Experts/BTC_20_Volatilite_Sistemi.mq5` — istek: "en mantikli GitHub arastir
+bol islemli guzel bot bul". GitHub'da yildizi yuksek acik kaynak bot depolari
+arandi; okunabilen iki depo (freqtrade/freqtrade-strategies GPL-3.0,
+sajidmahamud835/grid-master-pro-mt5-ea MIT) indirildi, stratejileri orijinal
+kosullari, ROI tablolari ve stoplariyla Python'a yazildi (TA-Lib ile ayni
+gostergeler) ve BTC 1m verisinde (2022-01 .. 2026-11, Binance, hacimli)
+Exness maliyetiyle test edildi. Orijinaller sadece long; "+ayna" = ayni kural
+ters cevrilmis fiyatta SHORT da.
+
+### GitHub stratejileri (`Tools/research/github_strat.py`, `grid_test.py`), 0.01 lot $
+
+| Strateji (zaman) | Gunde islem | 2022 | 2023 | 2024 | 2025 | 2026 | Toplam | Stres %0.03 |
+|---|---|---|---|---|---|---|---|---|
+| Scalp (1m) | 13.40 | -192 | -261 | -115 | -253 | -205 | -1025 | -2878 |
+| Scalp +ayna | 27.48 | -287 | -582 | -433 | -462 | -410 | -2174 | -5975 |
+| SmoothScalp (1m) | 2.42 | -45 | -74 | +117 | -19 | +33 | +12 | -323 |
+| CofiBitStrategy (5m) | 2.42 | +5 | +26 | +27 | -21 | -46 | -9 | -343 |
+| Simple (5m) | 0.72 | -487 | +328 | +275 | -79 | -247 | -211 | -311 |
+| BinHV27 (5m) | 0.50 | -11 | +90 | +12 | -23 | -46 | +23 | -46 |
+| Strategy001 (5m) | 0.42 | -374 | +244 | +244 | -186 | -270 | -343 | -401 |
+| CMCWinner (15m) | 0.31 | -219 | -34 | -6 | -105 | -71 | -435 | -477 |
+| Strategy004 (5m) | 0.27 | -328 | +19 | +95 | +47 | -74 | -242 | -280 |
+| Quickie (5m) | 0.24 | -190 | +238 | +116 | -46 | -115 | +4 | -29 |
+| MACDStrategy_crossed (5m) | 0.20 | -275 | +122 | +30 | +34 | -85 | -174 | -202 |
+| MACDStrategy (5m) | 0.16 | -266 | +361 | +185 | -98 | -200 | -19 | -41 |
+| Strategy003 (5m) | 0.16 | -105 | +10 | +8 | -123 | +66 | -143 | -165 |
+| Strategy002 (5m) | 0.06 | -13 | +15 | -5 | -137 | -46 | -186 | -195 |
+| TrendFollowingStrategy (5m, L/S) | 0.05 | -277 | -328 | -177 | +91 | +135 | -556 | -563 |
+| CombinedBinHAndCluc +ayna (5m) | 0.05 | +32 | +73 | +60 | +44 | +45 | +254 | +247 |
+| ClucMay72018 (5m) | 0.02 | -20 | +17 | +4 | +5 | +9 | +15 | +12 |
+| UniversalMACD (5m) | 0.02 | -123 | +23 | +44 | +15 | +61 | +19 | +17 |
+| BinHV45, Low_BB (1m) | ~0.00 | | | | | | +46, +12 | |
+| **VolatilitySystem (1h/3h, L/S)** | 0.09 | +328 | +325 | +111 | -21 | +53 | **+795** | +783 |
+| GridMaster izgara, adim 0.5 ATR | 48 | -1962 | -2329 | -2151 | -2041 | -2422 | -10905 | -17571 |
+| GridMaster izgara, adim 1.5 ATR | 3.4 | -146 | -823 | -221 | +155 | +178 | -858 | -1322 |
+
+GridMaster Pro kodu yazildigi haliyle calismaz (MQL5'te `iATR` deger degil
+tutamac doner; "izgara" emirleri aninda piyasa emri olarak acilir); tabloda
+niyet edilen klasik izgara var. Sonuc: GitHub'daki cok islemli botlar BTC'de
+spread'i karsilamiyor.
+
+### Secim (`Tools/research/volsys.py`, `volsys_stop.py`)
+
+VolatilitySystem kurali M15/30/60/120/180/240 ve 1.0-3.0 x ATR ile denendi.
+Onceden yazilan kural: 2022, 2023, 2024 her yil stres maliyette artida
+olanlardan en cok islem yapan -> **M15, 2.0 x ATR, ek birim acik** (1.31
+islem/gun; 2025 +442, 2026 +171 $). Orijinalin 2.0 carpani M15/M30/M60'ta da
+her yil arti (saglam). Orijinalde stop yok; 3-5 Aralik 2026 cokusunde
+testere yiyip 0.01 lotta ~-180 $ kaybetti. Bu yuzden birim stopu
+(giris -/+ m x ATR) denendi, secim: 2022-24 her yil stres arti olanlardan
+kar / dusus orani en iyi -> **m = 2**.
+
+| Stop | 2022 | 2023 | 2024 | 2025 | 2026 | en buyuk dusus | 1-10 Ara 2026 |
+|---|---|---|---|---|---|---|---|
+| yok (orijinal) | +116 | +430 | +352 | +462 | +153 | 422 $ | -106 $ |
+| **2 x ATR (secilen)** | +244 | +336 | +474 | +387 | +270 | 239 $ | -102 $ |
+| 4 x ATR | +154 | +258 | +441 | +237 | +234 | 292 $ | -110 $ |
+| 8 x ATR | +166 | +359 | +295 | +399 | +156 | 379 $ | -71 $ |
+
+### Hesap testi (`Tools/research/volsys_hesap.py`, EA mantigi bire bir)
+
+0.01 lot 2022-2026: net +1 733 $, gunde 1.6 islem, kazanan gun %36, pozitif ay
+36/58, en kotu gun -49 $, ortalama gun +0.96 $. EA'nin 600 mumluk Wilder ATR
+penceresi testteki sinyalle 5000 rastgele mumda 5000 ayni.
+
+| 200 $ hesap, 57 ay basi baslangic | Biten | Son bakiye medyan (25-75%) |
+|---|---|---|
+| **sabit 0.01 lot (varsayilan)** | 0/57 | 1 319 $ (549 - 1 533) |
+| sabit 0.02 lot | 8/57 | 1 457 $ |
+| oto: her 300 $ icin 0.01 | 0/57 | 2 337 $ (549 - 3 841) |
+| surum 18 (karsilastirma, oto) | 2/57 fiilen, 7/57 200 $ alti | 470 $ |
+
+1-10 Aralik 2026 (hic bakilmamis): 200 $ / 0.01 lot -> 98 $ (en dusuk 86 $),
+19 islem; 0.02 lot -> hesap biter. (Surum 18 ayni gunlerde 200 -> 396 $.)
+
+Gunluk 200 $ hedefi:
+
+| Lot | Gun icinde +200 $ goren gun | -200 $ goren gun | Ortalama gun | En buyuk dusus |
+|---|---|---|---|---|
+| 0.05 | %4.6 | %0.3 | +4.8 $ | 1 193 $ |
+| 0.10 | %13.2 | %3.6 | +9.6 $ | 2 387 $ |
+| 0.20 | %27.8 | %14.6 | +19.3 $ | 4 774 $ |
+| 0.50 | %48.2 | %44.0 | +48.1 $ | 11 934 $ |
+| 1.00 | %61.3 | %66.4 | +96.3 $ | 23 868 $ |
+
+Ortalama gun 200 $ icin ~2.1 lot gerekir; en buyuk dusus ~50 000 $ (en az
+50-100 bin $ hesap). 200 $ hesapla gunde 200 $ testte yok.
