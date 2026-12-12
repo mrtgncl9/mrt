@@ -36,14 +36,27 @@ for code, t, p1, p2, sl, tr in LEGS:
         s = np.where(up & (REG > 0), 1, np.where(dn & (REG < 0), -1, 0)); xl, xs = dn, up
     SIG.append(np.nan_to_num(s).astype(int)); EXL.append(np.asarray(xl)); EXS.append(np.asarray(xs))
 
-def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0):
+def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, reset=False):
+    """log: liste verilirse her kapanan islem (zaman, $) eklenir. reset=True: her sabah 05:00 UTC (08:00 TR) bakiye
+    bal0'a getirilir (fazlasi cekilir, eksigi eklenir); hesap biterse pozisyonlar kapanir, ertesi sabah bal0 ile devam."""
     i0, i1 = np.searchsorted(idx, pd.Timestamp(start)), np.searchsorted(idx, pd.Timestamp(end))
     L = len(LEGS)
     rp = [None] * L      # gercek: [dir, ep, sl, best, e(giris mumu)]
     vp = [None] * L      # sanal:  [dir, sl, best, e]
     bal = bal0; peak = bal0; mdd = 0.0; ntr = 0; low = bal0; low_t = None
+    dead = False; dep = bal0; wd = 0.0; days = []          # reset modu: gunluk sonuc (bal0'a gore)
+    def book(t, v):
+        if log is not None: log.append((t, v))
     def pl(d, ep, xp, bars): return lot * PX * (d * (xp / ep - 1) - COST - HB * bars)
     for j in range(i0, min(i1, n - 1)):
+        if reset and j > i0 and idx[j].hour == 5 and idx[j].minute == 0:
+            if dead: days.append(-bal0); dep += bal0
+            else:
+                days.append(bal - bal0)
+                if bal > bal0: wd += bal - bal0
+                else: dep += bal0 - bal
+            bal = bal0; dead = False
+        if dead: continue
         # 1) mum icinde gercek stoplar
         for k in range(L):
             q = rp[k]
@@ -51,11 +64,14 @@ def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0):
             d, ep, sl, best, e = q
             if (d > 0 and l[j] <= sl) or (d < 0 and h[j] >= sl):
                 xp = (o[j] if (d > 0 and o[j] <= sl) or (d < 0 and o[j] >= sl) else sl)
-                bal += pl(d, ep, xp, j - e + 1); rp[k] = None
+                v_ = pl(d, ep, xp, j - e + 1); bal += v_; book(idx[j], v_); rp[k] = None
         # 2) hesap batti mi (mumun en kotu fiyati)
         if any(q is not None for q in rp):
             worst = min(bal + sum(pl(q[0], q[1], px, j - q[4] + 1) for q in rp if q is not None) for px in (l[j], h[j]))
-            if worst <= 0: return dict(bal=0.0, dead=True, mdd=1.0, n=ntr, low=0.0, low_t=idx[j])
+            if worst <= 0:
+                if not reset: return dict(bal=0.0, dead=True, mdd=1.0, n=ntr, low=0.0, low_t=idx[j])
+                book(idx[j], -bal); dead = True; bal = 0.0; rp = [None] * L; vp = [None] * L
+                continue
         # 3) mum kapanisi: kollar sirayla (EA ProcessLeg)
         for k, (code, t, p1, p2, slk, trk) in enumerate(LEGS):
             sig = SIG[k][j]
@@ -68,7 +84,7 @@ def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0):
             if q is not None:
                 d, ep, sl, best, e = q
                 if leg_exit(d, e):
-                    bal += pl(d, ep, o[j + 1], j + 1 - e); rp[k] = None
+                    v_ = pl(d, ep, o[j + 1], j + 1 - e); bal += v_; book(idx[j + 1], v_); rp[k] = None
                     continue
                 if trk > 0:
                     if d > 0: best = max(best, c[j]); sl = max(sl, best - trk * A[j])
@@ -98,6 +114,8 @@ def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0):
             rp[k] = [sig, ep, sl, ep, j + 1]; ntr += 1
         peak = max(peak, bal); mdd = max(mdd, 1 - bal / peak)
         if bal < low: low = bal; low_t = idx[j]
+    if reset:
+        return dict(days=np.array(days), dep=dep, wd=wd, net=wd - dep + (0.0 if dead else bal), n=ntr)
     return dict(bal=bal, dead=False, mdd=mdd, n=ntr, low=low, low_t=low_t)
 
 if __name__ == '__main__':

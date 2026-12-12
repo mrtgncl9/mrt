@@ -887,3 +887,23 @@ noktada Python ile ayni), 200 $ gercek hesap, 0.01 lot, 57 ay basi baslangic:
 1-10 Aralik 2026 (hic kullanilmamis 1 sn veri): 200 $ -> 396 $ (OTO, 20 islem).
 Gunde 400 $ bu hesapla yok: 0.01 lotta ortalama gunde ~1-2 $. 0.20 lot 200 $'i
 testte 1-2 gunde sifirliyor; %5 risk siniri bu yuzden 200 $'da 0.20 lotu acmaz.
+
+### Surum 18 yuksek lotla (`Tools/research/yuksek_lot.py`, EA kopyasi, risk siniri kapali)
+
+Yeterli sermayeyle (9 kol, BTC 47 000 $ olcekli, 2022-03 .. 2026-11), gunluk sonuc lotla dogrusal:
+
+| lot | ortalama gun | arti gun | en kotu gun | en kotu 30 gun | zirveden dusus (gereken sermaye ~) |
+|---|---|---|---|---|---|
+| 0.01 | +2 $ | %27 | -191 $ | -405 $ | 780 $ |
+| 0.10 | +21 $ | %27 | -1911 $ | -4052 $ | 7805 $ |
+| 0.20 | +42 $ | %27 | -3823 $ | -8104 $ | 15609 $ |
+| 0.50 | +104 $ | %27 | -9557 $ | -20261 $ | 39023 $ |
+| 1.00 | +209 $ | %27 | -19114 $ | -40522 $ | 78045 $ |
+
+Medyan gun eksi: gunlerin cogu kucuk kayip, az sayida gun buyuk kazanc. Ortalama gunde
+400 $ icin ~2 lot ve ~150 000 $ sermaye gerekir.
+
+200 $ gercek hesap (57 baslangic): 0.20 lotta limit 2 ile 49/57, limit 9 ile 55/57 hesap
+sifirlandi (medyan 3.2 / 1.4 gunde); 1 hafta sonra medyan bakiye 0 $. 0.05 lot limit 2:
+37/57 sifirlandi. Her sabah 200 $ eklenirse 0.20 lot limit 9: gunlerin %42'sinde 200 $
+biter, %6.9'unda +400 $ ustu, ortalama gun +20 $ (4.75 yilda 175 202 $ eklendi).
