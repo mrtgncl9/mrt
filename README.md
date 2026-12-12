@@ -179,6 +179,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 14 | `Experts/BTC_14_Ultra.mq5` | Istek uzerine ("daha cok islem, ultra, lot en az 0.2"): surum 13 + D kurali (Bollinger 20/2.0), her islem en az 0.20 lot. Gunde ~6.2 islem. DIKKAT: 0.01 lotta surum 13'ten zayif; 200 $ + 0.20 lotta 58 baslangicin 57'sinde hesap sifirlandi (medyan 1.6 gun) |
 | 15 | `Experts/BTC_15_Hizli_Hedef.mq5` | Istek uzerine ("yuksek lot, cok islem, az karda olsa, gunde en az 400 $"): pozisyon yoksa hemen H1 trend yonunde girer, 0.50 lot, fiyat 50 $ gidince kar al, stop yok, gunluk +400 $ hedefte durur. DIKKAT: 4 yil testinde gunlerin %19'unda +400 $, %66'sinda 200 $ biter, ortalama gun -45 $ |
 | 16 | `Experts/BTC_16_Saatlik_100.mq5` | Istek uzerine ("saatte en az 100 islem"): pozisyon yoksa hemen H1 trend yonunde girer, 0.50 lot, fiyat 10 $ lehine gidince ya da en gec 60 sn sonra kapatir, gunluk +400 $ hedef. DIKKAT: saatte ~126 islem; islem basi ortalama -7 $ / lot (spread); 0.50 lotta testteki her gun 200 $ bitti, medyan yarim saatte |
+| 17 | `Experts/BTC_17_Mum_3dk.mq5` | Istek uzerine ("3 dk mumda yonu bil, al cik, o kadar bekle"): her M3 mumunun basinda tahmin edilen yone girer, mum bitince kapatir (saatte 20 islem), 0.50 lot, gunluk +400 $ hedef. DIKKAT: 2022-2026 testinde 4 tahmin kuralinin hicbiri yonu %50.5'ten fazla bilmedi (basa bas icin ~%59 gerekir); 0.50 lotta gunlerin %97-99'unda 200 $ bitti |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -805,3 +806,28 @@ her sabah 200 $, spread 6.40 $ / BTC:
 Butun ayarlarda islem basi sonuc -5.6 ile -7.1 $ / lot, yani yaklasik spread:
 bu hizda fiyatin yonu tahmin edilemiyor, her islem spread oduyor. Saatte 126
 islem 0.50 lotta saatte ~400 $ spread demek.
+
+## 17 - BTC 3 dk Mum Bot (istek uzerine, testte yazi-tura)
+
+`Experts/BTC_17_Mum_3dk.mq5` — istek: "3 dk mumda ne yon olacak, al cik
+yapacak, o kadar bekleyecek". Her M3 mumunun ilk `InpEntryWindowSec` (20)
+saniyesinde tahmin edilen yone girer, yeni mum acilinca kapatir ve tekrar
+girer. Tahmin (`InpRule`): H1 trend (EMA50), onceki mumun rengi, onceki
+mumun tersi, M3 kapanisi EMA20 ustu/alti. `InpSLUSD` > 0 ise mum bitmeden
+zarar keser. Gunluk +400 $ hedef ve 08:00 TR gun baslangici surum 15 gibi.
+Panelde bugunku karli islem orani ve mum bitisine kalan saniye.
+
+### Test (`Tools/research/m3yon.py`, Binance 1 dk -> M3, 2022-2026)
+
+Bir M3 mumu ortalama 35 $ oynar (47 000 $ BTC'de); spread 6.40 $ oldugu icin
+basa bas icin yon ~%59 dogru bilinmeli.
+
+| tahmin | saatte islem | dogru yon | islem basi $/lot (spread sonrasi) | 0.50 lot, her sabah 200 $: +400 gun / 200 $ biten gun |
+|---|---|---|---|---|
+| **H1 trend (varsayilan)** | 20 | %49.5 | -6.34 | %2.6 / %97 |
+| onceki mum | 20 | %48.9 | -6.52 | %1.9 / %98 |
+| ters | 20 | %50.5 | -6.28 | %1.2 / %99 |
+| EMA20 | 20 | %48.2 | -6.51 | %2.4 / %98 |
+| onceki mum + H1 ayni yonde | 10 | %48.8 | -6.46 | %3.2 / %96 |
+
+0.01 lotta bile her yil ~-10 000 ile -12 000 $ (saatte 20 islem x 0.064 $ spread).
