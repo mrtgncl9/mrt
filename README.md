@@ -185,6 +185,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 20 | `Experts/BTC_20_Volatilite_Sistemi.mq5` | Istek uzerine ("GitHub arastir, bol islemli guzel bot bul"): GitHub'da 20 freqtrade stratejisi + GridMaster Pro izgara BTC verisinde test edildi; cok islem yapanlarin hepsi spread yuzunden zararda. Tek saglam cikan freqtrade VolatilitySystem (degisim > 2 x ATR -> yon, ters sinyalde cevir, 1 ek birim) M15'e alindi + 2 ATR stop (ikisi 2022-2024'e gore onceden kurala bagli secildi). 0.01 lot her yil arti (2022..2026: +244/+336/+474/+387/+270 $), gunde 1.6 islem, en buyuk dusus 239 $. 200 $ / 0.01 lot, 57 baslangic: 0 bitti, son bakiye medyan 1 319 $ (surum 18: 470 $). DIKKAT: 1-10 Aralik 2026 (gorulmemis veri, 3-5 Aralik coku) 200 $ -> 98 $. Gunde 200 $ YOK (0.20 lotta gunlerin %28'inde +200, %15'inde -200) |
 | 21 | `Experts/BTC_21_Coklu_Sembol.mq5` | Istek uzerine ("sembol degistirelim, gerekirse tum sembolleri dene"): 20 kripto sembol (PAXG = altin yerine) iki kuralla, ayara dokunmadan test edildi; BTC'den iyi sembol yok, ETH ayni duzeyde, gerisi eksi ya da cok zayif. Surum 18 kurallari her sembolde: BTCUSDTm ve ETHUSDm grafigine ayri ekleyin, pozisyon $ ile (OTO: BTC 470 $ ~0.01 lot, ETH 235 $). 200 $ tek hesap, 57 baslangic (iyimser): BTC + ETH son medyan 782 $, 2/57 biter (sadece BTC 592 $, 0/57); 2023 -26 $. Gunde ~6 islem. DIKKAT: ETH spreadi bilinmiyor (> %0.03 ise bot ETH'de islem acmaz). Gunde 200 $ YOK: ortalama 200 $/gun icin ~0.6 lot BTC + ~14 000 $ ETH ve ~60 bin $ hesap gerekir |
 | 22 | `Experts/BTC_22_Altin_Hedef_400.mq5` | Istek uzerine ("altinda gunluk 400 kazanirsak olur"): surum 9 Hedef Avcisi altina uyarlandi. Gunde tek islem, stop %0.15, lot stopta en fazla 200 $ gidecek kadar (kar kasada kalir), TP tam +400 $, 20:45 sunucuda (TR 23:45) kapanir. DIKKAT: altin 1 dk 2022-2026 testinde gunlerin %33'unde +400 $, %67'sinde 200 $ gider, ortalama gun ~0 $ (spread %0.01); rastgele yon de ayni (%32). 1-10 Aralik 2026: 8 gunun 2'sinde +400. 200 $ gercek hesap: ilk gun %67 biter, 20 gun sonra %11 ayakta. Sadece demo |
+| 23 | `Experts/BTC_23_Altin_Kisa_Hedef.mq5` | Istek uzerine ("kar hedefi cok uzun tutma"): surum 22 ile ayni, kar hedefi +200 $ (bakiye 400 $ olunca durur), TP fiyatta ~4 $, islem medyan ~1 saat. Testte gunlerin ~%50'si +200 $, ~%50'si -200 $; ortalama gun ~0 $ (spread %0.01), spread %0.02'de eksi. 1-10 Aralik 2026: 8 gunun 4'u kazanc, +12 $. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1193,3 +1194,28 @@ yeniden yatirilir. Altin 2022-02 .. 2026-11 (1 247 gun), spread %0.01:
 Spread %0.02'de ikisi de eksi (-16 / -12 $/gun). 1-10 Aralik 2026: +400 hedefle
 -382 $, +200 hedefle +12 $. Para yatirma / cekme sabah 08:00 (TR) oncesi ya da
 gun bittikten sonra yapilmali; gun icinde yatirilan para EA'ya gunluk kar gibi gorunur.
+
+## 23 - Altin Kisa Hedef Bot (istek uzerine: "kar hedefi cok uzun tutma")
+
+`Experts/BTC_23_Altin_Kisa_Hedef.mq5` — XAUUSDm grafigine ekleyin. Surum 22 ile
+ayni kurallar; tek fark kar hedefi `InpDailyTarget` = **+200 $** (bakiye 400 $
+olunca durur). Hedef kisaldikca TP fiyata yaklasir ve islem daha cabuk biter;
+kazanc sansi en fazla 200 / (200 + hedef).
+
+### Test (`Tools/research/altin_kisa.py`)
+
+Altin 1 dk 2022-02 .. 2026-11, her sabah 200 $, risk 200 $, spread %0.01. Her
+hedef icin stop 2022-2024 ortalama gunune gore secildi:
+
+| hedef | stop | TP mesafe | kazanc gunu 2022-24 / 2025-26 | ort gun 2022-24 / 2025-26 | 1-10 Ara 2026 | islem suresi medyan | 1 247 gun net |
+|---|---|---|---|---|---|---|---|
+| +50 $ | %0.20 | 1.5 $ | %77 / %79 | -7.4 / -2.0 $ | -94 $ (6/8) | 21 dk | -6 569 $ |
+| +100 $ | %0.20 | 2.8 $ | %65 / %67 | -4.5 / +1.4 $ | -91 $ (5/8) | 47 dk | -2 719 $ |
+| +150 $ | %0.20 | 4.1 $ | %56 / %60 | -2.6 / +11.6 $ | -188 $ (4/8) | 70 dk | +3 757 $ |
+| **+200 $ (varsayilan)** | %0.15 | 4.1 $ | %49 / %51 | -2.5 / +7.1 $ | +12 $ (4/8) | 55 dk | +1 613 $ |
+| +300 $ | %0.20 | 7.9 $ | %39 / %42 | -2.9 / +12.7 $ | -582 $ (2/8) | 126 dk | +4 055 $ |
+| +400 $ (surum 22) | %0.20 | 10.4 $ | %31 / %35 | -5.9 / +13.5 $ | -382 $ (2/8) | 150 dk | +2 196 $ |
+
+2022-2024'te her hedef hafif eksi, daha oynak 2025-2026'da hafif arti: toplamda
+sifira yakin. Cok kisa hedefte (+50, +100) spread kazancin buyuk payini yer.
+Spread %0.02'de her hedef eksi. Sadece demo.
