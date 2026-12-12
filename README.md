@@ -1354,7 +1354,7 @@ adimi riski %20'den az asiyorsa ust adim alinir (altinda 3 ons = 11 $), yoksa
 stop $ riski tutacak kadar acilir. Gun +200 $ / -200 $ (ya da kasa bitince)
 durur, TR 23:45 kapanir.
 
-### Test (`Tools/research/cok_islem.py`, sonuclar `cok_islem_btc.csv`, `cok_islem_xau.csv`)
+### Test (`Tools/research/islem_60.py`, sonuclar `islem_60_btc.csv`, `islem_60_xau.csv`)
 
 1 dk 2022 .. 2026-12-10, her sabah 200 $. Islem basi +T / -T (T = 10 / 20 /
 40 $) x stop %0.03 / 0.05 / 0.10 x en fazla 60 / 200 islem x (H1 trend / rastgele

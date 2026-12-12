@@ -13,8 +13,8 @@
 //  kasa bitince) o gun durur; 20:45 sunucuda (TR 23:45) kapanir. BTCUSDTm ve
 //  XAUUSDm'de calisir (lot sembolun tick degerinden).
 //
-// TEST (Tools/research/cok_islem.py, sonuclar cok_islem_btc.csv /
-//  cok_islem_xau.csv; 1 dk 2022 .. 2026-12-10, her sabah 200 $):
+// TEST (Tools/research/islem_60.py, sonuclar islem_60_btc.csv /
+//  islem_60_xau.csv; 1 dk 2022 .. 2026-12-10, her sabah 200 $):
 //   ISLEM ARTTIKCA KAYIP ARTAR: her islem ~1.2 $ (BTC) / ~0.9 $ (altin)
 //   spread oder; yon tahmini rastgeleden iyi degil (islem kazanma %44).
 //   BU AYAR (+10 / -10, stop %0.10, sinirsiz):
