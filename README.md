@@ -1378,3 +1378,22 @@ en iyi olan: +10 / -10, stop %0.10, en fazla 200.
   olmuyor (%0.2), gunlerin yarisinda 200 $ gidiyor.
 - Sonuc: gunde 60+ islem testlerdeki en kotu secenek. Hedefe en sik ulasan
   surum 23 (altin, tek islem, gunlerin %50'si +200). Sadece demo.
+
+## Gunluk hedef secimi (surum 23, `Tools/research/hedef_tablo.py`)
+
+Istek: "gunluk cok kazansin da". Surum 23 (altin, gunde tek islem, stopta ~197 $,
+stop %0.15) `InpDailyTarget` ile hedef buyutulebilir; hedef buyudukce ulasma
+sansi duser. Altin 1 dk 2022 .. 2026-12-10, spread %0.01, her sabah 200 $:
+
+| InpDailyTarget | hedefe ulasan gun | teori 197/(197+hedef) | 200 $ giden gun | ortalama gun |
+|---|---|---|---|---|
+| +50 $ | %75.4 | %79.8 | %24.6 | -10.8 $ |
+| +100 $ | %63.3 | %66.3 | %36.7 | -8.9 $ |
+| **+200 $** | **%49.9** | %49.6 | %50.1 | +1.3 $ |
+| +400 $ | %32.9 | %33.0 | %66.8 | +0.2 $ |
+| +600 $ | %23.9 | %24.7 | %75.1 | -3.3 $ |
+| +1000 $ | %14.6 | %16.5 | %80.3 | +7.3 $ |
+
+- Her hedefte ortalama gun ~0: kazanilan gunler kaybedilen gunleri ancak
+  karsilar. Her gun cok kazandiran bir ayar bulunmadi (surum 1-27).
+- Kasa 200 $'dan azsa sans da duser (140 $ ile +200 hedef ~%41).
