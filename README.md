@@ -1106,3 +1106,30 @@ kapanan islemlerin gunluk toplami:
 Ortalama 200 $/gun icin ~0.6 lot BTC + ~14 000 $ ETH ve ~60 bin $ hesap gerekir.
 200 $ hesapla hicbir sembolde gunde 200 $ testte yok. Gecmis sonuc gelecegi
 garanti etmez; sadece demo.
+
+## Altin testi ("altinda dene" istegi, `Tools/research/altin.py`)
+
+Veri: XAUUSD spot 1 dk, 2022-01 .. 2026-11-11 (GitHub'daki acik veri seti
+parshant65-lang/gold-xauusd-1m-2020-2025-historical-data; yil sonu fiyatlari
+1824 / 2063 / 2625 $ gercekle ayni), 2026-11-11 .. 12-10 Binance XAUUSDT vadeli
+(hafta sonu cikarildi; spot ile 15 dk getiri korelasyonu 0.98). Kurallar
+ayarsiz. Exness altin spreadi bilinmiyor; %0.005 / %0.01 / %0.02 denendi.
+
+1000 $ pozisyon basina yillik $:
+
+| kural | spread | 2022 | 2023 | 2024 | 2025 | 2026 | ort gun | 1-10 Ara |
+|---|---|---|---|---|---|---|---|---|
+| surum 18/21 kurallari | %0.005 | -453 | -435 | -16 | +248 | +1139 | +0.28 | -58 |
+| surum 18/21 kurallari | %0.01 | -529 | -536 | -112 | +160 | +1064 | +0.03 | -59 |
+| VolatilitySystem (surum 20) | %0.01 | +85 | -75 | -73 | -30 | +142 | +0.03 | -70 |
+| (karsilastirma) BTC, surum 18 | %0.0136 | +830 | +2800 | +2414 | +830 | +842 | +4.44 | +799 |
+
+Altin onceden konan kurali gecmiyor (2022-2024 eksi); sadece cok oynak 2026'da
+(30 Ocak 2026 -%10 gun) arti. BTC ile korelasyonu ~0 ama kendi basina kazanc yok.
+
+200 $ hesap: altinda en kucuk lot 0.01 = 1 ons (~1 800-4 300 $ pozisyon, BTC
+0.01 lotun 4-9 kati). 0.01 lot, grafik basina 2 pozisyon, 57 baslangic: spread
+%0.005'te 47/57, %0.01'de 50/57 hesap sifirlandi (BTC 0.01 lot: 0/57). Surum 21'i
+altin grafigine eklemeyin: OTO 235 $ altin icin en kucuk lotun altinda kalir,
+bot 0.01 lot (~3 670 $) acar. Gunde ortalama 200 $ icin (spread %0.01) ~0.5 lot
+ve ~160 bin $ dusus gerekir. Sonuc: altin BTC'den kotu; BTC (+ ETH) ile devam.
