@@ -183,6 +183,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | **18** | `Experts/BTC_18_Rejim_Kollar.mq5` | **ONERILEN (13'un yerine).** Istek uzerine ("tahmin eden, kazanan, bol islemli"): H1 bant rejimi (Bollinger 50/2.5) + 9 kol (surum 14'un A/B/C/D'si + 2022-2024'e gore onceden kurala bagli secilen 5 kol). 0.01 lot her yil arti (2022..2026: +506/+571/+1099/+940/+708 $; 2025-2026 secimde kullanilmadi), limitsiz gunde 7.3 islem. Ayni anda en fazla pozisyon OTO (200 $'da 2, gunde ~3 islem; 1000 $ ustu 9, gunde ~7), %5 risk siniri. 200 $ / 0.01 lot: son bakiye medyan 470 $, ama 57 baslangicin 7'sinde 200 $ alti, 2'sinde fiilen bitti. Gunde 400 $ YOK |
 | 19 | `Experts/BTC_19_Hedef_200.mq5` | Istek uzerine ("gunluk kazanc en az 200 $"): surum 18 kurallari + gunluk hedef (varlik gun basi + 200 $ olunca hepsi kapanir, 08:00 TR'ye kadar durur), 0.20 lot, en fazla 2 pozisyon, risk siniri yok. DIKKAT: her sabah 200 $ ile gunlerin %28'inde +200 $, %16'sinda 200 $ biter, ortalama gun ~+3 $; 200 $ gercek hesapta 57 baslangicin 51'inde hesap sifirlandi (medyan 5 gun). Ortalama 200 $/gun icin ~1 lot ve ~100 000 $ gerekir |
 | 20 | `Experts/BTC_20_Volatilite_Sistemi.mq5` | Istek uzerine ("GitHub arastir, bol islemli guzel bot bul"): GitHub'da 20 freqtrade stratejisi + GridMaster Pro izgara BTC verisinde test edildi; cok islem yapanlarin hepsi spread yuzunden zararda. Tek saglam cikan freqtrade VolatilitySystem (degisim > 2 x ATR -> yon, ters sinyalde cevir, 1 ek birim) M15'e alindi + 2 ATR stop (ikisi 2022-2024'e gore onceden kurala bagli secildi). 0.01 lot her yil arti (2022..2026: +244/+336/+474/+387/+270 $), gunde 1.6 islem, en buyuk dusus 239 $. 200 $ / 0.01 lot, 57 baslangic: 0 bitti, son bakiye medyan 1 319 $ (surum 18: 470 $). DIKKAT: 1-10 Aralik 2026 (gorulmemis veri, 3-5 Aralik coku) 200 $ -> 98 $. Gunde 200 $ YOK (0.20 lotta gunlerin %28'inde +200, %15'inde -200) |
+| 21 | `Experts/BTC_21_Coklu_Sembol.mq5` | Istek uzerine ("sembol degistirelim, gerekirse tum sembolleri dene"): 20 kripto sembol (PAXG = altin yerine) iki kuralla, ayara dokunmadan test edildi; BTC'den iyi sembol yok, ETH ayni duzeyde, gerisi eksi ya da cok zayif. Surum 18 kurallari her sembolde: BTCUSDTm ve ETHUSDm grafigine ayri ekleyin, pozisyon $ ile (OTO: BTC 470 $ ~0.01 lot, ETH 235 $). 200 $ tek hesap, 57 baslangic (iyimser): BTC + ETH son medyan 782 $, 2/57 biter (sadece BTC 592 $, 0/57); 2023 -26 $. Gunde ~6 islem. DIKKAT: ETH spreadi bilinmiyor (> %0.03 ise bot ETH'de islem acmaz). Gunde 200 $ YOK: ortalama 200 $/gun icin ~0.6 lot BTC + ~14 000 $ ETH ve ~60 bin $ hesap gerekir |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1026,3 +1027,82 @@ Gunluk 200 $ hedefi:
 
 Ortalama gun 200 $ icin ~2.1 lot gerekir; en buyuk dusus ~50 000 $ (en az
 50-100 bin $ hesap). 200 $ hesapla gunde 200 $ testte yok.
+
+## 21 - Coklu Sembol Rejim Bot (istek uzerine: "sembol degistirelim")
+
+`Experts/BTC_21_Coklu_Sembol.mq5` — istek: "Sembol degistirelim, gerekirse tum
+sembolleri dene. Hangisi iyiyse, gunluk guzel kazanc verecekse onu yapalim."
+
+### Ne denendi (`Tools/research/semboller.py`)
+
+Binance 15 dk verisi, 20 kripto sembol (AAVE, ADA, ATOM, AVAX, BCH, BNB, BTC,
+DOGE, DOT, ETH, FIL, LINK, LTC, NEAR, PAXG = altin yerine, SOL, TRX, UNI, XLM,
+XRP), 2022-01 .. 2026-12-10. Iki test edilmis kural, sembole gore AYAR YOK:
+surum 18 (rejim + 9 kol) ve silinen surum 20'nin VolatilitySystem kurali.
+Onceden konan kural: 2022, 2023, 2024 her yil arti -> gecer. Forex, altin ve
+endeks verisine buradan ulasilamadi (Exness sunucusu izinli degil).
+
+Surum 18 kurallari, 1000 $ pozisyon basina yillik $ (limitsiz 9 kol):
+
+| sembol | spread | 2022 | 2023 | 2024 | 2025 | 2026 | ort gun | 200 $/gun icin sermaye | 1-10 Ara |
+|---|---|---|---|---|---|---|---|---|---|
+| **ETH** | %0.0136 | +2986 | +1067 | +3186 | +2232 | +654 | +5.84 | 59 bin $ | -299 |
+| **BTC** | %0.0136 | +830 | +2800 | +2414 | +830 | +842 | +4.44 | 75 bin $ | +799 |
+| TRX | %0.0136 | -2427 | +173 | +8835 | +2562 | +387 | +5.49 | 153 bin $ | +583 |
+| BNB | %0.0136 | +464 | +816 | +2103 | -878 | +733 | +1.86 | 290 bin $ | +597 |
+| ETH | %0.05 | +2256 | +123 | +2217 | +1349 | -235 | +3.29 | 146 bin $ | -325 |
+| BTC | %0.05 | +65 | +1772 | +1357 | -71 | -15 | +1.79 | 236 bin $ | +768 |
+
+Diger 16 sembol (SOL, XRP, DOGE, LTC, LINK, DOT, NEAR, ATOM, PAXG ...) toplamda
+eksi ya da 200 $/gun icin 350 bin $ ustu ister. %0.10 spreadde ETH ve BTC de
+eksi. VolatilitySystem kuralinda da sira ayni: BTC (46 bin $), ETH (54 bin $),
+sonra XLM (130 bin $). BTC ile ETH'nin gunluk sonuc korelasyonu 0.49
+(`portfoy.py`): ikisi birlikte tek basina her birinden daha duzgun.
+
+### EA
+
+Surum 18 ile AYNI kurallar; farklar:
+- Her grafikte calisir, sadece kendi sembolunu yonetir. BTCUSDTm ve ETHUSDm
+  grafigine AYRI AYRI ekleyin (ikisi ayni anda calisir).
+- Pozisyon buyuklugu $ ile (`InpNotionalUSD`, lot = $ / (fiyat x kontrat)).
+  0 = OTO: BTC grafiginde 470 $ (~0.01 lot), diger sembollerde 235 $ (ETH
+  ~1 450 $'da ~0.16 lot). `InpLot` > 0 ise sabit lot.
+- Magic 20261240 (surum 18 ile karismaz), yorum "RJ21", panel basliginda sembol.
+- Ayni anda en fazla pozisyon ve %5 risk siniri GRAFIK BASINA.
+- Spread limiti %0.030: ETH'nin Exness spreadi bilinmiyor; Piyasa Gozlemi'nde
+  bakin. Panelde "Spread / limit" kirmiziysa o grafikte islem acilmaz.
+
+### 200 $ hesap testi (`Tools/research/coklu_hesap.py`)
+
+EA kopyasi (`v18_kopya.py`), iki sembol TEK hesapta, grafik basina en fazla 2
+pozisyon (200 $'daki OTO limit), 57 ay basi baslangic -> 2026-12-01. IYIMSER
+yaklasik: bakiye kapanan islemlerle yurur, acik pozisyonun mum ici zarari
+sayilmaz.
+
+| ayar | 2022 | 2023 | 2024 | 2025 | 2026 | ort gun | biten | son medyan | 200 $ alti | 1-10 Ara |
+|---|---|---|---|---|---|---|---|---|---|---|
+| sadece BTC 470 $ (surum 18) | +116 | +35 | +396 | +94 | +108 | +0.43 $ | 0/57 | 592 $ | 4/57 | +202 $ |
+| **BTC 470 + ETH 235 (OTO), ETH %0.0136** | +333 | -26 | +677 | +105 | +138 | +0.71 $ | 2/57 | 782 $ | 4/57 | +164 $ |
+| ayni, ETH %0.03 | +301 | -71 | +636 | +65 | +98 | +0.59 $ | 3/57 | 648 $ | 6/57 | +163 $ |
+| ayni, ETH %0.05 | +262 | -125 | +586 | +16 | +50 | +0.45 $ | 4/57 | 529 $ | 13/57 | +161 $ |
+| BTC 470 + ETH 470 | +551 | -86 | +959 | +116 | +167 | +0.98 $ | 9/57 | 556 $ | 10/57 | +127 $ |
+| sadece ETH 470 $ | +435 | -121 | +563 | +22 | +59 | +0.55 $ | 5/57 | 553 $ | 12/57 | -74 $ |
+
+Gunde ~6 islem (iki grafik). ETH tam boy (470 $) 200 $ hesapta riski cok
+artiriyor; OTO bu yuzden ETH'yi yarim boy acar.
+
+### Gunluk 200 $ (`Tools/research/coklu_200.py`)
+
+BTC + ETH (470 : 235 orani), 9 kol, yeterli sermaye, ETH spread %0.03,
+kapanan islemlerin gunluk toplami:
+
+| boyut | +200 $ gun | -200 $ gun | ortalama gun | en kotu gun | en buyuk dusus |
+|---|---|---|---|---|---|
+| BTC 0.01 + ETH 235 $ | %1.6 | %0.1 | +3.2 $ | -287 $ | 982 $ |
+| BTC 0.10 + ETH 2 350 $ | %15.0 | %23.1 | +31.9 $ | -2 873 $ | 9 820 $ |
+| BTC 0.20 + ETH 4 700 $ | %18.8 | %38.5 | +63.8 $ | -5 746 $ | 19 640 $ |
+| BTC 0.60 + ETH 14 100 $ | %23.5 | %53.6 | +191.4 $ | -17 238 $ | 58 921 $ |
+
+Ortalama 200 $/gun icin ~0.6 lot BTC + ~14 000 $ ETH ve ~60 bin $ hesap gerekir.
+200 $ hesapla hicbir sembolde gunde 200 $ testte yok. Gecmis sonuc gelecegi
+garanti etmez; sadece demo.

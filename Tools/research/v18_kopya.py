@@ -36,11 +36,12 @@ for code, t, p1, p2, sl, tr in LEGS:
         s = np.where(up & (REG > 0), 1, np.where(dn & (REG < 0), -1, 0)); xl, xs = dn, up
     SIG.append(np.nan_to_num(s).astype(int)); EXL.append(np.asarray(xl)); EXS.append(np.asarray(xs))
 
-def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, reset=False, target=0.0, dayclose=False):
+def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, reset=False, target=0.0, dayclose=False, notx=0.0):
     """log: liste verilirse her kapanan islem (zaman, $) eklenir. reset=True: her sabah 05:00 UTC (08:00 TR) bakiye
     bal0'a getirilir (fazlasi cekilir, eksigi eklenir); hesap biterse pozisyonlar kapanir, ertesi sabah bal0 ile devam.
     target > 0: gun icinde varlik gun basi bakiyesi + target olunca hepsi kapanir, ertesi 08:00 TR'ye kadar islem yok.
-    dayclose: her 08:00 TR'de acik pozisyonlar kapanir (gunluk hesap temiz baslar)."""
+    dayclose: her 08:00 TR'de acik pozisyonlar kapanir (gunluk hesap temiz baslar).
+    notx > 0: her yeni pozisyonun buyuklugu (notional) = notx x o anki bakiye (lot sabit degil; EA surum 21 gibi)."""
     i0, i1 = np.searchsorted(idx, pd.Timestamp(start)), np.searchsorted(idx, pd.Timestamp(end))
     L = len(LEGS)
     rp = [None] * L      # gercek: [dir, ep, sl, best, e(giris mumu)]
@@ -50,14 +51,14 @@ def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, res
     day0 = bal0; paused = False; nhit = 0; nday = 1
     def book(t, v):
         if log is not None: log.append((t, v))
-    def pl(d, ep, xp, bars): return lot * PX * (d * (xp / ep - 1) - COST - HB * bars)
+    def pl(d, ep, xp, bars, L): return L * PX * (d * (xp / ep - 1) - COST - HB * bars)
     for j in range(i0, min(i1, n - 1)):
         morning = j > i0 and idx[j].hour == 5 and idx[j].minute == 0
         if morning and dayclose and not dead:
             for k in range(L):
                 q = rp[k]
                 if q is not None:
-                    v_ = pl(q[0], q[1], o[j], j - q[4]); bal += v_; book(idx[j], v_); rp[k] = None
+                    v_ = pl(q[0], q[1], o[j], j - q[4], q[5]); bal += v_; book(idx[j], v_); rp[k] = None
             vp = [None] * L
         if reset and morning:
             if dead: days.append(-bal0); dep += bal0
@@ -72,20 +73,20 @@ def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, res
         for k in range(L):
             q = rp[k]
             if q is None: continue
-            d, ep, sl, best, e = q
+            d, ep, sl, best, e = q[:5]
             if (d > 0 and l[j] <= sl) or (d < 0 and h[j] >= sl):
                 xp = (o[j] if (d > 0 and o[j] <= sl) or (d < 0 and o[j] >= sl) else sl)
-                v_ = pl(d, ep, xp, j - e + 1); bal += v_; book(idx[j], v_); rp[k] = None
+                v_ = pl(d, ep, xp, j - e + 1, q[5]); bal += v_; book(idx[j], v_); rp[k] = None
         # 2) hesap batti mi (mumun en kotu fiyati)
         if any(q is not None for q in rp):
-            worst = min(bal + sum(pl(q[0], q[1], px, j - q[4] + 1) for q in rp if q is not None) for px in (l[j], h[j]))
+            worst = min(bal + sum(pl(q[0], q[1], px, j - q[4] + 1, q[5]) for q in rp if q is not None) for px in (l[j], h[j]))
             if worst <= 0:
                 if not reset: return dict(bal=0.0, dead=True, mdd=1.0, n=ntr, low=0.0, low_t=idx[j], nhit=nhit, nday=nday)
                 book(idx[j], -bal); dead = True; bal = 0.0; rp = [None] * L; vp = [None] * L
                 continue
         if target > 0:
             op_ = [q for q in rp if q is not None]
-            best = max(bal + sum(pl(q[0], q[1], px, j - q[4] + 1) for q in op_) for px in (l[j], h[j])) if op_ else bal
+            best = max(bal + sum(pl(q[0], q[1], px, j - q[4] + 1, q[5]) for q in op_) for px in (l[j], h[j])) if op_ else bal
             if best >= day0 + target:
                 if op_: book(idx[j], day0 + target - bal); bal = day0 + target
                 rp = [None] * L; vp = [None] * L; paused = True; nhit += 1
@@ -100,14 +101,14 @@ def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, res
                 return False
             q = rp[k]
             if q is not None:
-                d, ep, sl, best, e = q
+                d, ep, sl, best, e = q[:5]
                 if leg_exit(d, e):
-                    v_ = pl(d, ep, o[j + 1], j + 1 - e); bal += v_; book(idx[j + 1], v_); rp[k] = None
+                    v_ = pl(d, ep, o[j + 1], j + 1 - e, q[5]); bal += v_; book(idx[j + 1], v_); rp[k] = None
                     continue
                 if trk > 0:
                     if d > 0: best = max(best, c[j]); sl = max(sl, best - trk * A[j])
                     else:     best = min(best, c[j]); sl = min(sl, best + trk * A[j])
-                    rp[k] = [d, ep, sl, best, e]
+                    rp[k] = [d, ep, sl, best, e, q[5]]
                 continue
             v = vp[k]
             if v is not None:
@@ -125,11 +126,12 @@ def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, res
             ep = o[j + 1]; sl = ep - sig * slk * A[j]
             nopen = sum(q is not None for q in rp)
             mx = max_open if max_open > 0 else (2 if bal < 500 else (3 if bal < 1000 else 9))   # 0 = otomatik (EA InpMaxOpen=0)
-            risk = lot * PX * slk * A[j] / ep
+            Le = notx * bal / PX if notx > 0 else lot
+            risk = Le * PX * slk * A[j] / ep
             if nopen >= mx or (cap > 0 and risk > cap * bal):
                 vp[k] = [sig, sl, ep, j + 1]
                 continue
-            rp[k] = [sig, ep, sl, ep, j + 1]; ntr += 1
+            rp[k] = [sig, ep, sl, ep, j + 1, Le]; ntr += 1
         peak = max(peak, bal); mdd = max(mdd, 1 - bal / peak)
         if bal < low: low = bal; low_t = idx[j]
     if reset:
