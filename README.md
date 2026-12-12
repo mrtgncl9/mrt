@@ -194,6 +194,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 29 | `Experts/BTC_29_Bol_Islem_Rejim.mq5` | Istek uzerine ("daha cok islem olmali"): surum 18 / 21 kurallari (testte kazanan tek kural seti), BTCUSDTm ve ETHUSDm grafigine ayri; ETH'de pozisyon 150 $ ve ayni anda en fazla 9 (BTC 470 $, 200 $ hesapta 2). 200 $ hesap testi (ETH spread %0.03): gunde 10 islem, ortalama gun +1.13 $, 57 baslangictan 5'i biter, son medyan 794 $ (surum 21: 6 islem, +0.59 $, 3/57). Gunde 200 $ YOK. Sadece demo |
 | 30 | `Experts/BTC_30_Sinirsiz_Rejim.mq5` | Istek uzerine ("BTC'de de gunluk sinirsiz islem"): surum 29, ama BTC grafigi de ayni anda en fazla 9 pozisyon (her grafikte 9 kolun hepsi). Test (ETH spread %0.03): gunde 14 islem, ortalama gun +2.79 $, ama 200 $ hesapta 57 baslangictan 23'u, 140 $ hesapta 29'u biter. ~1 000 $ kasa icin uygun. Sadece demo |
 | 31 | `Experts/BTC_31_Dakika_1000.mq5` | Istek uzerine ("BTC bot gunluk en az 1000 islem acmali"): surum 17 M1'de, her 1 dk mumunda onceki mumun yonune girer, mum bitince kapatir: gunde ~1440 islem, 0.01 lot; gun +200 / -100 $ olunca durur. DIKKAT: 0.01 lotta ortalama gun -85 $, 5 yilda arti gun %0.2, her yil ~-30 000 $; 140-200 $ kasa 2-3 gunde biter. Sadece demo |
+| 32 | `Experts/BTC_32_Hedef_300.mq5` | Istek uzerine ("gunluk kazanc en az BTC'de 300 dolar"): surum 9 (BTC gunde tek islem, stopta kasa gider) hedef +300 $. Test (her sabah 200 $, 2022-2026): +300 gun %38, 200 $ giden gun %55, ortalama gun +9.5 $ (2022-23 eksi, 2024-26 arti), en uzun kayip serisi 13 gun, en buyuk nakit dususu 14 413 $. Her gun 300 $ YOK. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1530,3 +1531,27 @@ yuzdeligi) devam ya da ters yone gir, 1 / 5 / 15 / 60 dk tut = 48 ayar.
   devam = surum 31): 0.01 lotta gunde -83 $.
 - Sonuc: gunde 1000 islemle kazanan kural bu veride YOK; yeni surum
   yazilmadi. Testte kazanan tek bol islemli bot surum 29 (gunde ~10 islem).
+
+## 32 - BTC Hedef 300 (istek uzerine: "gunluk kazanc en az BTC'de 300 dolar olmali")
+
+`Experts/BTC_32_Hedef_300.mq5` — BTCUSDTm. Surum 9 ile ayni (gunde tek islem,
+sinyal ya da 3 saat sonra H1 trend, stop %0.5, stopta kasanin tamami eksi 3 $
+gider, TP tam hedefte), varsayilan hedef +300 $. Kasada ne varsa riske girer.
+
+### Test (`Tools/research/btc_300.py`)
+
+BTCUSDT 1 dk 2022-02 .. 2026-12-10, hafta sonu dahil 1 774 gun, spread %0.0136:
+
+| kasa / hedef | hedefe ulasan gun | teori | kasa giden gun | ortalama gun | 1-10 Aralik 2026 |
+|---|---|---|---|---|---|
+| 200 $ / +200 | %49.6 | %49.6 | %46.4 | +8.0 $ | +1 603 $ (9/10) |
+| **200 $ / +300** | **%38.4** | %39.6 | %54.9 | **+9.5 $** | +2 006 $ (8/10) |
+| 200 $ / +400 | %31.1 | %33.0 | %60.3 | +11.0 $ | +1 015 $ (5/10) |
+| 140 $ / +300 | %29.0 | %31.4 | %61.7 | +7.1 $ | +815 $ (5/10) |
+
+- Hedef +300, her sabah 200 $ (kayipta yeniden yatir, kazancta cek): yillara
+  gore ortalama gun 2022 -7.1, 2023 -7.2, 2024 +14.7, 2025 +20.4, 2026 +31.8 $.
+  En uzun kayip serisi 13 gun; en buyuk nakit dususu 14 413 $ (bu plani
+  surdurmek icin gereken yedek). Hedef +200'de 4 630 $.
+- 1-10 Aralik 2026'daki 8/10 dusen piyasada trend yonunun tutmasindan; siradan
+  degil. Uzun vadede gunlerin ~%55'inde 200 $ gider. Sadece demo.
