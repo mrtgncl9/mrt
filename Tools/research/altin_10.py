@@ -19,8 +19,8 @@ def day(di, T, R, p, sp, mode, cap, target=200.0, loss=197.0, rng=None):
     if jend - j < 60: return None
     g = 0.0; n = 0; w = 0
     while j < jend - 1 and n < cap and g < target - 1e-6 and g > -loss + 1e-6:
-        base = {'rastgele': 'sinyal', 'rastgele_h': 'hemen'}.get(mode, mode)
-        x = next_entry(j, jend, base, n == 0)
+        base = {'rastgele': 'sinyal', 'rastgele_h': 'hemen', 'hemen0': 'hemen', 'rastgele_0': 'hemen'}.get(mode, mode)
+        x = next_entry(j, jend, base, n == 0 and not mode.endswith('0'))   # ...0: ilk islem de hemen
         j, pos = x
         if mode.startswith('rastgele'): pos = 1 if rng.random() < 0.5 else -1
         if j >= jend - 1: break

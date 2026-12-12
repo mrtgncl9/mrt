@@ -189,6 +189,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 24 | `Experts/BTC_24_Altin_Hizli_Kar.mq5` | Istek uzerine ("her islemde kar cok beklemesin"): altinda pozisyon yoksa hemen H1 trend yonunde girer, kar al 3 $ / stop 6 $ (fiyatta), 0.33 lot (islem basi ~+100 $), gunde ~3 islem; gunluk +200 $ ya da -200 $ olunca durur, TR 23:45 kapanir. DIKKAT: 108 ayarin 106'si 2022-2024'te eksi; bu ayar 2025-2026 testinde -22.7 $/gun, 1-10 Aralik 2026 -1 174 $ (8 gunun 1'i +200). Surum 23 bundan iyi. Sadece demo |
 | 25 | `Experts/BTC_25_Altin_Islem_50.mq5` | Istek uzerine ("her islem 50 dolar kar"): surum 23 gibi girer ama her islem net +50 $ olunca kapanir; gun +200 $ ya da -200 $ olana kadar siradaki sinyalle (3 saatte yoksa H1 trend) yeni islem acar, stop %0.20, TR 23:45 kapanir. DIKKAT: 36 ayarin hepsi eksi; bu ayar 2022-2024 -27.9 $/gun, 2025-2026 -18.3 $/gun, +200 gun %33-37, 1-10 Aralik 2026 +409 $ (8 gunun 5i). Surum 23 (gunlerin %50si +200, ortalama ~0) bundan iyi. Sadece demo |
 | 26 | `Experts/BTC_26_Altin_10_Islem.mq5` | Istek uzerine ("en kotu 10 islemde anca aliriz kucuk karla"): altinda gunde en fazla 10 islem, her islem +20 $ kar / -20 $ stop (ayarlanabilir), ilk islem surum 23 gibi, sonrakiler kapaninca hemen H1 trend yonunde; gun +200 / -200 $ olunca durur, TR 23:45 kapanir. DIKKAT: 72 ayarin hepsi eksi; bu ayar gunde 9.1 islem, +200 gun %0.1 (10/10 kazanmali), ortalama gun -9.7 $ (2022-24) / -3.9 $ (2025-26). Kar 40 / risk 40 ile +200 gun %6-8, 200 $ giden gun %12. Surum 23 (gunlerin %50si +200) hedefe daha cok ulasir. Sadece demo |
+| 27 | `Experts/BTC_27_Cok_Islem_60.mq5` | Istek uzerine ("gunluk en az 60 islem acmali"): BTCUSDTm ya da XAUUSDm; gun basinda hemen H1 trend yonunde girer, her islem +10 / -10 $, kapaninca hemen yenisi (en fazla 200), stop %0.10; gun +200 / -200 $ olunca durur. DIKKAT: islem arttikca kayip artar; BTC'de gunde 112 islem, ortalama gun -133.5 $ (2022-24) / -116.8 $ (2025-26), 200 $ giden gun %50, +200 gun %0.2; altinda gunde 57 islem, -40 / -67 $/gun. 140-200 $ kasayi birkac gunde bitirebilir. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1341,3 +1342,39 @@ Ayni test BTCUSDT 1 dk 2022 .. 2026-12-10, spread %0.0136, hafta sonu dahil:
 - BTC'de sonuc altinla ayni: H1 trend yonu rastgele yonden iyi degil, gun
   ortalamasi ~-10 $ (spread), +200'e neredeyse hic ulasmiyor. Hafta sonu
   gunleri -14.4 $, hafta ici -9.0 $.
+
+## 27 - Cok Islem 60+ (istek uzerine: "islem sayisi olabildince arttir, gunluk en az 60 islem acmali")
+
+`Experts/BTC_27_Cok_Islem_60.mq5` — BTCUSDTm ya da XAUUSDm grafigine. Surum
+26'nin kurallari, ama ilk islem de gun basinda hemen (H1 trend yonunde), her
+islem +10 $ karda ya da -10 $ stopta kapanir ve kapaninca hemen yenisi acilir
+(`InpMaxTrades` 200). Stop fiyatin %0.10'u (BTC ~48 $, altin ~3.7 $). Lot
+adimi riski %20'den az asiyorsa ust adim alinir (altinda 3 ons = 11 $), yoksa
+stop $ riski tutacak kadar acilir. Gun +200 $ / -200 $ (ya da kasa bitince)
+durur, TR 23:45 kapanir.
+
+### Test (`Tools/research/cok_islem.py`, sonuclar `cok_islem_btc.csv`, `cok_islem_xau.csv`)
+
+1 dk 2022 .. 2026-12-10, her sabah 200 $. Islem basi +T / -T (T = 10 / 20 /
+40 $) x stop %0.03 / 0.05 / 0.10 x en fazla 60 / 200 islem x (H1 trend / rastgele
+yon). BTC hafta sonu dahil, spread %0.0136; altin spread %0.01 ve %0.02.
+Secim (onceden): gunde ortalama 60+ islem acan ayarlardan 2022-2024 ortalamasi
+en iyi olan: +10 / -10, stop %0.10, en fazla 200.
+
+| sembol / ayar | gunde islem | islem kazanma | +200 $ gun 2022-24 / 2025-26 | 200 $ giden gun | ortalama gun 2022-24 / 2025-26 | 1-10 Aralik 2026 |
+|---|---|---|---|---|---|---|
+| **BTC +10 / -10, stop %0.10** | 112 | %44.3 | %0.2 / %0.1 | %49.5 | -133.5 $ / -116.8 $ | -1 439 $ (0/8) |
+| BTC ayni, rastgele yon | 108 | %43.8 | %0.3 / %0.6 | %55.1 | -138.1 $ / -121.8 $ | -1 845 $ |
+| BTC +10 / -10, stop %0.05 | 95 | %39.9 | %0 / %0 | %91.0 | -189.8 $ / -185.5 $ | -1 970 $ |
+| BTC +20 / -20, stop %0.10 | 64 | %44.3 | %6.0 / %7.0 | %76.4 | -149.4 $ / -133.1 $ | -1 176 $ (2/8) |
+| altin +10 / -10, stop %0.10 | 57 | %45.6 | %0.0 / %0.6 | %2.1 | -40.3 $ / -66.5 $ | -667 $ (1/8) |
+| altin +10 / -10, stop %0.05 | 97 | %41.5 | %0.1 / %0 | %59.1 | -155.6 $ / -174.1 $ | -1 576 $ |
+| (surum 26 BTC, en fazla 10 islem) | 9.7 | %47.2 | %0.2 / %0 | %0.5 | -11.4 $ / -9.9 $ | +440 $ |
+
+- Her islem spreadi oder: +10 / -10, stop %0.10 ile BTC'de islem basi ~1.2 $;
+  112 islem = gunde ~-130 $. Stop kisaldikca spread payi buyur, kazanma orani
+  duser (%0.03 stopta %36). Trend yonu rastgele yonden iyi degil.
+- 60 islemle +200 icin net 20 islem fazla kazanmak gerekir; bu neredeyse hic
+  olmuyor (%0.2), gunlerin yarisinda 200 $ gidiyor.
+- Sonuc: gunde 60+ islem testlerdeki en kotu secenek. Hedefe en sik ulasan
+  surum 23 (altin, tek islem, gunlerin %50'si +200). Sadece demo.
