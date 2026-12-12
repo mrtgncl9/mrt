@@ -190,6 +190,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 25 | `Experts/BTC_25_Altin_Islem_50.mq5` | Istek uzerine ("her islem 50 dolar kar"): surum 23 gibi girer ama her islem net +50 $ olunca kapanir; gun +200 $ ya da -200 $ olana kadar siradaki sinyalle (3 saatte yoksa H1 trend) yeni islem acar, stop %0.20, TR 23:45 kapanir. DIKKAT: 36 ayarin hepsi eksi; bu ayar 2022-2024 -27.9 $/gun, 2025-2026 -18.3 $/gun, +200 gun %33-37, 1-10 Aralik 2026 +409 $ (8 gunun 5i). Surum 23 (gunlerin %50si +200, ortalama ~0) bundan iyi. Sadece demo |
 | 26 | `Experts/BTC_26_Altin_10_Islem.mq5` | Istek uzerine ("en kotu 10 islemde anca aliriz kucuk karla"): altinda gunde en fazla 10 islem, her islem +20 $ kar / -20 $ stop (ayarlanabilir), ilk islem surum 23 gibi, sonrakiler kapaninca hemen H1 trend yonunde; gun +200 / -200 $ olunca durur, TR 23:45 kapanir. DIKKAT: 72 ayarin hepsi eksi; bu ayar gunde 9.1 islem, +200 gun %0.1 (10/10 kazanmali), ortalama gun -9.7 $ (2022-24) / -3.9 $ (2025-26). Kar 40 / risk 40 ile +200 gun %6-8, 200 $ giden gun %12. Surum 23 (gunlerin %50si +200) hedefe daha cok ulasir. Sadece demo |
 | 27 | `Experts/BTC_27_Cok_Islem_60.mq5` | Istek uzerine ("gunluk en az 60 islem acmali"): BTCUSDTm ya da XAUUSDm; gun basinda hemen H1 trend yonunde girer, her islem +10 / -10 $, kapaninca hemen yenisi (en fazla 200), stop %0.10; gun +200 / -200 $ olunca durur. DIKKAT: islem arttikca kayip artar; BTC'de gunde 112 islem, ortalama gun -133.5 $ (2022-24) / -116.8 $ (2025-26), 200 $ giden gun %50, +200 gun %0.2; altinda gunde 57 islem, -40 / -67 $/gun. 140-200 $ kasayi birkac gunde bitirebilir. Sadece demo |
+| 28 | `Experts/BTC_28_Bol_Islem_Zarar_30.mq5` | Istek uzerine ("200 dolari gunluk kaybetmicez, bol islemli en cok kazanci alcaz"): surum 27 + gunluk zarar siniri 30 $, stop %0.20, islem +10 / -10 $, gun +200 $ olunca durur (hedefsiz icin InpDailyTarget = 100000). DIKKAT: 72 ayarin hepsi eksi; BTC'de gunde 24 islem, gunlerin %77'si -30 $, %19'u arti, ortalama gun -14.5 $ (2022-24) / -11.3 $ (2025-26). Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1397,3 +1398,35 @@ sansi duser. Altin 1 dk 2022 .. 2026-12-10, spread %0.01, her sabah 200 $:
 - Her hedefte ortalama gun ~0: kazanilan gunler kaybedilen gunleri ancak
   karsilar. Her gun cok kazandiran bir ayar bulunmadi (surum 1-27).
 - Kasa 200 $'dan azsa sans da duser (140 $ ile +200 hedef ~%41).
+
+## 28 - Bol Islem, Gunluk Zarar 30 $ (istek uzerine: "200 dolari gunluk kaybetmicez, bol islemli en cok kazanci alcaz")
+
+`Experts/BTC_28_Bol_Islem_Zarar_30.mq5` — BTCUSDTm ya da XAUUSDm grafigine.
+Surum 27 gibi bol islem (gun basinda hemen H1 trend yonunde, her islem
+kapaninca hemen yenisi, +10 / -10 $), ama bugun 30 $ gidince o gun durur
+(`InpDailyLossUSD`; son islemin riski kalan hakla sinirli). Gun +200 $ olunca
+durur; hedefsiz calissin isterseniz `InpDailyTarget` = 100000. Stop %0.20.
+
+### Test (`Tools/research/kayip_sinir.py`, sonuclar `kayip_sinir_btc.csv`, `kayip_sinir_xau.csv`)
+
+1 dk 2022 .. 2026-12-10, her sabah 200 $. Islem +10 / 20 / 40 $ (risk ayni) x
+stop %0.10 / 0.20 x gunluk zarar 30 / 50 / 100 $ x hedef yok / +200 $; BTC
+(hafta sonu dahil, spread %0.0136) ve altin (spread %0.01). Secim (onceden):
+gunde 20+ islem acanlar icinde 2022-2024 ortalamasi en iyi olan.
+
+| sembol / ayar | gunde islem | -zarar siniri gun | arti gun | +200 gun | ortalama gun 2022-24 / 2025-26 | 1-10 Aralik 2026 |
+|---|---|---|---|---|---|---|
+| **BTC +10/-10, stop %0.20, zarar 30, hedef 200** | 24 | %77 | %19 | %1.0 | -14.5 $ / -11.3 $ | +40 $ (2/8 arti) |
+| BTC ayni, rastgele yon | 23 | %79 | %19 | %0.3 | -15.6 $ / -10.7 $ | -300 $ |
+| BTC ayni, zarar 50 | 35 | %64 | %25 | %1.2 | -21.8 $ / -16.7 $ | -102 $ |
+| BTC ayni, zarar 100 | 54 | %33 | %30 | %1.2 | -31.9 $ / -25.4 $ | -452 $ |
+| BTC ayni, hedefsiz | 24 | %77 | %19 | %0.2 | -15.0 $ / -11.7 $ | +160 $ |
+| altin +10/-10, stop %0.10, zarar 30 | 20 | %80 | %14 | %0 | -17.4 $ / -19.8 $ | -240 $ |
+| (en iyi ortalama, az islem: altin +40/-40, stop %0.20, zarar 30, hedef 200) | 3.5 | %82 | %16 | %7.3 | -4.1 $ / -1.1 $ | -10 $ |
+
+- 72 ayarin hepsinde ortalama gun eksi. Zarar siniri kuculdukce gunluk kayip
+  kuculur ama bol islemle gun sonuna kadar beklemek gunlerin cogunu o sinira
+  getirir: her islem spread oder, yon rastgeleden iyi degil.
+- Hedefsiz calismak (kari kosturmak) ortalamayi degistirmiyor.
+- 140 $ kasa bu ayarla ortalama ~10 gunde, art arda 5 kotu gunde (gunlerin
+  %77'si kotu) biter. Sadece demo.
