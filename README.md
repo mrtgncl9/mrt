@@ -1325,3 +1325,19 @@ bekle) x spread %0.01 / %0.02 = 72 ayar, gunde en fazla 20 islem.
 - Karsilastirma: surum 23 (tek islem, +200 hedef) gunlerin %50'sinde +200,
   ortalama gun ~0 $. Kucuk karla cok islem altinda ne daha cok kazandiriyor ne
   de hedefe daha sik ulasiyor. Sadece demo.
+
+### BTC'de (`Tools/research/btc_10.py`)
+
+12 Aralik 2026 cumartesi (altin kapali) bot BTCUSDTm M1'e takildi; kurallar
+sembolden bagimsiz calisir (0.20 lot, stop ~95 $ / TP ~100 $ fiyatta = -19 / +20 $).
+Ayni test BTCUSDT 1 dk 2022 .. 2026-12-10, spread %0.0136, hafta sonu dahil:
+
+| ayar | gunde islem | islem kazanma | +200 $ gun 2022-24 / 2025-26 | 200 $ giden gun | ortalama gun 2022-24 / 2025-26 | 1-10 Aralik 2026 |
+|---|---|---|---|---|---|---|
+| **kar 20 / risk 20, en fazla 10** | 9.7 | %47.2 | %0.2 / %0.0 | %0.5 | -11.4 $ / -9.9 $ | +440 $ (0/8) |
+| ayni, rastgele yon | 9.7 | %47.2 | %0.3 / %0.1 | %0.2 | -11.8 $ / -9.0 $ | -120 $ |
+| kar 40 / risk 40, en fazla 10 | 9.1 | %47.4 | %7.4 / %7.7 | %13.7 | -20.9 $ / -15.2 $ | +640 $ (2/8) |
+
+- BTC'de sonuc altinla ayni: H1 trend yonu rastgele yonden iyi degil, gun
+  ortalamasi ~-10 $ (spread), +200'e neredeyse hic ulasmiyor. Hafta sonu
+  gunleri -14.4 $, hafta ici -9.0 $.

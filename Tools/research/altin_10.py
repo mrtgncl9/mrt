@@ -12,6 +12,7 @@ import altin_400 as A
 from altin_kisa import walk2
 from altin_50 import next_entry, TRD
 o1, t1 = A.o1, A.t1
+MINQ = 1.0                                      # en kucuk pozisyon: altinda 0.01 lot = 1 ons
 
 def day(di, T, R, p, sp, mode, cap, target=200.0, loss=197.0, rng=None):
     j, jend = A.D0[di], A.D1[di]
@@ -25,7 +26,7 @@ def day(di, T, R, p, sp, mode, cap, target=200.0, loss=197.0, rng=None):
         if j >= jend - 1: break
         ep = o1[j]; d = p * ep
         risk = min(R, loss + g); need = min(T, target - g)
-        oz = max(1.0, risk / (d + ep * sp)); tpd = (need + oz * ep * sp) / oz
+        oz = max(MINQ, risk / (d + ep * sp)); tpd = (need + oz * ep * sp) / oz
         xp, res, kx = A_walk(j, jend, pos, ep - pos * d, ep + pos * tpd)
         pl = oz * pos * (xp - ep) - oz * ep * sp
         g += pl; n += 1; w += pl > 0
