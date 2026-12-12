@@ -1514,3 +1514,19 @@ lotta islem basi 0.064 $), gunde 1439 islem:
   gunde ~-90 $ en kucuk lotta bile. Her yil ~-30 000 $, 5 yilda arti gun yok
   denecek kadar az. 0.05 lotta 200 $ gunlerin %99'unda ayni gun biter.
 - 140-200 $ kasa 2-3 gunde biter. Sadece demo.
+
+### "Kazanacak sekilde" (`Tools/research/btc_1000_kazan.py`, sonuclar `btc_1000_kazan.csv`)
+
+1 dk BTC mumu ortalama %0.043 oynar; spread %0.0136. 1 dk tutulan islemin basa
+bas olmasi icin yonu ~%66 dogru bilmek gerekir (bulunan: %48-49). Filtreli
+kurallar: onceki 1 dk mumu buyukse (son 1 gunun %0 / 50 / 80 / 90 / 95 / 99
+yuzdeligi) devam ya da ters yone gir, 1 / 5 / 15 / 60 dk tut = 48 ayar.
+
+- 48 ayarin HEPSI hem 2022-2024'te hem 2025-2026'da islem basi eksi
+  (-0.5 .. -2.2 bp; spread 1.36 bp). Yani spread oncesi kazanc ~0: dakika
+  hareketinde spreadi asan bir yon bilgisi bulunamadi.
+- Filtre sikilastikca dogru yon %54'e cikiyor ama islem sayisi gunde 17'ye
+  iniyor ve yine eksi. Gunde 1000+ islem acan en iyi ayar (filtresiz, 1 dk,
+  devam = surum 31): 0.01 lotta gunde -83 $.
+- Sonuc: gunde 1000 islemle kazanan kural bu veride YOK; yeni surum
+  yazilmadi. Testte kazanan tek bol islemli bot surum 29 (gunde ~10 islem).
