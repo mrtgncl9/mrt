@@ -181,6 +181,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 16 | `Experts/BTC_16_Saatlik_100.mq5` | Istek uzerine ("saatte en az 100 islem"): pozisyon yoksa hemen H1 trend yonunde girer, 0.50 lot, fiyat 10 $ lehine gidince ya da en gec 60 sn sonra kapatir, gunluk +400 $ hedef. DIKKAT: saatte ~126 islem; islem basi ortalama -7 $ / lot (spread); 0.50 lotta testteki her gun 200 $ bitti, medyan yarim saatte |
 | 17 | `Experts/BTC_17_Mum_3dk.mq5` | Istek uzerine ("3 dk mumda yonu bil, al cik, o kadar bekle"): her M3 mumunun basinda tahmin edilen yone girer, mum bitince kapatir (saatte 20 islem), 0.50 lot, gunluk +400 $ hedef. DIKKAT: 2022-2026 testinde 4 tahmin kuralinin hicbiri yonu %50.5'ten fazla bilmedi (basa bas icin ~%59 gerekir); 0.50 lotta gunlerin %97-99'unda 200 $ bitti |
 | **18** | `Experts/BTC_18_Rejim_Kollar.mq5` | **ONERILEN (13'un yerine).** Istek uzerine ("tahmin eden, kazanan, bol islemli"): H1 bant rejimi (Bollinger 50/2.5) + 9 kol (surum 14'un A/B/C/D'si + 2022-2024'e gore onceden kurala bagli secilen 5 kol). 0.01 lot her yil arti (2022..2026: +506/+571/+1099/+940/+708 $; 2025-2026 secimde kullanilmadi), limitsiz gunde 7.3 islem. Ayni anda en fazla pozisyon OTO (200 $'da 2, gunde ~3 islem; 1000 $ ustu 9, gunde ~7), %5 risk siniri. 200 $ / 0.01 lot: son bakiye medyan 470 $, ama 57 baslangicin 7'sinde 200 $ alti, 2'sinde fiilen bitti. Gunde 400 $ YOK |
+| 19 | `Experts/BTC_19_Hedef_200.mq5` | Istek uzerine ("gunluk kazanc en az 200 $"): surum 18 kurallari + gunluk hedef (varlik gun basi + 200 $ olunca hepsi kapanir, 08:00 TR'ye kadar durur), 0.20 lot, en fazla 2 pozisyon, risk siniri yok. DIKKAT: her sabah 200 $ ile gunlerin %28'inde +200 $, %16'sinda 200 $ biter, ortalama gun ~+3 $; 200 $ gercek hesapta 57 baslangicin 51'inde hesap sifirlandi (medyan 5 gun). Ortalama 200 $/gun icin ~1 lot ve ~100 000 $ gerekir |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -907,3 +908,30 @@ Medyan gun eksi: gunlerin cogu kucuk kayip, az sayida gun buyuk kazanc. Ortalama
 sifirlandi (medyan 3.2 / 1.4 gunde); 1 hafta sonra medyan bakiye 0 $. 0.05 lot limit 2:
 37/57 sifirlandi. Her sabah 200 $ eklenirse 0.20 lot limit 9: gunlerin %42'sinde 200 $
 biter, %6.9'unda +400 $ ustu, ortalama gun +20 $ (4.75 yilda 175 202 $ eklendi).
+
+## 19 - BTC Hedef 200 Bot (istek uzerine, 200 $ hesapla hedef tutmuyor)
+
+`Experts/BTC_19_Hedef_200.mq5` — istek: "gunluk kazanc en az 200 dolar
+olmali". Surum 18'in kurallari aynen; ek olarak sunucu saati
+`InpDayStartHour` (5 = 08:00 TR) yeni gun: acik pozisyonlar kapanir, gun basi
+varligi kaydedilir. Varlik gun basi + `InpDailyTarget` (200 $) olunca hepsi
+kapanir, ertesi sabaha kadar islem yok (yatirilan para hedefe sayilmaz).
+Varsayilan 0.20 lot, `InpMaxOpen` 2, `InpMaxRiskPct` 0. Panelde gun basi
+varlik, bugunku K/Z / hedef ve hedefe kalan.
+
+### Test (`Tools/research/hedef200.py`, EA kopyasi, 2022-03 .. 2026-11, 1736 gun)
+
+Her sabah 200 $ (fazlasi cekilir, biterse 200 $ eklenir):
+
+| lot / limit | +200 $ gun | 200 $ biten gun | ortalama gun | NET (eklenen) |
+|---|---|---|---|---|
+| 0.10 / 2 | %14.7 | %3 | +3.3 $ | +5 656 $ (59 494 $) |
+| **0.20 / 2 (varsayilan)** | %28.0 | %16 | +2.7 $ | +4 647 $ (98 446 $) |
+| 0.30 / 2 | %33.6 | %25 | +2.8 $ | +4 902 $ (115 882 $) |
+| 0.50 / 2 | %37.7 | %33 | -0.1 $ | -101 $ (133 246 $) |
+| 0.20 / 9 | %32.4 | %28 | -3.0 $ | -5 205 $ (121 246 $) |
+
+200 $ gercek hesap (para eklenmez), 57 baslangic: 0.20 / 2 ile 51/57 hesap
+sifirlandi (medyan 5 gun), 0.05 / 2 ile 37/57 (medyan 36 gun). Ortalama gunde
+~200 $ icin 1.0 lot ve ~100 000 $ hesap: ortalama gun +209 $, gunlerin %54'u
+eksi, en kotu gun -19 114 $, en dusuk bakiye 57 317 $.

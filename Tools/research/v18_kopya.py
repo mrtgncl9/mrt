@@ -36,27 +36,38 @@ for code, t, p1, p2, sl, tr in LEGS:
         s = np.where(up & (REG > 0), 1, np.where(dn & (REG < 0), -1, 0)); xl, xs = dn, up
     SIG.append(np.nan_to_num(s).astype(int)); EXL.append(np.asarray(xl)); EXS.append(np.asarray(xs))
 
-def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, reset=False):
+def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, reset=False, target=0.0, dayclose=False):
     """log: liste verilirse her kapanan islem (zaman, $) eklenir. reset=True: her sabah 05:00 UTC (08:00 TR) bakiye
-    bal0'a getirilir (fazlasi cekilir, eksigi eklenir); hesap biterse pozisyonlar kapanir, ertesi sabah bal0 ile devam."""
+    bal0'a getirilir (fazlasi cekilir, eksigi eklenir); hesap biterse pozisyonlar kapanir, ertesi sabah bal0 ile devam.
+    target > 0: gun icinde varlik gun basi bakiyesi + target olunca hepsi kapanir, ertesi 08:00 TR'ye kadar islem yok.
+    dayclose: her 08:00 TR'de acik pozisyonlar kapanir (gunluk hesap temiz baslar)."""
     i0, i1 = np.searchsorted(idx, pd.Timestamp(start)), np.searchsorted(idx, pd.Timestamp(end))
     L = len(LEGS)
     rp = [None] * L      # gercek: [dir, ep, sl, best, e(giris mumu)]
     vp = [None] * L      # sanal:  [dir, sl, best, e]
     bal = bal0; peak = bal0; mdd = 0.0; ntr = 0; low = bal0; low_t = None
     dead = False; dep = bal0; wd = 0.0; days = []          # reset modu: gunluk sonuc (bal0'a gore)
+    day0 = bal0; paused = False; nhit = 0; nday = 1
     def book(t, v):
         if log is not None: log.append((t, v))
     def pl(d, ep, xp, bars): return lot * PX * (d * (xp / ep - 1) - COST - HB * bars)
     for j in range(i0, min(i1, n - 1)):
-        if reset and j > i0 and idx[j].hour == 5 and idx[j].minute == 0:
+        morning = j > i0 and idx[j].hour == 5 and idx[j].minute == 0
+        if morning and dayclose and not dead:
+            for k in range(L):
+                q = rp[k]
+                if q is not None:
+                    v_ = pl(q[0], q[1], o[j], j - q[4]); bal += v_; book(idx[j], v_); rp[k] = None
+            vp = [None] * L
+        if reset and morning:
             if dead: days.append(-bal0); dep += bal0
             else:
                 days.append(bal - bal0)
                 if bal > bal0: wd += bal - bal0
                 else: dep += bal0 - bal
             bal = bal0; dead = False
-        if dead: continue
+        if morning: day0 = bal; paused = False; nday += 1
+        if dead or paused: continue
         # 1) mum icinde gercek stoplar
         for k in range(L):
             q = rp[k]
@@ -69,8 +80,15 @@ def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, res
         if any(q is not None for q in rp):
             worst = min(bal + sum(pl(q[0], q[1], px, j - q[4] + 1) for q in rp if q is not None) for px in (l[j], h[j]))
             if worst <= 0:
-                if not reset: return dict(bal=0.0, dead=True, mdd=1.0, n=ntr, low=0.0, low_t=idx[j])
+                if not reset: return dict(bal=0.0, dead=True, mdd=1.0, n=ntr, low=0.0, low_t=idx[j], nhit=nhit, nday=nday)
                 book(idx[j], -bal); dead = True; bal = 0.0; rp = [None] * L; vp = [None] * L
+                continue
+        if target > 0:
+            op_ = [q for q in rp if q is not None]
+            best = max(bal + sum(pl(q[0], q[1], px, j - q[4] + 1) for q in op_) for px in (l[j], h[j])) if op_ else bal
+            if best >= day0 + target:
+                if op_: book(idx[j], day0 + target - bal); bal = day0 + target
+                rp = [None] * L; vp = [None] * L; paused = True; nhit += 1
                 continue
         # 3) mum kapanisi: kollar sirayla (EA ProcessLeg)
         for k, (code, t, p1, p2, slk, trk) in enumerate(LEGS):
@@ -116,7 +134,7 @@ def run_ea(start, end, max_open=3, cap=0.05, lot=0.01, bal0=200.0, log=None, res
         if bal < low: low = bal; low_t = idx[j]
     if reset:
         return dict(days=np.array(days), dep=dep, wd=wd, net=wd - dep + (0.0 if dead else bal), n=ntr)
-    return dict(bal=bal, dead=False, mdd=mdd, n=ntr, low=low, low_t=low_t)
+    return dict(bal=bal, dead=False, mdd=mdd, n=ntr, low=low, low_t=low_t, nhit=nhit, nday=nday)
 
 if __name__ == '__main__':
     import time; t0 = time.time()
