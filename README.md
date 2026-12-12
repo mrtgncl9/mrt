@@ -188,6 +188,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 23 | `Experts/BTC_23_Altin_Kisa_Hedef.mq5` | Istek uzerine ("kar hedefi cok uzun tutma"): surum 22 ile ayni, kar hedefi +200 $ (bakiye 400 $ olunca durur), TP fiyatta ~4 $, islem medyan ~1 saat. Testte gunlerin ~%50'si +200 $, ~%50'si -200 $; ortalama gun ~0 $ (spread %0.01), spread %0.02'de eksi. 1-10 Aralik 2026: 8 gunun 4'u kazanc, +12 $. Sadece demo |
 | 24 | `Experts/BTC_24_Altin_Hizli_Kar.mq5` | Istek uzerine ("her islemde kar cok beklemesin"): altinda pozisyon yoksa hemen H1 trend yonunde girer, kar al 3 $ / stop 6 $ (fiyatta), 0.33 lot (islem basi ~+100 $), gunde ~3 islem; gunluk +200 $ ya da -200 $ olunca durur, TR 23:45 kapanir. DIKKAT: 108 ayarin 106'si 2022-2024'te eksi; bu ayar 2025-2026 testinde -22.7 $/gun, 1-10 Aralik 2026 -1 174 $ (8 gunun 1'i +200). Surum 23 bundan iyi. Sadece demo |
 | 25 | `Experts/BTC_25_Altin_Islem_50.mq5` | Istek uzerine ("her islem 50 dolar kar"): surum 23 gibi girer ama her islem net +50 $ olunca kapanir; gun +200 $ ya da -200 $ olana kadar siradaki sinyalle (3 saatte yoksa H1 trend) yeni islem acar, stop %0.20, TR 23:45 kapanir. DIKKAT: 36 ayarin hepsi eksi; bu ayar 2022-2024 -27.9 $/gun, 2025-2026 -18.3 $/gun, +200 gun %33-37, 1-10 Aralik 2026 +409 $ (8 gunun 5i). Surum 23 (gunlerin %50si +200, ortalama ~0) bundan iyi. Sadece demo |
+| 26 | `Experts/BTC_26_Altin_10_Islem.mq5` | Istek uzerine ("en kotu 10 islemde anca aliriz kucuk karla"): altinda gunde en fazla 10 islem, her islem +20 $ kar / -20 $ stop (ayarlanabilir), ilk islem surum 23 gibi, sonrakiler kapaninca hemen H1 trend yonunde; gun +200 / -200 $ olunca durur, TR 23:45 kapanir. DIKKAT: 72 ayarin hepsi eksi; bu ayar gunde 9.1 islem, +200 gun %0.1 (10/10 kazanmali), ortalama gun -9.7 $ (2022-24) / -3.9 $ (2025-26). Kar 40 / risk 40 ile +200 gun %6-8, 200 $ giden gun %12. Surum 23 (gunlerin %50si +200) hedefe daha cok ulasir. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1285,3 +1286,42 @@ sinyal bekle) x islem basi risk 50/100/200 $ x stop %0.10/0.15/0.20 x spread
 - Karsilastirma: surum 23 (tek islem, +200 hedef, TP ~4 $) gunlerin %50'sinde
   +200, ortalama gun ~0 $, 1 247 gun net +1 613 $. Islem basi 50 $ altinda
   daha az kazandiriyor; surum 23 daha iyi. Sadece demo.
+
+## 26 - Altin 10 Islem (istek uzerine: "gunde tek islemle 200-400 alamayiz, en kotu 10 islemde anca aliriz kucuk karla")
+
+`Experts/BTC_26_Altin_10_Islem.mq5` — XAUUSDm grafigine. Her islem net +20 $
+karda (`InpTradeTargetUSD`) ya da -20 $ stopta (`InpTradeRiskUSD`) kapanir;
+gunde en fazla 10 islem (`InpMaxTrades`). Gun toplami +200 $ olunca ya da
+-200 $ gidince o gun durur. Ilk islem surum 23 gibi (sinyal, 3 saatte yoksa H1
+trend); sonraki islemler kapanistan `InpNextWaitMin` (0) dk sonra H1 trend
+yonunde. Stop fiyatin %0.20'si; 0.01 lot adimi yuzunden lot kucuk kalirsa stop
+ve TP fiyatta genisler, $ tutarlari ayni kalir. 20:45 sunucuda (TR 23:45)
+kapanir; gun bilgisi yeniden baslatmada korunur.
+
+### Test (`Tools/research/altin_10.py`, sonuclar `altin_10_sonuc.csv`)
+
+Altin 1 dk 2022 .. 2026-12-10, her sabah 200 $. Islem basi kar 20 / 40 $ x risk
+karin 1 / 2 / 3 kati x stop %0.05 / 0.10 / 0.20 x giris (hemen trend / sinyal
+bekle) x spread %0.01 / %0.02 = 72 ayar, gunde en fazla 20 islem.
+
+- 72 ayarin hepsinde ortalama gun eksi. Islemlerin kazanma orani risk/(risk+kar)
+  oranina esit ya da biraz alti (kar = risk iken %48); rastgele yonle de ayni:
+  yon tahmini yok, her islem ~1 $ spread oder, islem arttikca kayip artar.
+- 2022-2024 ortalamasi en iyi ayar (sinyal bekle, kar 20 / risk 20) gunde
+  sadece 4.6 islem aciyor ve +200'e hic ulasmiyor (-5.1 $/gun). Gunde ~10
+  islem icin "hemen" girisliler icinden en iyisi secildi (kar 20 / risk 20 /
+  stop %0.20); 10 islem siniri 20'den iyi cikti:
+
+| ayar (spread %0.01) | gunde islem | +200 $ gun 2022-24 / 2025-26 | 200 $ giden gun | ortalama gun 2022-24 / 2025-26 | 1-10 Aralik 2026 |
+|---|---|---|---|---|---|
+| **kar 20 / risk 20, en fazla 10** | 9.1 | %0.1 / %0.0 | %0.1 | -9.7 $ / -3.9 $ | +120 $ (0/8) |
+| kar 20 / risk 20, en fazla 20 | 13.7 | %0.5 / %0.2 | %1.1 | -11.4 $ / -11.0 $ | -80 $ |
+| kar 40 / risk 40, en fazla 10 | 8.7 | %5.8 / %8.1 | %11.8 | -18.4 $ / -7.8 $ | +280 $ (1/8) |
+| kar 40 / risk 40, en fazla 20 | 11.6 | %10.0 / %16.6 | %18.1 | -20.9 $ / -12.7 $ | +3 $ (1/8) |
+| kar 40 / risk 40, hedef +400 | 12.5 | %0.5 / %0.2 (+400) | %18.1 | -20.2 $ / -17.2 $ | -117 $ |
+
+- Neden +200 zor: kar 20 ile +200 icin 10 islemin 10'unu kazanmak gerekir
+  (%48 ile 1 000 gunde ~1 kez); kayiplar karlari siler.
+- Karsilastirma: surum 23 (tek islem, +200 hedef) gunlerin %50'sinde +200,
+  ortalama gun ~0 $. Kucuk karla cok islem altinda ne daha cok kazandiriyor ne
+  de hedefe daha sik ulasiyor. Sadece demo.
