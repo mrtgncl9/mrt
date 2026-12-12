@@ -191,6 +191,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 26 | `Experts/BTC_26_Altin_10_Islem.mq5` | Istek uzerine ("en kotu 10 islemde anca aliriz kucuk karla"): altinda gunde en fazla 10 islem, her islem +20 $ kar / -20 $ stop (ayarlanabilir), ilk islem surum 23 gibi, sonrakiler kapaninca hemen H1 trend yonunde; gun +200 / -200 $ olunca durur, TR 23:45 kapanir. DIKKAT: 72 ayarin hepsi eksi; bu ayar gunde 9.1 islem, +200 gun %0.1 (10/10 kazanmali), ortalama gun -9.7 $ (2022-24) / -3.9 $ (2025-26). Kar 40 / risk 40 ile +200 gun %6-8, 200 $ giden gun %12. Surum 23 (gunlerin %50si +200) hedefe daha cok ulasir. Sadece demo |
 | 27 | `Experts/BTC_27_Cok_Islem_60.mq5` | Istek uzerine ("gunluk en az 60 islem acmali"): BTCUSDTm ya da XAUUSDm; gun basinda hemen H1 trend yonunde girer, her islem +10 / -10 $, kapaninca hemen yenisi (en fazla 200), stop %0.10; gun +200 / -200 $ olunca durur. DIKKAT: islem arttikca kayip artar; BTC'de gunde 112 islem, ortalama gun -133.5 $ (2022-24) / -116.8 $ (2025-26), 200 $ giden gun %50, +200 gun %0.2; altinda gunde 57 islem, -40 / -67 $/gun. 140-200 $ kasayi birkac gunde bitirebilir. Sadece demo |
 | 28 | `Experts/BTC_28_Bol_Islem_Zarar_30.mq5` | Istek uzerine ("200 dolari gunluk kaybetmicez, bol islemli en cok kazanci alcaz"): surum 27 + gunluk zarar siniri 30 $, stop %0.20, islem +10 / -10 $, gun +200 $ olunca durur (hedefsiz icin InpDailyTarget = 100000). DIKKAT: 72 ayarin hepsi eksi; BTC'de gunde 24 islem, gunlerin %77'si -30 $, %19'u arti, ortalama gun -14.5 $ (2022-24) / -11.3 $ (2025-26). Sadece demo |
+| 29 | `Experts/BTC_29_Bol_Islem_Rejim.mq5` | Istek uzerine ("daha cok islem olmali"): surum 18 / 21 kurallari (testte kazanan tek kural seti), BTCUSDTm ve ETHUSDm grafigine ayri; ETH'de pozisyon 150 $ ve ayni anda en fazla 9 (BTC 470 $, 200 $ hesapta 2). 200 $ hesap testi (ETH spread %0.03): gunde 10 islem, ortalama gun +1.13 $, 57 baslangictan 5'i biter, son medyan 794 $ (surum 21: 6 islem, +0.59 $, 3/57). Gunde 200 $ YOK. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1430,3 +1431,36 @@ gunde 20+ islem acanlar icinde 2022-2024 ortalamasi en iyi olan.
 - Hedefsiz calismak (kari kosturmak) ortalamayi degistirmiyor.
 - 140 $ kasa bu ayarla ortalama ~10 gunde, art arda 5 kotu gunde (gunlerin
   %77'si kotu) biter. Sadece demo.
+
+## 29 - Bol Islem Rejim (istek uzerine: "daha cok islem olmali, boyle ne kazancaz gunluk")
+
+`Experts/BTC_29_Bol_Islem_Rejim.mq5` — BTCUSDTm ve ETHUSDm grafigine AYRI AYRI.
+Surum 18 / 21 kurallari (rejim + 9 kol, testte her yil arti kalan tek kural
+seti), sadece OTO ayarlar farkli: BTC grafiginde 470 $ (~0.01 lot) ve bakiyeye
+gore en fazla 2 / 3 / 9 pozisyon (surum 18 ile ayni); ETH grafiginde pozisyon
+150 $ ve en fazla 9. Magic 20261260 (surum 18 / 21 ile karismaz).
+
+### Test (`Tools/research/daha_cok_islem.py`)
+
+Islem sayisi, ayni anda acik pozisyon siniri ve sembol sayisiyla artar. EA
+kopyasi, 200 $ TEK hesap, 57 ay basi baslangic -> 2026-12-01 (IYIMSER: acik
+pozisyonun mum ici zarari sayilmaz). BTC spread %0.0136, ETH / BNB / TRX %0.03.
+Secim (onceden): 57'den en fazla 3'u biten ayarlar icinde en cok islem; bunu
+sadece surum 21 gecti (6 islem). Daha cok islem isteyene en yakin ayar:
+
+| ayar ($ pozisyon / en fazla pozisyon) | gunde islem | ortalama gun | biten | son medyan | 1-10 Aralik 2026 |
+|---|---|---|---|---|---|
+| BTC 470/2 (surum 18) | 3.1 | +0.43 $ | 0/57 | 592 $ | +202 $ |
+| BTC 470/2 + ETH 235/2 (surum 21) | 6.0 | +0.59 $ | 3/57 | 648 $ | +163 $ |
+| **BTC 470/2 + ETH 150/9 (surum 29)** | **10.1** | **+1.13 $** | 5/57 | 794 $ | +155 $ |
+| ayni, ETH spread %0.05 | 10.1 | +0.93 $ | 12/57 | 575 $ | +153 $ |
+| BTC 470/2 + ETH 235/9 | 10.1 | +1.53 $ | 18/57 | 418 $ | +129 $ |
+| BTC 470/9 | 7.3 | +2.09 $ | 18/57 | 819 $ | +376 $ |
+| BTC 470/2 + ETH / BNB / TRX 150/9 | 22.4 | +1.94 $ | 21/57 | 354 $ | +328 $ |
+| BTC 470/9 + ETH / BNB / TRX 150/9 | 26.6 | +3.59 $ | 26/57 | 696 $ | +502 $ |
+
+- Kazanan kuralla islem arttikca ortalama gun de artiyor (gunde +0.4 $ -> +3.6 $),
+  ama 200 $ hesapta ayni anda cok pozisyon hesabi bitirme olasiligini hizla
+  buyutuyor. BNB / TRX'in artisi neredeyse tamamen 2024'ten (TRX +2 334 $).
+- Gunde 200 $ hicbirinde yok (+200 gun en fazla %1.7). Ortalama 200 $/gun icin
+  ~60 bin $ sermaye gerekir. Sadece demo.
