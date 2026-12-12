@@ -186,6 +186,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 21 | `Experts/BTC_21_Coklu_Sembol.mq5` | Istek uzerine ("sembol degistirelim, gerekirse tum sembolleri dene"): 20 kripto sembol (PAXG = altin yerine) iki kuralla, ayara dokunmadan test edildi; BTC'den iyi sembol yok, ETH ayni duzeyde, gerisi eksi ya da cok zayif. Surum 18 kurallari her sembolde: BTCUSDTm ve ETHUSDm grafigine ayri ekleyin, pozisyon $ ile (OTO: BTC 470 $ ~0.01 lot, ETH 235 $). 200 $ tek hesap, 57 baslangic (iyimser): BTC + ETH son medyan 782 $, 2/57 biter (sadece BTC 592 $, 0/57); 2023 -26 $. Gunde ~6 islem. DIKKAT: ETH spreadi bilinmiyor (> %0.03 ise bot ETH'de islem acmaz). Gunde 200 $ YOK: ortalama 200 $/gun icin ~0.6 lot BTC + ~14 000 $ ETH ve ~60 bin $ hesap gerekir |
 | 22 | `Experts/BTC_22_Altin_Hedef_400.mq5` | Istek uzerine ("altinda gunluk 400 kazanirsak olur"): surum 9 Hedef Avcisi altina uyarlandi. Gunde tek islem, stop %0.15, lot stopta en fazla 200 $ gidecek kadar (kar kasada kalir), TP tam +400 $, 20:45 sunucuda (TR 23:45) kapanir. DIKKAT: altin 1 dk 2022-2026 testinde gunlerin %33'unde +400 $, %67'sinde 200 $ gider, ortalama gun ~0 $ (spread %0.01); rastgele yon de ayni (%32). 1-10 Aralik 2026: 8 gunun 2'sinde +400. 200 $ gercek hesap: ilk gun %67 biter, 20 gun sonra %11 ayakta. Sadece demo |
 | 23 | `Experts/BTC_23_Altin_Kisa_Hedef.mq5` | Istek uzerine ("kar hedefi cok uzun tutma"): surum 22 ile ayni, kar hedefi +200 $ (bakiye 400 $ olunca durur), TP fiyatta ~4 $, islem medyan ~1 saat. Testte gunlerin ~%50'si +200 $, ~%50'si -200 $; ortalama gun ~0 $ (spread %0.01), spread %0.02'de eksi. 1-10 Aralik 2026: 8 gunun 4'u kazanc, +12 $. Sadece demo |
+| 24 | `Experts/BTC_24_Altin_Hizli_Kar.mq5` | Istek uzerine ("her islemde kar cok beklemesin"): altinda pozisyon yoksa hemen H1 trend yonunde girer, kar al 3 $ / stop 6 $ (fiyatta), 0.33 lot (islem basi ~+100 $), gunde ~3 islem; gunluk +200 $ ya da -200 $ olunca durur, TR 23:45 kapanir. DIKKAT: 108 ayarin 106'si 2022-2024'te eksi; bu ayar 2025-2026 testinde -22.7 $/gun, 1-10 Aralik 2026 -1 174 $ (8 gunun 1'i +200). Surum 23 bundan iyi. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1219,3 +1220,33 @@ hedef icin stop 2022-2024 ortalama gunune gore secildi:
 2022-2024'te her hedef hafif eksi, daha oynak 2025-2026'da hafif arti: toplamda
 sifira yakin. Cok kisa hedefte (+50, +100) spread kazancin buyuk payini yer.
 Spread %0.02'de her hedef eksi. Sadece demo.
+
+## 24 - Altin Hizli Kar Bot (istek uzerine: "her islemde kar cok beklemesin")
+
+`Experts/BTC_24_Altin_Hizli_Kar.mq5` — XAUUSDm grafigine. Surum 15'in (Hizli
+Hedef) cok islem mantigi altina uyarlandi: pozisyon yoksa hemen H1 EMA50
+yonunde girer; kar al fiyatta 3 $, stop 6 $; lot islem basi ~100 $ brut kar
+olacak kadar (0.33). Gun ici +200 $ kar ya da -200 $ zarar olunca hepsi
+kapanir, sabaha kadar durur; 20:45 sunucuda (TR 23:45) acik islem kapanir.
+`InpMaxHoldMin` ile islem suresi sinirlanabilir (varsayilan kapali).
+
+### Test (`Tools/research/altin_hizli.py`, sonuclar `altin_hizli_sonuc.csv`)
+
+Altin 1 dk 2022-02 .. 2026-11, her sabah 200 $. 3 yon (H1 trend, M1
+momentum, rastgele) x kar al 1/2/3 $ x stop 1-2 kat x islem basi 50/100 $ x
+sure siniri 15/30 dk/yok = 108 ayar; secim 2022-2024 ortalama gunune gore.
+
+- 108 ayarin 106'si 2022-2024'te ortalama gun eksi (yon ortalamalari: trend
+  -91, momentum -92, rastgele -88 $/gun). Sure siniri her zaman kotulestirdi.
+- Secilen (H1 trend, TP 3 $, stop 6 $, 0.33 lot, sure yok):
+
+| spread | +200 $ gun | 200 $ giden gun | ortalama gun | gunde islem |
+|---|---|---|---|---|
+| %0.005 | %40.2 | %55.7 | +2.2 $ | 3.2 |
+| **%0.01** | **%39.7** | **%56.1** | **-6.9 $** | 3.2 |
+| %0.02 | %37.9 | %57.8 | -24.6 $ | 3.3 |
+
+- 2022-2024 +3.4 $/gun ama 2025-2026 (test) -22.7 $/gun; 1-10 Aralik 2026
+  -1 174 $ (8 gunun 1'i +200). Ayni ayar rastgele yonle 2022-24'te +2.9 $/gun.
+- Karsilastirma: surum 23 (tek islem, +200 hedef) gunlerin %50'sinde +200,
+  ortalama gun ~0 $. Kucuk karla cok islem altinda daha kotu. Sadece demo.
