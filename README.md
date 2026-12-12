@@ -187,6 +187,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 22 | `Experts/BTC_22_Altin_Hedef_400.mq5` | Istek uzerine ("altinda gunluk 400 kazanirsak olur"): surum 9 Hedef Avcisi altina uyarlandi. Gunde tek islem, stop %0.15, lot stopta en fazla 200 $ gidecek kadar (kar kasada kalir), TP tam +400 $, 20:45 sunucuda (TR 23:45) kapanir. DIKKAT: altin 1 dk 2022-2026 testinde gunlerin %33'unde +400 $, %67'sinde 200 $ gider, ortalama gun ~0 $ (spread %0.01); rastgele yon de ayni (%32). 1-10 Aralik 2026: 8 gunun 2'sinde +400. 200 $ gercek hesap: ilk gun %67 biter, 20 gun sonra %11 ayakta. Sadece demo |
 | 23 | `Experts/BTC_23_Altin_Kisa_Hedef.mq5` | Istek uzerine ("kar hedefi cok uzun tutma"): surum 22 ile ayni, kar hedefi +200 $ (bakiye 400 $ olunca durur), TP fiyatta ~4 $, islem medyan ~1 saat. Testte gunlerin ~%50'si +200 $, ~%50'si -200 $; ortalama gun ~0 $ (spread %0.01), spread %0.02'de eksi. 1-10 Aralik 2026: 8 gunun 4'u kazanc, +12 $. Sadece demo |
 | 24 | `Experts/BTC_24_Altin_Hizli_Kar.mq5` | Istek uzerine ("her islemde kar cok beklemesin"): altinda pozisyon yoksa hemen H1 trend yonunde girer, kar al 3 $ / stop 6 $ (fiyatta), 0.33 lot (islem basi ~+100 $), gunde ~3 islem; gunluk +200 $ ya da -200 $ olunca durur, TR 23:45 kapanir. DIKKAT: 108 ayarin 106'si 2022-2024'te eksi; bu ayar 2025-2026 testinde -22.7 $/gun, 1-10 Aralik 2026 -1 174 $ (8 gunun 1'i +200). Surum 23 bundan iyi. Sadece demo |
+| 25 | `Experts/BTC_25_Altin_Islem_50.mq5` | Istek uzerine ("her islem 50 dolar kar"): surum 23 gibi girer ama her islem net +50 $ olunca kapanir; gun +200 $ ya da -200 $ olana kadar siradaki sinyalle (3 saatte yoksa H1 trend) yeni islem acar, stop %0.20, TR 23:45 kapanir. DIKKAT: 36 ayarin hepsi eksi; bu ayar 2022-2024 -27.9 $/gun, 2025-2026 -18.3 $/gun, +200 gun %33-37, 1-10 Aralik 2026 +409 $ (8 gunun 5i). Surum 23 (gunlerin %50si +200, ortalama ~0) bundan iyi. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1250,3 +1251,37 @@ sure siniri 15/30 dk/yok = 108 ayar; secim 2022-2024 ortalama gunune gore.
   -1 174 $ (8 gunun 1'i +200). Ayni ayar rastgele yonle 2022-24'te +2.9 $/gun.
 - Karsilastirma: surum 23 (tek islem, +200 hedef) gunlerin %50'sinde +200,
   ortalama gun ~0 $. Kucuk karla cok islem altinda daha kotu. Sadece demo.
+
+## 25 - Altin Islem Basi 50 $ (istek uzerine: "her islem 50 dolar kar dene, daha cok kazanir")
+
+`Experts/BTC_25_Altin_Islem_50.mq5` — XAUUSDm grafigine. Surum 23'un girisi
+(M15 kirilim / hizli hareket sinyali, 3 saat icinde yoksa H1 trend), ama kar al
+islem basi net +50 $ (`InpTradeTargetUSD`). Islem kapaninca gun +200 $
+(`InpDailyTarget`) ya da -200 $ (`InpDailyLossUSD`) degilse kapanistan sonraki
+ilk sinyali bekler (3 saatte gelmezse H1 trend) ve yeni islem acar. Stop
+fiyatin %0.20'si; lot stopta en fazla 200 $ (kalan zarar hakki) gidecek kadar,
+bu yuzden kar al fiyatta ~1.8 $. 20:45 sunucuda (TR 23:45) acik islem kapanir;
+gun bilgisi yeniden baslatmada korunur (sabah acip hedefte kapatabilirsiniz).
+
+### Test (`Tools/research/altin_50.py`, sonuclar `altin_50_sonuc.csv`)
+
+Altin 1 dk 2022 .. 2026-12-10, her sabah 200 $. 2 giris (hemen trend /
+sinyal bekle) x islem basi risk 50/100/200 $ x stop %0.10/0.15/0.20 x spread
+%0.01/%0.02 = 36 ayar.
+
+- 36 ayarin hepsinde ortalama gun eksi. Risk 50-100 $ olunca gun +200'e nadiren
+  ulasiyor (sinyal girisinde %5-19); +200 gunu %30'u gecen ayarlar icinde
+  2022-2024 ortalamasi en iyi olan secildi: sinyal, risk 200 $, stop %0.20.
+
+| spread | +200 $ gun 2022-24 / 2025-26 | 200 $ giden gun | ortalama gun 2022-24 / 2025-26 | gunde islem | 1-10 Aralik 2026 |
+|---|---|---|---|---|---|
+| **%0.01** | **%33.2 / %36.6** | **%45.9** | **-27.9 $ / -18.3 $** | 3.6 | +409 $ (8 gunun 5'i) |
+| %0.02 | %27.9 / %29.8 | %50.5 | -48.0 $ / -46.3 $ | 3.4 | +259 $ (4/8) |
+
+- 1 247 gun toplam net -30 066 $ (spread %0.01). En iyi "hemen" ayari (risk
+  200, stop %0.20): -38.8 / -15.0 $/gun, Aralik -385 $.
+- Neden: her islem ~27 ons (0.27 lot) acar ve ~10 $ spread oder (+50 $'in beste biri);
+  +200 icin dort islem kazanmali, tek stop gunu bitirir.
+- Karsilastirma: surum 23 (tek islem, +200 hedef, TP ~4 $) gunlerin %50'sinde
+  +200, ortalama gun ~0 $, 1 247 gun net +1 613 $. Islem basi 50 $ altinda
+  daha az kazandiriyor; surum 23 daha iyi. Sadece demo.
