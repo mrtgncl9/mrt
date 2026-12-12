@@ -193,6 +193,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 28 | `Experts/BTC_28_Bol_Islem_Zarar_30.mq5` | Istek uzerine ("200 dolari gunluk kaybetmicez, bol islemli en cok kazanci alcaz"): surum 27 + gunluk zarar siniri 30 $, stop %0.20, islem +10 / -10 $, gun +200 $ olunca durur (hedefsiz icin InpDailyTarget = 100000). DIKKAT: 72 ayarin hepsi eksi; BTC'de gunde 24 islem, gunlerin %77'si -30 $, %19'u arti, ortalama gun -14.5 $ (2022-24) / -11.3 $ (2025-26). Sadece demo |
 | 29 | `Experts/BTC_29_Bol_Islem_Rejim.mq5` | Istek uzerine ("daha cok islem olmali"): surum 18 / 21 kurallari (testte kazanan tek kural seti), BTCUSDTm ve ETHUSDm grafigine ayri; ETH'de pozisyon 150 $ ve ayni anda en fazla 9 (BTC 470 $, 200 $ hesapta 2). 200 $ hesap testi (ETH spread %0.03): gunde 10 islem, ortalama gun +1.13 $, 57 baslangictan 5'i biter, son medyan 794 $ (surum 21: 6 islem, +0.59 $, 3/57). Gunde 200 $ YOK. Sadece demo |
 | 30 | `Experts/BTC_30_Sinirsiz_Rejim.mq5` | Istek uzerine ("BTC'de de gunluk sinirsiz islem"): surum 29, ama BTC grafigi de ayni anda en fazla 9 pozisyon (her grafikte 9 kolun hepsi). Test (ETH spread %0.03): gunde 14 islem, ortalama gun +2.79 $, ama 200 $ hesapta 57 baslangictan 23'u, 140 $ hesapta 29'u biter. ~1 000 $ kasa icin uygun. Sadece demo |
+| 31 | `Experts/BTC_31_Dakika_1000.mq5` | Istek uzerine ("BTC bot gunluk en az 1000 islem acmali"): surum 17 M1'de, her 1 dk mumunda onceki mumun yonune girer, mum bitince kapatir: gunde ~1440 islem, 0.01 lot; gun +200 / -100 $ olunca durur. DIKKAT: 0.01 lotta ortalama gun -85 $, 5 yilda arti gun %0.2, her yil ~-30 000 $; 140-200 $ kasa 2-3 gunde biter. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1487,3 +1488,29 @@ EA kopyasi, TEK hesap, 57 ay basi baslangic (IYIMSER), BTC spread %0.0136:
 - Islem sayisi ve ortalama gun artiyor ama 140-200 $ kasada hesaplarin yarisi
   bitiyor: 9 pozisyon ayni anda zarara girince kasa yetmiyor. Bu ayar ~1 000 $
   kasa icin uygun. Gunde 200 $ ortalama icin ~65 bin $. Sadece demo.
+
+## 31 - Dakika 1000+ (istek uzerine: "BTC olan bot gunluk en az 1000 islem acmali")
+
+`Experts/BTC_31_Dakika_1000.mq5` — BTCUSDTm. Surum 17'nin kurali M1'de: her 1 dk
+mumunun ilk saniyelerinde tahmin edilen yone girer, mum bitince kapatir ve
+yeniden girer: saatte 60, gunde ~1440 islem. Tahmin onceki mumun rengi
+(`InpRule` ile H1 trend / ters / EMA20). Lot 0.01. Gun +200 $ olunca ya da
+-100 $ gidince (`InpDailyLossUSD`) sabaha kadar durur.
+
+### Test (`Tools/research/btc_1000.py`)
+
+BTCUSDT 1 dk 2022-01 .. 2026-12-10, 47 000 $ fiyat, spread 6.40 $ / BTC (0.01
+lotta islem basi 0.064 $), gunde 1439 islem:
+
+| tahmin | dogru yon | islem basi (0.01 lot) | ortalama gun | arti gun | 1-10 Aralik 2026 |
+|---|---|---|---|---|---|
+| **onceki mum** | %49.2 | -0.059 $ | **-85.1 $** | %0.2 | -516 $ |
+| H1 trend | %48.4 | -0.064 $ | -91.7 $ | %0.0 | -830 $ |
+| ters | %48.0 | -0.069 $ | -98.9 $ | %0.0 | -1 290 $ |
+| EMA20 | %48.1 | -0.063 $ | -90.5 $ | %0.0 | -784 $ |
+| rastgele | %48.6 | -0.064 $ | -91.8 $ | %0.1 | -774 $ |
+
+- 1 dk mumun yonu yazi-tura; her islem spreadi oder: 1440 islem x 0.064 $ =
+  gunde ~-90 $ en kucuk lotta bile. Her yil ~-30 000 $, 5 yilda arti gun yok
+  denecek kadar az. 0.05 lotta 200 $ gunlerin %99'unda ayni gun biter.
+- 140-200 $ kasa 2-3 gunde biter. Sadece demo.
