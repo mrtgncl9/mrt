@@ -192,6 +192,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 27 | `Experts/BTC_27_Cok_Islem_60.mq5` | Istek uzerine ("gunluk en az 60 islem acmali"): BTCUSDTm ya da XAUUSDm; gun basinda hemen H1 trend yonunde girer, her islem +10 / -10 $, kapaninca hemen yenisi (en fazla 200), stop %0.10; gun +200 / -200 $ olunca durur. DIKKAT: islem arttikca kayip artar; BTC'de gunde 112 islem, ortalama gun -133.5 $ (2022-24) / -116.8 $ (2025-26), 200 $ giden gun %50, +200 gun %0.2; altinda gunde 57 islem, -40 / -67 $/gun. 140-200 $ kasayi birkac gunde bitirebilir. Sadece demo |
 | 28 | `Experts/BTC_28_Bol_Islem_Zarar_30.mq5` | Istek uzerine ("200 dolari gunluk kaybetmicez, bol islemli en cok kazanci alcaz"): surum 27 + gunluk zarar siniri 30 $, stop %0.20, islem +10 / -10 $, gun +200 $ olunca durur (hedefsiz icin InpDailyTarget = 100000). DIKKAT: 72 ayarin hepsi eksi; BTC'de gunde 24 islem, gunlerin %77'si -30 $, %19'u arti, ortalama gun -14.5 $ (2022-24) / -11.3 $ (2025-26). Sadece demo |
 | 29 | `Experts/BTC_29_Bol_Islem_Rejim.mq5` | Istek uzerine ("daha cok islem olmali"): surum 18 / 21 kurallari (testte kazanan tek kural seti), BTCUSDTm ve ETHUSDm grafigine ayri; ETH'de pozisyon 150 $ ve ayni anda en fazla 9 (BTC 470 $, 200 $ hesapta 2). 200 $ hesap testi (ETH spread %0.03): gunde 10 islem, ortalama gun +1.13 $, 57 baslangictan 5'i biter, son medyan 794 $ (surum 21: 6 islem, +0.59 $, 3/57). Gunde 200 $ YOK. Sadece demo |
+| 30 | `Experts/BTC_30_Sinirsiz_Rejim.mq5` | Istek uzerine ("BTC'de de gunluk sinirsiz islem"): surum 29, ama BTC grafigi de ayni anda en fazla 9 pozisyon (her grafikte 9 kolun hepsi). Test (ETH spread %0.03): gunde 14 islem, ortalama gun +2.79 $, ama 200 $ hesapta 57 baslangictan 23'u, 140 $ hesapta 29'u biter. ~1 000 $ kasa icin uygun. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1464,3 +1465,25 @@ sadece surum 21 gecti (6 islem). Daha cok islem isteyene en yakin ayar:
   buyutuyor. BNB / TRX'in artisi neredeyse tamamen 2024'ten (TRX +2 334 $).
 - Gunde 200 $ hicbirinde yok (+200 gun en fazla %1.7). Ortalama 200 $/gun icin
   ~60 bin $ sermaye gerekir. Sadece demo.
+
+## 30 - Sinirsiz Rejim (istek uzerine: "BTC'de de gunluk sinirsiz islem acsin")
+
+`Experts/BTC_30_Sinirsiz_Rejim.mq5` — BTCUSDTm ve ETHUSDm grafigine ayri ayri.
+Surum 18 kurallarinda gunluk islem siniri yok; islem sayisini ayni anda acik
+pozisyon siniri belirliyor. Bu surumde OTO sinir her grafikte 9 (9 kolun
+hepsi): BTC 470 $ (~0.01 lot), ETH 150 $. %5 risk siniri duruyor.
+
+### Test (`Tools/research/btc_sinirsiz.py`)
+
+EA kopyasi, TEK hesap, 57 ay basi baslangic (IYIMSER), BTC spread %0.0136:
+
+| ayar | ETH spread | gunde islem | ortalama gun | 200 $ hesap: biten / son medyan | 140 $ hesap: biten / son medyan | 1-10 Aralik 2026 |
+|---|---|---|---|---|---|---|
+| surum 29 (BTC 470/2 + ETH 150/9) | %0.03 | 10.1 | +1.13 $ | 5/57 / 794 $ | 18/57 / 298 $ | +155 $ |
+| **surum 30 (BTC 470/9 + ETH 150/9)** | %0.03 | **14.3** | **+2.79 $** | 23/57 / 663 $ | 29/57 / 0 $ | +329 $ |
+| surum 30 | %0.05 | 14.3 | +2.58 $ | 23/57 / 629 $ | 30/57 / 0 $ | +327 $ |
+| sadece BTC 470/9 | - | 7.3 | +2.09 $ | 18/57 / 819 $ | 31/57 / 0 $ | +376 $ |
+
+- Islem sayisi ve ortalama gun artiyor ama 140-200 $ kasada hesaplarin yarisi
+  bitiyor: 9 pozisyon ayni anda zarara girince kasa yetmiyor. Bu ayar ~1 000 $
+  kasa icin uygun. Gunde 200 $ ortalama icin ~65 bin $. Sadece demo.
