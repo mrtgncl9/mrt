@@ -1179,3 +1179,17 @@ Gercek 200 $ hesap (para eklenmez, 620 baslangic):
 
 Ilk gun %67 ihtimalle hesap biter. Gunde 400 $ "her gun" yok: ortalama gun
 ~0 $; +400 olan gunlerde kari cekmek tek gercek koruma. Sadece demo.
+
+### Plan: "her sabah 200 $, hedef olunca kari cek" (`Tools/research/altin_plan.py`)
+
+Her gun 200 $ ile baslanir; kazanc gununde kar cekilir, kayip gununde 200 $
+yeniden yatirilir. Altin 2022-02 .. 2026-11 (1 247 gun), spread %0.01:
+
+| hedef | kazanc gunu | cekilen | yeniden yatirilan | net | arti ay | en uzun ust uste kayip | cepten en fazla eksi |
+|---|---|---|---|---|---|---|---|
+| +400 $ (bakiye 600) | %33 | 164 630 $ | 163 985 $ | +645 $ (+0.5 $/gun) | 30/58 | 23 gun (4 600 $) | 12 774 $ |
+| +200 $ (bakiye 400) | %50 | 124 746 $ | 123 133 $ | +1 613 $ (+1.3 $/gun) | 28/58 | 9 gun (1 800 $) | 4 823 $ |
+
+Spread %0.02'de ikisi de eksi (-16 / -12 $/gun). 1-10 Aralik 2026: +400 hedefle
+-382 $, +200 hedefle +12 $. Para yatirma / cekme sabah 08:00 (TR) oncesi ya da
+gun bittikten sonra yapilmali; gun icinde yatirilan para EA'ya gunluk kar gibi gorunur.
