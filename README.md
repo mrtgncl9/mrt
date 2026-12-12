@@ -184,6 +184,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 19 | `Experts/BTC_19_Hedef_200.mq5` | Istek uzerine ("gunluk kazanc en az 200 $"): surum 18 kurallari + gunluk hedef (varlik gun basi + 200 $ olunca hepsi kapanir, 08:00 TR'ye kadar durur), 0.20 lot, en fazla 2 pozisyon, risk siniri yok. DIKKAT: her sabah 200 $ ile gunlerin %28'inde +200 $, %16'sinda 200 $ biter, ortalama gun ~+3 $; 200 $ gercek hesapta 57 baslangicin 51'inde hesap sifirlandi (medyan 5 gun). Ortalama 200 $/gun icin ~1 lot ve ~100 000 $ gerekir |
 | 20 | `Experts/BTC_20_Volatilite_Sistemi.mq5` | Istek uzerine ("GitHub arastir, bol islemli guzel bot bul"): GitHub'da 20 freqtrade stratejisi + GridMaster Pro izgara BTC verisinde test edildi; cok islem yapanlarin hepsi spread yuzunden zararda. Tek saglam cikan freqtrade VolatilitySystem (degisim > 2 x ATR -> yon, ters sinyalde cevir, 1 ek birim) M15'e alindi + 2 ATR stop (ikisi 2022-2024'e gore onceden kurala bagli secildi). 0.01 lot her yil arti (2022..2026: +244/+336/+474/+387/+270 $), gunde 1.6 islem, en buyuk dusus 239 $. 200 $ / 0.01 lot, 57 baslangic: 0 bitti, son bakiye medyan 1 319 $ (surum 18: 470 $). DIKKAT: 1-10 Aralik 2026 (gorulmemis veri, 3-5 Aralik coku) 200 $ -> 98 $. Gunde 200 $ YOK (0.20 lotta gunlerin %28'inde +200, %15'inde -200) |
 | 21 | `Experts/BTC_21_Coklu_Sembol.mq5` | Istek uzerine ("sembol degistirelim, gerekirse tum sembolleri dene"): 20 kripto sembol (PAXG = altin yerine) iki kuralla, ayara dokunmadan test edildi; BTC'den iyi sembol yok, ETH ayni duzeyde, gerisi eksi ya da cok zayif. Surum 18 kurallari her sembolde: BTCUSDTm ve ETHUSDm grafigine ayri ekleyin, pozisyon $ ile (OTO: BTC 470 $ ~0.01 lot, ETH 235 $). 200 $ tek hesap, 57 baslangic (iyimser): BTC + ETH son medyan 782 $, 2/57 biter (sadece BTC 592 $, 0/57); 2023 -26 $. Gunde ~6 islem. DIKKAT: ETH spreadi bilinmiyor (> %0.03 ise bot ETH'de islem acmaz). Gunde 200 $ YOK: ortalama 200 $/gun icin ~0.6 lot BTC + ~14 000 $ ETH ve ~60 bin $ hesap gerekir |
+| 22 | `Experts/BTC_22_Altin_Hedef_400.mq5` | Istek uzerine ("altinda gunluk 400 kazanirsak olur"): surum 9 Hedef Avcisi altina uyarlandi. Gunde tek islem, stop %0.15, lot stopta en fazla 200 $ gidecek kadar (kar kasada kalir), TP tam +400 $, 20:45 sunucuda (TR 23:45) kapanir. DIKKAT: altin 1 dk 2022-2026 testinde gunlerin %33'unde +400 $, %67'sinde 200 $ gider, ortalama gun ~0 $ (spread %0.01); rastgele yon de ayni (%32). 1-10 Aralik 2026: 8 gunun 2'sinde +400. 200 $ gercek hesap: ilk gun %67 biter, 20 gun sonra %11 ayakta. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1133,3 +1134,48 @@ Altin onceden konan kurali gecmiyor (2022-2024 eksi); sadece cok oynak 2026'da
 altin grafigine eklemeyin: OTO 235 $ altin icin en kucuk lotun altinda kalir,
 bot 0.01 lot (~3 670 $) acar. Gunde ortalama 200 $ icin (spread %0.01) ~0.5 lot
 ve ~160 bin $ dusus gerekir. Sonuc: altin BTC'den kotu; BTC (+ ETH) ile devam.
+
+## 22 - Altin Hedef 400 Bot (istek uzerine: "altinda gunluk 400")
+
+`Experts/BTC_22_Altin_Hedef_400.mq5` — XAUUSDm grafigine ekleyin. Surum 9'un
+(Hedef Avcisi) tek atis mantigi, altina gore:
+- Gun 05:00 sunucu (TR 08:00) baslar. M15 40 mum kirilimi (H1 EMA50 yonunde)
+  ya da M15 hizli hareket beklenir; 3 saat icinde yoksa H1 trend yonunde girer.
+- Stop fiyatin %0.15'i (3 670 $'da ~5.5 $). Lot, stopta en fazla `InpRiskMaxUSD`
+  (200 $) gidecek kadar; kasa 200 $'dan buyukse fazlasi riske girmez. TP tam
+  +400 $. 200 $ kasada ~0.33 lot.
+- TP ya da stop olunca gun biter; acik islem 20:45 sunucuda (TR 23:45,
+  altinin gunluk kapanisindan once, swap yok) kapanir. Hafta sonu islem yok.
+- Spread limiti %0.02 (3 670 $'da 0.73 $).
+
+Neden tek atis: 200 $'i riske atip ayni gun +400 $ kazanma sansi adil bir
+oyunda her yontemle en fazla 200 / 600 = %33. Her ek islem spread oder.
+
+### Test (`Tools/research/altin_400.py`)
+
+XAUUSD 1 dk (2022-02 .. 2026-11, 1 260 hafta ici gun), her gun 200 $. Giris
+turu ve stop 2022-2024'e gore onceden secildi (en yuksek +400 orani,
+spread %0.01): surum 7 sinyali + 3 saat, stop %0.15.
+
+| spread | +400 $ gun | 200 $ giden gun | ortalama gun | yillar +400 % (2022..2026) |
+|---|---|---|---|---|
+| %0.005 | %34.0 | %65.8 | +6.5 $ | 33 / 34 / 31 / 34 / 38 |
+| **%0.01** | **%33.0** | **%66.7** | +0.5 $ | 33 / 34 / 29 / 33 / 37 |
+| %0.02 | %30.2 | %69.4 | -16.2 $ | 30 / 32 / 25 / 30 / 34 |
+
+- Rastgele yonle ayni tek atis: %32 (2022-2024). Yonun katkisi yok denecek
+  kadar az; sansi belirleyen 200 : 400 orani.
+- Stop %0.10 - %0.20 arasi hep %30-33; %0.40'ta gun icinde sonuclanmayan
+  artar, +400 orani %21'e duser.
+- 1-10 Aralik 2026 (hic bakilmamis): -197, -197, -197, +400, +400, -197,
+  -197, -197 $ (8 gunun 2'si +400, toplam -382 $).
+
+Gercek 200 $ hesap (para eklenmez, 620 baslangic):
+
+| mod | 5 islem gunu sonra ayakta | 20 gun sonra ayakta | 20 gun ortalama son bakiye | en az bir kez 1 000 $ |
+|---|---|---|---|---|
+| **en fazla 200 $ risk (varsayilan)** | %26 | %11 | 165 $ | %19 |
+| her gun tum kasa (`InpRiskMaxUSD` = 0, surum 9 gibi) | %7 | %0.6 | 55 $ | %18 |
+
+Ilk gun %67 ihtimalle hesap biter. Gunde 400 $ "her gun" yok: ortalama gun
+~0 $; +400 olan gunlerde kari cekmek tek gercek koruma. Sadece demo.
