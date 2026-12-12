@@ -175,11 +175,12 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 10 | `Experts/BTC_10_Gecerli_Bot.mq5` | Surum 7 kurallari, min lot riski %4'u gecen islem atlanir. DIKKAT: 2026-12 dususunden sonraki yuksek oynaklikta 124.82 $ bakiyede neredeyse hic islem acmaz (surum 11 ile duzeltildi). 200 $ gercek hesap testinde her baslangic tarihinde kazancla bitti (252-2401 $), dususler %33-53 |
 | 11 | `Experts/BTC_11_Gecerli_Bot.mq5` | Surum 10 duzeltmesi: sinir %8 (surum 7 ile ayni kurallar ve ayar). 124.82 $'da da islem acar; 200 $ gercek hesap testinde her baslangicta kazancla bitti (255-1840 $), dususler %40-78 |
 | 12 | `Experts/BTC_12_Gecerli_Bot.mq5` | Surum 11 ile ayni kurallar; panelde Algo Trading durumu, son kontrol saati ve islem icin gereken fiyat; "Uzmanlar" sekmesine her M15 kapanisinda kontrol satiri |
-| **13** | `Experts/BTC_13_Uc_Kural.mq5` | **ONERILEN.** Surum 12 + ucuncu kural C (M15 Bollinger 50/3.0 kirilimi, H1 trend yonunde, orta cizgide cikis), sinir %5. Gunde ~3.4 islem (12: ~2.5); 0.01 lotta 3 donem +411/+478/+530 $, her yil arti, spread %0.03'te de arti |
+| 13 | `Experts/BTC_13_Uc_Kural.mq5` | (18'e kadar onerilen) Surum 12 + ucuncu kural C (M15 Bollinger 50/3.0 kirilimi, H1 trend yonunde, orta cizgide cikis), sinir %5. Gunde ~3.4 islem (12: ~2.5); 0.01 lotta 3 donem +411/+478/+530 $, her yil arti, spread %0.03'te de arti |
 | 14 | `Experts/BTC_14_Ultra.mq5` | Istek uzerine ("daha cok islem, ultra, lot en az 0.2"): surum 13 + D kurali (Bollinger 20/2.0), her islem en az 0.20 lot. Gunde ~6.2 islem. DIKKAT: 0.01 lotta surum 13'ten zayif; 200 $ + 0.20 lotta 58 baslangicin 57'sinde hesap sifirlandi (medyan 1.6 gun) |
 | 15 | `Experts/BTC_15_Hizli_Hedef.mq5` | Istek uzerine ("yuksek lot, cok islem, az karda olsa, gunde en az 400 $"): pozisyon yoksa hemen H1 trend yonunde girer, 0.50 lot, fiyat 50 $ gidince kar al, stop yok, gunluk +400 $ hedefte durur. DIKKAT: 4 yil testinde gunlerin %19'unda +400 $, %66'sinda 200 $ biter, ortalama gun -45 $ |
 | 16 | `Experts/BTC_16_Saatlik_100.mq5` | Istek uzerine ("saatte en az 100 islem"): pozisyon yoksa hemen H1 trend yonunde girer, 0.50 lot, fiyat 10 $ lehine gidince ya da en gec 60 sn sonra kapatir, gunluk +400 $ hedef. DIKKAT: saatte ~126 islem; islem basi ortalama -7 $ / lot (spread); 0.50 lotta testteki her gun 200 $ bitti, medyan yarim saatte |
 | 17 | `Experts/BTC_17_Mum_3dk.mq5` | Istek uzerine ("3 dk mumda yonu bil, al cik, o kadar bekle"): her M3 mumunun basinda tahmin edilen yone girer, mum bitince kapatir (saatte 20 islem), 0.50 lot, gunluk +400 $ hedef. DIKKAT: 2022-2026 testinde 4 tahmin kuralinin hicbiri yonu %50.5'ten fazla bilmedi (basa bas icin ~%59 gerekir); 0.50 lotta gunlerin %97-99'unda 200 $ bitti |
+| **18** | `Experts/BTC_18_Rejim_Kollar.mq5` | **ONERILEN (13'un yerine).** Istek uzerine ("tahmin eden, kazanan, bol islemli"): H1 bant rejimi (Bollinger 50/2.5) + 9 kol (surum 14'un A/B/C/D'si + 2022-2024'e gore onceden kurala bagli secilen 5 kol). 0.01 lot her yil arti (2022..2026: +506/+571/+1099/+940/+708 $; 2025-2026 secimde kullanilmadi), limitsiz gunde 7.3 islem. Ayni anda en fazla pozisyon OTO (200 $'da 2, gunde ~3 islem; 1000 $ ustu 9, gunde ~7), %5 risk siniri. 200 $ / 0.01 lot: son bakiye medyan 470 $, ama 57 baslangicin 7'sinde 200 $ alti, 2'sinde fiilen bitti. Gunde 400 $ YOK |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -667,7 +668,7 @@ Neden: "hic islem acmiyor". `Tools/research/son_gunler.py` (1-10 Aralik
 dususunde); dusus sakinlesince 6-10 Aralik gunde 1-3 islem, iki islem
 arasi bekleme medyan 2.4 saat, en uzun 19 saat. 0.01 lotta toplam +106 $.
 
-## 13 - BTC Uc Kural Bot (ONERILEN)
+## 13 - BTC Uc Kural Bot (surum 18'e kadar onerilen)
 
 `Experts/BTC_13_Uc_Kural.mq5` — istek: "bekliyor bos bos". Surum 12'nin
 A (trend) ve B (hizli hareket) kurallari aynen; eklenen C kurali:
@@ -831,3 +832,58 @@ basa bas icin yon ~%59 dogru bilinmeli.
 | onceki mum + H1 ayni yonde | 10 | %48.8 | -6.46 | %3.2 / %96 |
 
 0.01 lotta bile her yil ~-10 000 ile -12 000 $ (saatte 20 islem x 0.064 $ spread).
+
+## 18 - BTC Rejim Kollar Bot (ONERILEN)
+
+`Experts/BTC_18_Rejim_Kollar.mq5` — istek: "tahmin eden kesin kazanan bot,
+bol islemli, test et, kazanana kadar durma". "Kesin kazanan" bot yoktur;
+bu, denenenler icinde 2022-2026'nin HER YILINDA artida kalan ve en cok islem
+acan kural seti.
+
+Kurallar (M15 kapanisinda, her kol ayri pozisyon, Hedge hesap):
+- REJIM: H1 kapanis Bollinger(50, 2.5) ust bandini kirinca YUKARI (orta
+  cizginin altina inene kadar), alt bandi kirinca ASAGI. Rejim yokken
+  (zamanin ~%53'u) sadece B calisir.
+- A / E: onceki 40 / 20 M15 mumunun tepe/dip kirilimi, stop 3 ATR, iz suren 6 ATR.
+- B: hizli hareket (son mum > 3 x 30 gunluk sapma), stop 2 ATR, 1 saat.
+- C / D / F / G / H: Bollinger 50/3.0, 20/2.0, 50/2.5, 30/2.0, 100/2.0
+  kirilimi, stop 1.5 ATR, orta cizgide cikis.
+- I: EMA 9/21 kesisimi, stop 2 ATR.
+- Risk: ayni anda en fazla `InpMaxOpen` pozisyon (0 = OTO: <500 $ 2, <1000 $ 3,
+  ustu 9), stop riski bakiyenin %5'ini asan islem acilmaz. Acilmayan sinyal
+  "sanal" izlenir (testteki gibi).
+
+### Ne denendi, ne olmadi
+
+| deneme | dosya | sonuc |
+|---|---|---|
+| LightGBM ile M5 yon tahmini (24 ozellik), 2022-23 egitim, 2024 ayar | `tahmin.py` | 2024'te arti (1 saatlik tahmin, gunde ~13 islem, +619 $ / 0.01 lot) |
+| ayni ayar KILITLI, hic gorulmemis 2025-2026 | `tahmin_test.py` | 2025 +49 $, 2026 -24 $; 23 ayin 8'i arti: basa bas, kullanilmadi |
+| H1 rejimi icinde M1 girisleri | `rejim.py` | 2022-24 arti, 2025'te hepsi eksi |
+| saat / gun etkisi | - | 5 yilin hepsinde maliyeti asan tutarli saat yok |
+| surum 14 + H1 bant rejimi + 15 ek kol | `cok_islem.py` | kural: 2022, 2023, 2024 her yil iki spreadde arti -> 5 kol secildi |
+
+### Test (0.01 lot $, o gunun fiyatiyla)
+
+| spread | 2022 | 2023 | 2024 | 2025 (test) | 2026 (test) | gunde islem |
+|---|---|---|---|---|---|---|
+| %0.0136 | +506 | +571 | +1099 | +940 | +708 | 7.3 (limitsiz) |
+| %0.03 | +391 | +440 | +780 | +524 | +426 | 7.3 |
+
+Kazanan islem %29 (cok sayida kucuk kayip, az sayida buyuk kazanc), arti ay
+33/59, arti gun %24.
+
+EA'nin satir satir Python kopyasi (`v18_kopya.py`; rejim hesabi 300 rastgele
+noktada Python ile ayni), 200 $ gercek hesap, 0.01 lot, 57 ay basi baslangic:
+
+| limit | son bakiye medyan (ceyrekler) | dusus medyan | gunde islem | kotu taraf |
+|---|---|---|---|---|
+| **OTO (varsayilan)** | 470 $ (354-762) | %46 | 3.2 | 7/57 son < 200 $; 2/57 20 $ altinda kaldi |
+| 3 | 517 $ (340-978) | %57 | 3.7 | 5/57 20 $ altinda kaldi |
+| limitsiz (9) | - | - | 7.3 | 19/57 hesap sifirlandi |
+
+1000 $ hesapta 9 kol: gunde 7.2 islem, son medyan 2211 $, dusus medyan %32.
+1 ay sonra 200 $ hesabin medyani ~200 $: kisa vadede sonuc yazi-tura gibi.
+1-10 Aralik 2026 (hic kullanilmamis 1 sn veri): 200 $ -> 396 $ (OTO, 20 islem).
+Gunde 400 $ bu hesapla yok: 0.01 lotta ortalama gunde ~1-2 $. 0.20 lot 200 $'i
+testte 1-2 gunde sifirliyor; %5 risk siniri bu yuzden 200 $'da 0.20 lotu acmaz.
