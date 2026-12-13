@@ -1571,3 +1571,26 @@ BTCUSDT 1 dk 2022-02 .. 2026-12-10, hafta sonu dahil 1 774 gun, spread %0.0136:
 - Varsayilan ayarla kar cekilmeden 30 gun boyunca hesap ayakta kalan baslangic
   yok (58/58 bitti). Kasa riski %10'da hesap neredeyse hic bitmiyor ama +300
   hedefi 300 gunde bir tutuyor.
+
+### Yon testi (`Tools/research/yon_testi.py`, istek: "yon yanlis giriyor, gelistir")
+
+Ayni tek atis (200 $, hedef +300, stop %0.5), 27 yon kurali: H1/H4/D1 trend ve
+tersi, dunku ve haftalik yon ve tersi, RSI ve Bollinger ters, %0.2/%0.4 kirilim
+(iki yone bekleyen emir) ve tersi, Asya seansi kirilimi, ust zaman dilimi
+filtreleri, H1+H4+D1 oyu. Adil oyunda hedef gunu %39.6, rastgele yon %36.5
+(spread ve gun sonu kapanislari yuzunden).
+
+| kural | 2022-24 hedef gunu / ort gun | 2025-26 hedef gunu / ort gun | tum donem ort gun |
+|---|---|---|---|
+| rastgele (20 deneme) | %36.5 / -4.1 $ | %36.3 / -1.5 $ | -3.1 $ |
+| **surum 32 (simdiki)** | %37.0 / +0.4 $ | %40.6 / +23.4 $ | **+9.5 $** |
+| surum 32 + H4 filtresi | %27.4 / -2.5 $ | %30.9 / +24.5 $ | +8.2 $ |
+| H1+H4+D1 oyu | %38.2 / +4.1 $ | %39.3 / +14.1 $ | +8.1 $ |
+| Asya kirilimi | %36.6 / +4.1 $ | %38.5 / +13.8 $ | +7.9 $ |
+| 2022-24'un en iyisi: dunun tersi | %38.4 / +6.4 $ | %34.2 / -10.9 $ | - |
+
+- Surum 32'nin yonu 27 kuralin tum donemde en iyisi; yeni surum yapilmadi.
+- 2022-24'te ters (ortalamaya donus) kurallar, 2025-26'da trend kurallari
+  kazandi; once secilen kural sonra kaybetti.
+- Gun sonunda fiyat bot yonunde olan gun %51.2 (yazi-tura). Stop olan gunlerin
+  %35'inde fiyat gun sonunda yine bot yonundeydi: yon dogru, stop once geldi.
