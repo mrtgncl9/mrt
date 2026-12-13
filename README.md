@@ -195,6 +195,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 30 | `Experts/BTC_30_Sinirsiz_Rejim.mq5` | Istek uzerine ("BTC'de de gunluk sinirsiz islem"): surum 29, ama BTC grafigi de ayni anda en fazla 9 pozisyon (her grafikte 9 kolun hepsi). Test (ETH spread %0.03): gunde 14 islem, ortalama gun +2.79 $, ama 200 $ hesapta 57 baslangictan 23'u, 140 $ hesapta 29'u biter. ~1 000 $ kasa icin uygun. Sadece demo |
 | 31 | `Experts/BTC_31_Dakika_1000.mq5` | Istek uzerine ("BTC bot gunluk en az 1000 islem acmali"): surum 17 M1'de, her 1 dk mumunda onceki mumun yonune girer, mum bitince kapatir: gunde ~1440 islem, 0.01 lot; gun +200 / -100 $ olunca durur. DIKKAT: 0.01 lotta ortalama gun -85 $, 5 yilda arti gun %0.2, her yil ~-30 000 $; 140-200 $ kasa 2-3 gunde biter. Sadece demo |
 | 32 | `Experts/BTC_32_Hedef_300.mq5` | Istek uzerine ("gunluk kazanc en az BTC'de 300 dolar"): surum 9 (BTC gunde tek islem, stopta kasa gider) hedef +300 $. Test (her sabah 200 $, 2022-2026): +300 gun %38, 200 $ giden gun %55, ortalama gun +9.5 $ (2022-23 eksi, 2024-26 arti), en uzun kayip serisi 13 gun, en buyuk nakit dususu 14 413 $. Her gun 300 $ YOK. Sadece demo |
+| 33 | `Experts/BTC_33_Sabah_Hedef_300.mq5` | "Yanlis sinyal buluyor" uzerine: surum 32 ile ayni yon ve hedef (+300 $), ama sadece sabah girer (son giris TR 11:15; gec eklenirse ertesi sabah TR 08:00) ve acik islemi TR 23:45'te kapatir, testteki gibi. Surum 32 gece eklenince hemen trend yonunde giriyordu (test edilmemis durum; gece girisleri saat testinde en kotu). Test: +300 gun %38, kasa giden gun %55, ortalama gun +9.5 $. Her gun 300 $ YOK. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1594,3 +1595,34 @@ filtreleri, H1+H4+D1 oyu. Adil oyunda hedef gunu %39.6, rastgele yon %36.5
   kazandi; once secilen kural sonra kaybetti.
 - Gun sonunda fiyat bot yonunde olan gun %51.2 (yazi-tura). Stop olan gunlerin
   %35'inde fiyat gun sonunda yine bot yonundeydi: yon dogru, stop once geldi.
+
+## 33 - BTC Sabah Hedef 300 (istek uzerine: "yanlis sinyal buluyor")
+
+`Experts/BTC_33_Sabah_Hedef_300.mq5` — BTCUSDTm. Kullanicinin ekrani: surum 32,
+12 Aralik 22:20 sunucu (TR 01:20) alis, ~25 dk sonra stop, fiyat sonra 47 420'ye
+dustu. Surum 32 gun basindan 3 saat sonra sinyal yoksa trend yonunde giriyordu;
+bot gece eklenince bu sure coktan gectigi icin HEMEN girdi. Testlerde giris hep
+sabah (sunucu 05:00-08:00) ve islem 20:45 sunucuda kapaniyordu.
+
+Surum 33'te degisen sadece saat sinirlari:
+
+- Son giris gun basindan 195 dk sonra (sunucu 08:15 = TR 11:15). Daha gec
+  eklenirse o gun girmez, panelde "Giris saati gecti" yazar, ertesi sabah baslar.
+- Acik islem sunucu 20:45'te (TR 23:45) kapanir.
+
+### Saat testi (`Tools/research/saat_testi.py`)
+
+H1 trend yonunde tek atis, 200 $, hedef +300, stop %0.5, islem en fazla 15 sa 45 dk:
+
+| giris (sunucu / TR) | 2022-24 ortalama gun | 2025-26 ortalama gun |
+|---|---|---|
+| 08:00 / 11:00 (surum 32/33 trend girisi) | +11.7 $ | +27.7 $ |
+| 16:00 / 19:00 | +11.7 $ | +11.9 $ |
+| 20:00 / 23:00 | -14.1 $ | -27.4 $ |
+| 21:00 / 00:00 | -11.6 $ | -15.0 $ |
+| 22:00 / 01:00 (ekrandaki islem) | +3.9 $ | -20.5 $ |
+| 00:00 / 03:00 | -10.0 $ | -17.9 $ |
+
+Gece girisleri iki donemde de zayif. Sabah sinirlari surum 32'nin test
+edildigi hali; sonuclar `btc_300.py` ile ayni: +300 gun %38.4, kasa giden gun
+%54.9, ortalama gun +9.5 $. Yon degismedi (yon testinde en iyi kural bu).
