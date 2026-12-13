@@ -197,6 +197,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 32 | `Experts/BTC_32_Hedef_300.mq5` | Istek uzerine ("gunluk kazanc en az BTC'de 300 dolar"): surum 9 (BTC gunde tek islem, stopta kasa gider) hedef +300 $. Test (her sabah 200 $, 2022-2026): +300 gun %38, 200 $ giden gun %55, ortalama gun +9.5 $ (2022-23 eksi, 2024-26 arti), en uzun kayip serisi 13 gun, en buyuk nakit dususu 14 413 $. Her gun 300 $ YOK. Sadece demo |
 | 33 | `Experts/BTC_33_Sabah_Hedef_300.mq5` | "Yanlis sinyal buluyor" uzerine: surum 32 ile ayni yon ve hedef (+300 $), ama sadece sabah girer (son giris TR 11:15; gec eklenirse ertesi sabah TR 08:00) ve acik islemi TR 23:45'te kapatir, testteki gibi. Surum 32 gece eklenince hemen trend yonunde giriyordu (test edilmemis durum; gece girisleri saat testinde en kotu). Test: +300 gun %38, kasa giden gun %55, ortalama gun +9.5 $. Her gun 300 $ YOK. Sadece demo |
 | 34 | `Experts/BTC_34_Kucuk_Kar.mq5` | Istek uzerine ("kucuk karla devam edecegiz"): ilk islem sabah (surum 33 gibi), sonra her islem kapaninca hemen yenisi, hep H1 trend yonunde; islem +10 $ / stop %0.5 (lot stopta 10 $), gun -50 $ ya da +300 $ olunca durur, TR 23:45 kapanis. Test: gunde ~12 islem, ortalama gun +0.4 / +0.6 $ (2022-24 / 2025-26), +300 gun %0; 200 $ hesap 30 gunde 58'de 9 biter. 192 ayarin 189'u eksi. Sadece demo |
+| 35 | `Experts/BTC_35_Hemen_Kucuk_Kar.mq5` | "Kar hedefine az tut, islem acmiyor" uzerine: surum 34 ogleden sonra eklenince ertesi sabahi bekliyordu. Surum 35 eklenince HEMEN H1 trend yonunde girer, her kapanista hemen yenisi, 24 saat; islem +5 $ / stop %0.5 (lot stopta 5 $, ~0.02), gun -30 $ olunca durur. Test: gunde ~18 islem, ortalama gun -0.07 / -1.06 $ (2022-24 / 2025-26), 200 $ hesap 30 gunde 58'de 2 biter. Ortalama ~0, gunde 300 $ YOK. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1675,3 +1676,30 @@ arti 3 ayar var, hepsi stop %0.5 + H1 trend:
   2025 +0.75, 2026 +0.32 $. 1-10 Aralik 2026: +244 $.
 - Dar stop (kucuk hareketle kucuk kar) en kotu: stop %0.1 ayarlari ortalama
   -63 $/gun. Kucuk kar gunluk sonucu buyutmuyor, sifira yaklastiriyor.
+
+## 35 - BTC Hemen Kucuk Kar (istek uzerine: "kar hedefine az tut diyorum, islem acmiyor")
+
+`Experts/BTC_35_Hemen_Kucuk_Kar.mq5` — BTCUSDTm. Surum 34 ilk islemi sadece
+sabah TR 08:00-11:15'te aciyordu (once 3 saat sinyal bekliyordu); ogleden sonra
+eklenince ertesi sabahi bekliyordu. Surum 35:
+
+- Grafige eklenince HEMEN H1 trend (EMA50) yonunde girer; her islem kapaninca
+  hemen yenisi; gece gunduz (gun TR 08:00'de yenilenir, acik islem kapanir).
+- Islem basina +5 $ net, stop fiyatin %0.5'i, lot stopta 5 $ gidecek kadar
+  (BTC 47 700'de 0.02). Risk en kucuk lota yetmezse kalan gunluk zarar hakki
+  yetiyorsa 0.01 lotla acar.
+- Gun -30 $ olunca durur (+300 $ olunca da).
+
+### Test (`Tools/research/hemen.py`, `hemen.txt`)
+
+| ayar | islem/gun | ort gun 2022-24 / 2025-26 | -L gun | 200 $ hesap 30 gunde biten |
+|---|---|---|---|---|
+| **+5 / risk 5 / -30, 24 saat (surum 35)** | 18.1 | -0.07 / -1.06 $ | %4.4 | 2/58 |
+| +5 / risk 5 / -30, TR 08:00-23:45 | 13.2 | +0.01 / -0.10 $ | %2.9 | 2/58 |
+| +10 / risk 10 / -50, TR 08:00-23:45 | 13.0 | -0.40 / +0.54 $ | %5.9 | 10/58 |
+| +5 / risk 10 / -50 (hedef riskten kucuk) | 23.2 | -2.70 / -1.54 $ | %5.0 | 15/58 |
+| +3 / risk 10 / -50 | 34.8 | -6.31 / -5.24 $ | %5.9 | 31/58 |
+
+- Kar hedefi riskten kucuk olunca islem sayisi artar, sonuc kotulesir.
+- Gece de islem: biraz daha kotu (~1 $/gun) ama bot her saatte islem acar.
+  Sadece TR 08:00-23:45 icin InpDayEndHour = 20 yapin.

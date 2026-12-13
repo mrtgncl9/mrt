@@ -1,0 +1,21 @@
+--- 1) baslama saati, gun sonu TR 23:45 ---
+basla TR 08:00 | islem +3 risk 10 gunluk -50 | 34.8 islem/gun | ort -6.31 / -5.24 $ | arti gun %40 | -L gun %5.9 | Ara -90 $ | 200 $ 30 gun: medyan 6 $, biten 31/58
+basla TR 08:00 | islem +5 risk 10 gunluk -50 | 23.2 islem/gun | ort -2.70 / -1.54 $ | arti gun %45 | -L gun %5.0 | Ara +2 $ | 200 $ 30 gun: medyan 114 $, biten 15/58
+basla TR 08:00 | islem +10 risk 10 gunluk -50 | 13.0 islem/gun | ort -0.40 / +0.54 $ | arti gun %48 | -L gun %5.9 | Ara +162 $ | 200 $ 30 gun: medyan 205 $, biten 10/58
+basla TR 08:00 | islem +5 risk 5 gunluk -30 | 13.2 islem/gun | ort +0.01 / -0.10 $ | arti gun %48 | -L gun %2.9 | Ara -2 $ | 200 $ 30 gun: medyan 198 $, biten 2/58
+basla TR 08:00 | islem +5 risk 10 gunluk -30 | 18.7 islem/gun | ort -2.79 / -1.91 $ | arti gun %41 | -L gun %12.5 | Ara +11 $ | 200 $ 30 gun: medyan 112 $, biten 14/58
+basla TR 12:00 | islem +3 risk 10 gunluk -50 | 30.3 islem/gun | ort -5.30 / -4.54 $ | arti gun %41 | -L gun %4.7 | Ara -199 $ | 200 $ 30 gun: medyan 28 $, biten 25/58
+basla TR 12:00 | islem +5 risk 10 gunluk -50 | 20.1 islem/gun | ort -2.35 / -1.79 $ | arti gun %46 | -L gun %4.8 | Ara -164 $ | 200 $ 30 gun: medyan 108 $, biten 14/58
+basla TR 12:00 | islem +10 risk 10 gunluk -50 | 11.3 islem/gun | ort -0.32 / +0.38 $ | arti gun %49 | -L gun %4.6 | Ara +61 $ | 200 $ 30 gun: medyan 196 $, biten 9/58
+basla TR 12:00 | islem +5 risk 5 gunluk -30 | 11.5 islem/gun | ort +0.13 / +0.21 $ | arti gun %49 | -L gun %2.3 | Ara -42 $ | 200 $ 30 gun: medyan 207 $, biten 0/58
+basla TR 12:00 | islem +5 risk 10 gunluk -30 | 16.7 islem/gun | ort -2.29 / -1.35 $ | arti gun %44 | -L gun %11.7 | Ara -63 $ | 200 $ 30 gun: medyan 124 $, biten 10/58
+basla TR 16:00 | islem +3 risk 10 gunluk -50 | 24.6 islem/gun | ort -4.29 / -3.28 $ | arti gun %43 | -L gun %4.2 | Ara -184 $ | 200 $ 30 gun: medyan 77 $, biten 23/58
+basla TR 16:00 | islem +5 risk 10 gunluk -50 | 16.2 islem/gun | ort -2.34 / -0.64 $ | arti gun %47 | -L gun %3.9 | Ara -147 $ | 200 $ 30 gun: medyan 157 $, biten 13/58
+basla TR 16:00 | islem +10 risk 10 gunluk -50 |  9.2 islem/gun | ort -0.85 / +0.65 $ | arti gun %50 | -L gun %4.0 | Ara -97 $ | 200 $ 30 gun: medyan 195 $, biten 11/58
+basla TR 16:00 | islem +5 risk 5 gunluk -30 |  9.4 islem/gun | ort -0.13 / +0.42 $ | arti gun %50 | -L gun %1.9 | Ara -103 $ | 200 $ 30 gun: medyan 206 $, biten 1/58
+basla TR 16:00 | islem +5 risk 10 gunluk -30 | 13.8 islem/gun | ort -1.93 / -0.42 $ | arti gun %45 | -L gun %9.4 | Ara -107 $ | 200 $ 30 gun: medyan 173 $, biten 10/58
+--- 2) TR 08:00 basla; gun sonu TR 23:45 / 24 saat (surum 35) ---
+TR 23:45 | islem +5 risk 5 gunluk -30 | 13.2 islem/gun | ort +0.01 / -0.10 $ | arti gun %48 | -L gun %2.9 | Ara -2 $ | 200 $ 30 gun: medyan 198 $, biten 2/58
+TR 23:45 | islem +10 risk 10 gunluk -50 | 13.0 islem/gun | ort -0.40 / +0.54 $ | arti gun %48 | -L gun %5.9 | Ara +162 $ | 200 $ 30 gun: medyan 205 $, biten 10/58
+24 saat  | islem +5 risk 5 gunluk -30 | 18.1 islem/gun | ort -0.07 / -1.06 $ | arti gun %46 | -L gun %4.4 | Ara -26 $ | 200 $ 30 gun: medyan 184 $, biten 2/58
+24 saat  | islem +10 risk 10 gunluk -50 | 17.7 islem/gun | ort -0.55 / -0.73 $ | arti gun %45 | -L gun %7.9 | Ara +95 $ | 200 $ 30 gun: medyan 177 $, biten 13/58
