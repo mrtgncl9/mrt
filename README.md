@@ -1703,3 +1703,19 @@ eklenince ertesi sabahi bekliyordu. Surum 35:
 - Kar hedefi riskten kucuk olunca islem sayisi artar, sonuc kotulesir.
 - Gece de islem: biraz daha kotu (~1 $/gun) ama bot her saatte islem acar.
   Sadece TR 08:00-23:45 icin InpDayEndHour = 20 yapin.
+
+### Al-cik testi (`Tools/research/al_cik.py`, soru: "kisa mesafe yuksek lot girip al cik yapsa?")
+
+Sabit yuksek lot, kisa TP / stop (fiyat $), durmadan tekrar, gun -200 $ (kasa) ya
+da +300 $ olunca durur, TR 08:00-23:45. Spread 1 lotta ~6.5 $ (her islemde).
+
+| lot | TP / stop (fiyat $) | yon | islem/gun | kazanan islem | ort gun 2022-24 / 2025-26 | -200 $ gun |
+|---|---|---|---|---|---|---|
+| 1.0 | 20 / 20 | H1 trend | 34 | %43.8 | -189 / -200 $ | %96 |
+| 1.0 | 20 / 20 | rastgele | 33 | %43.6 | -190 / -200 $ | %96 |
+| 1.0 | 20 / 50 | H1 trend | 24 | %63.4 | -159 / -200 $ | %91 |
+| 1.0 | 50 / 50 | H1 trend | 18 | %46.4 | -95 / -156 $ | %80 |
+| 0.5 | 20 / 20 | H1 trend | 64 | %43.7 | -184 / -200 $ | %92 |
+
+Trend yonu rastgeleden farksiz; spread yuzunden 20 $'lik islemde basabas icin
+%57 kazanmak gerekir. Yeni surum yapilmadi.
