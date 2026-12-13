@@ -1626,3 +1626,21 @@ H1 trend yonunde tek atis, 200 $, hedef +300, stop %0.5, islem en fazla 15 sa 45
 Gece girisleri iki donemde de zayif. Sabah sinirlari surum 32'nin test
 edildigi hali; sonuclar `btc_300.py` ile ayni: +300 gun %38.4, kasa giden gun
 %54.9, ortalama gun +9.5 $. Yon degismedi (yon testinde en iyi kural bu).
+
+### Sure testi (`Tools/research/sure_testi.py`, soru: "yuksek lot girip neden aksama kadar bekliyoruz")
+
+Surum 33 tek atisi, 200 $, hedef +300. Bot aksami beklemez: TP (+300) ya da stop
+gelince kapanir; islem suresi medyani 169 dk, aksam 23:45 kapanisina kalan gun
+%6.6. Lot zaten en buyuk hali (stopta kasa gider); daha buyuk lot = daha dar stop.
+
+| stop % / lot (200 $) | en fazla tutma | +300 gun | stop gun | sure medyan | ortalama gun |
+|---|---|---|---|---|---|
+| 0.10 / 2.76 | aksam | %37.0 | %63.0 | 8 dk | -13.3 $ |
+| 0.20 / 1.47 | aksam | %39.2 | %60.1 | 29 dk | -0.7 $ |
+| 0.30 / 1.00 | aksam | %40.1 | %58.1 | 63 dk | +6.6 $ |
+| **0.50 / 0.61 (surum 33)** | aksam | %38.4 | %54.9 | 169 dk | **+9.5 $** |
+| 0.50 / 0.61 | 60 dk | %8.8 | %15.1 | 60 dk | -0.1 $ |
+| 0.50 / 0.61 | 120 dk | %15.1 | %25.3 | 120 dk | +6.8 $ |
+
+Dar stop islemi kisaltir ama spread (%0.0136) stopun buyuk payini yer; sureyi
+kesmek +300 gununu azaltir. Simdiki ayar tum donemde en iyisi.
