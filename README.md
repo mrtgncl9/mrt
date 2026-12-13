@@ -1555,3 +1555,19 @@ BTCUSDT 1 dk 2022-02 .. 2026-12-10, hafta sonu dahil 1 774 gun, spread %0.0136:
   surdurmek icin gereken yedek). Hedef +200'de 4 630 $.
 - 1-10 Aralik 2026'daki 8/10 dusen piyasada trend yonunun tutmasindan; siradan
   degil. Uzun vadede gunlerin ~%55'inde 200 $ gider. Sadece demo.
+
+### Kasa riski % (InpRiskFrac) dusuk olursa (`Tools/research/btc_risk_payi.py`)
+
+13 Aralik 2026: ilk islem stop oldu, hesap bitti. Ayni test, 200 $ hesap:
+
+| hedef / kasa riski | hedef gunu | kayip gunu | ortalama gun | 30 gun para cekmeden: hesap bitti | 30. gun medyan |
+|---|---|---|---|---|---|
+| +300 / %100 (varsayilan) | %38.4 | %54.9 | +9.5 $ | 58/58 | 3 $ |
+| +300 / %25 | %7.1 | %69.3 | +4.3 $ | 24/58 | 22 $ |
+| +300 / %10 | %0.3 | %70.3 | +1.0 $ | 2/58 | 142 $ |
+| +100 / %10 | %9.9 | %68.5 | +1.7 $ | 1/58 | 179 $ |
+| +50 / %10 | %24.9 | %63.8 | +1.0 $ | 1/58 | 203 $ |
+
+- Varsayilan ayarla kar cekilmeden 30 gun boyunca hesap ayakta kalan baslangic
+  yok (58/58 bitti). Kasa riski %10'da hesap neredeyse hic bitmiyor ama +300
+  hedefi 300 gunde bir tutuyor.

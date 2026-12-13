@@ -1,0 +1,26 @@
+--- 1) tek gun, 200 $ hesap ---
+hedef +300 risk %100 (197.0 $) | hedef gunu %38.4 | kayip gunu %54.9 | ortalama gun  +9.48 $ | 1764 gun
+hedef +300 risk % 50 ( 98.5 $) | hedef gunu %20.0 | kayip gunu %66.2 | ortalama gun  +3.83 $ | 1764 gun
+hedef +300 risk % 25 ( 49.2 $) | hedef gunu % 7.1 | kayip gunu %69.3 | ortalama gun  +4.33 $ | 1764 gun
+hedef +300 risk % 10 ( 19.7 $) | hedef gunu % 0.3 | kayip gunu %70.3 | ortalama gun  +0.99 $ | 1764 gun
+hedef +100 risk %100 (197.0 $) | hedef gunu %67.3 | kayip gunu %31.1 | ortalama gun  +5.68 $ | 1764 gun
+hedef +100 risk % 50 ( 98.5 $) | hedef gunu %49.6 | kayip gunu %46.4 | ortalama gun  +3.98 $ | 1764 gun
+hedef +100 risk % 25 ( 49.2 $) | hedef gunu %31.1 | kayip gunu %60.3 | ortalama gun  +2.75 $ | 1764 gun
+hedef +100 risk % 10 ( 19.7 $) | hedef gunu % 9.9 | kayip gunu %68.5 | ortalama gun  +1.73 $ | 1764 gun
+hedef + 50 risk %100 (197.0 $) | hedef gunu %80.6 | kayip gunu %18.9 | ortalama gun  +2.67 $ | 1764 gun
+hedef + 50 risk % 50 ( 98.5 $) | hedef gunu %67.3 | kayip gunu %31.1 | ortalama gun  +2.84 $ | 1764 gun
+hedef + 50 risk % 25 ( 49.2 $) | hedef gunu %49.6 | kayip gunu %46.4 | ortalama gun  +1.99 $ | 1764 gun
+hedef + 50 risk % 10 ( 19.7 $) | hedef gunu %24.9 | kayip gunu %63.8 | ortalama gun  +0.98 $ | 1764 gun
+--- 2) 30 gun bilesik, 200 $ ile basla, para cekme yok ---
+hedef +300 risk %100 | 30. gun bakiye medyan        3 $ | ortalama         3 $ | 200 $ ustu 0/58 | hesap bitti 58/58
+hedef +300 risk % 50 | 30. gun bakiye medyan        7 $ | ortalama        96 $ | 200 $ ustu 5/58 | hesap bitti 50/58
+hedef +300 risk % 25 | 30. gun bakiye medyan       22 $ | ortalama       234 $ | 200 $ ustu 11/58 | hesap bitti 24/58
+hedef +300 risk % 10 | 30. gun bakiye medyan      142 $ | ortalama       230 $ | 200 $ ustu 20/58 | hesap bitti 2/58
+hedef +100 risk %100 | 30. gun bakiye medyan        3 $ | ortalama        58 $ | 200 $ ustu 1/58 | hesap bitti 57/58
+hedef +100 risk % 50 | 30. gun bakiye medyan        7 $ | ortalama       188 $ | 200 $ ustu 10/58 | hesap bitti 41/58
+hedef +100 risk % 25 | 30. gun bakiye medyan       36 $ | ortalama       253 $ | 200 $ ustu 20/58 | hesap bitti 20/58
+hedef +100 risk % 10 | 30. gun bakiye medyan      179 $ | ortalama       232 $ | 200 $ ustu 23/58 | hesap bitti 1/58
+hedef + 50 risk %100 | 30. gun bakiye medyan        3 $ | ortalama       149 $ | 200 $ ustu 5/58 | hesap bitti 53/58
+hedef + 50 risk % 50 | 30. gun bakiye medyan        9 $ | ortalama       240 $ | 200 $ ustu 19/58 | hesap bitti 29/58
+hedef + 50 risk % 25 | 30. gun bakiye medyan       94 $ | ortalama       228 $ | 200 $ ustu 23/58 | hesap bitti 17/58
+hedef + 50 risk % 10 | 30. gun bakiye medyan      203 $ | ortalama       243 $ | 200 $ ustu 29/58 | hesap bitti 1/58
