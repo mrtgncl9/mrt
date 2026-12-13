@@ -1,0 +1,67 @@
+veri 2022-01-01 00:00:00 .. 2026-11-30 23:59:00 2584720
+
+=== bariyer %0.10 (en fazla 240 dk) | etiketli %98.9, yukari payi test %49.9 ===
+  LightGBM mum (MT5) (92 agac) | basabas %56.8
+    en emin %100: dogru %51.1 (n 199998, gunde 1430.6) islem basi -0.011%
+    en emin % 20: dogru %52.3 (n  40000, gunde 286.1) islem basi -0.009%
+    en emin % 10: dogru %52.2 (n  20000, gunde 143.1) islem basi -0.009%
+    en emin %  5: dogru %52.3 (n  10000, gunde  71.5) islem basi -0.009%
+    en emin %  2: dogru %52.5 (n   4000, gunde  28.6) islem basi -0.009%
+  Lojistik mum (MT5) | basabas %56.8
+    en emin %100: dogru %50.5 (n 199998, gunde 1430.6) islem basi -0.013%
+    en emin % 20: dogru %51.1 (n  40000, gunde 286.1) islem basi -0.011%
+    en emin % 10: dogru %50.8 (n  20000, gunde 143.1) islem basi -0.012%
+    en emin %  5: dogru %51.1 (n  10000, gunde  71.5) islem basi -0.011%
+    en emin %  2: dogru %50.9 (n   4000, gunde  28.6) islem basi -0.012%
+    en etkili: hs 8%, hc 8%, ema240 6%, r240 6%, vr240 6%, uw 5%
+  LightGBM mum + emir akisi (79 agac) | basabas %56.8
+    en emin %100: dogru %51.0 (n 199998, gunde 1430.6) islem basi -0.012%
+    en emin % 20: dogru %52.0 (n  40000, gunde 286.1) islem basi -0.010%
+    en emin % 10: dogru %52.3 (n  20000, gunde 143.1) islem basi -0.009%
+    en emin %  5: dogru %52.9 (n  10000, gunde  71.5) islem basi -0.008%
+    en emin %  2: dogru %52.6 (n   4000, gunde  28.6) islem basi -0.008%
+    en etkili: hc 7%, hs 6%, ofi60 6%, ema240 6%, vr240 5%, lw 5%
+
+=== bariyer %0.25 (en fazla 720 dk) | etiketli %99.3, yukari payi test %49.6 ===
+  LightGBM mum (MT5) (46 agac) | basabas %52.7
+    en emin %100: dogru %50.6 (n 200263, gunde 1432.5) islem basi -0.010%
+    en emin % 20: dogru %51.5 (n  40053, gunde 286.5) islem basi -0.006%
+    en emin % 10: dogru %51.8 (n  20027, gunde 143.3) islem basi -0.005%
+    en emin %  5: dogru %51.9 (n  10014, gunde  71.6) islem basi -0.004%
+    en emin %  2: dogru %51.5 (n   4006, gunde  28.7) islem basi -0.006%
+  Lojistik mum (MT5) | basabas %52.7
+    en emin %100: dogru %50.0 (n 200263, gunde 1432.5) islem basi -0.014%
+    en emin % 20: dogru %50.3 (n  40052, gunde 286.5) islem basi -0.012%
+    en emin % 10: dogru %50.2 (n  20027, gunde 143.3) islem basi -0.013%
+    en emin %  5: dogru %50.3 (n  10014, gunde  71.6) islem basi -0.012%
+    en emin %  2: dogru %49.6 (n   4006, gunde  28.7) islem basi -0.016%
+    en etkili: hc 13%, hs 12%, vr240 10%, ema240 9%, r240 7%, pos240 6%
+  LightGBM mum + emir akisi (44 agac) | basabas %52.7
+    en emin %100: dogru %50.9 (n 200263, gunde 1432.5) islem basi -0.009%
+    en emin % 20: dogru %52.1 (n  40053, gunde 286.5) islem basi -0.003%
+    en emin % 10: dogru %52.1 (n  20027, gunde 143.3) islem basi -0.003%
+    en emin %  5: dogru %52.1 (n  10014, gunde  71.6) islem basi -0.003%
+    en emin %  2: dogru %51.4 (n   4006, gunde  28.7) islem basi -0.006%
+    en etkili: hs 10%, hc 10%, ema240 9%, ofi60 8%, vr240 8%, pos240 7%
+
+=== bariyer %0.50 (en fazla 1440 dk) | etiketli %98.6, yukari payi test %49.6 ===
+  LightGBM mum (MT5) (2 agac) | basabas %51.4
+    en emin %100: dogru %49.5 (n 198531, gunde 1420.1) islem basi -0.018%
+    en emin % 20: dogru %49.5 (n  39434, gunde 282.1) islem basi -0.018%
+    en emin % 10: dogru %49.7 (n  19841, gunde 141.9) islem basi -0.016%
+    en emin %  5: dogru %49.0 (n   9779, gunde  69.9) islem basi -0.024%
+    en emin %  2: dogru %50.6 (n   2125, gunde  15.2) islem basi -0.008%
+  Lojistik mum (MT5) | basabas %51.4
+    en emin %100: dogru %50.0 (n 198531, gunde 1420.1) islem basi -0.014%
+    en emin % 20: dogru %50.4 (n  39706, gunde 284.0) islem basi -0.010%
+    en emin % 10: dogru %50.6 (n  19853, gunde 142.0) islem basi -0.008%
+    en emin %  5: dogru %50.2 (n   9927, gunde  71.0) islem basi -0.011%
+    en emin %  2: dogru %50.9 (n   3971, gunde  28.4) islem basi -0.004%
+    en etkili: r240 24%, vr240 16%, hc 10%, hs 9%, lw 9%, ema240 8%
+  LightGBM mum + emir akisi (5 agac) | basabas %51.4
+    en emin %100: dogru %49.7 (n 198531, gunde 1420.1) islem basi -0.016%
+    en emin % 20: dogru %50.7 (n  39701, gunde 284.0) islem basi -0.007%
+    en emin % 10: dogru %50.5 (n  19792, gunde 141.6) islem basi -0.009%
+    en emin %  5: dogru %50.5 (n   9780, gunde  70.0) islem basi -0.008%
+    en emin %  2: dogru %50.2 (n   3919, gunde  28.0) islem basi -0.011%
+    en etkili: ema240 17%, hs 14%, ofi60 11%, hc 9%, vr240 8%, we 8%

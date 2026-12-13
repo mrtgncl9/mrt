@@ -1719,3 +1719,24 @@ da +300 $ olunca durur, TR 08:00-23:45. Spread 1 lotta ~6.5 $ (her islemde).
 
 Trend yonu rastgeleden farksiz; spread yuzunden 20 $'lik islemde basabas icin
 %57 kazanmak gerekir. Yeni surum yapilmadi.
+
+### Mikro analiz (`Tools/research/mikro_analiz.py`, istek: "mikro analiz yapsa yonu bulur")
+
+BTCUSDT 1 dk, 2022-01 .. 2026-11, her 5 dakikada bir ornek (~520 000). Ozellikler:
+1-240 dk getiriler, oynaklik, mum govdesi / fitilleri, 15-240 dk aralikta konum,
+1 dk EMA20/60/240'a uzaklik, H1 trend, saat; ikinci modelde Binance emir akisi
+(taker alis / satis dengesi 1-60 dk, hacim ve islem sayisi patlamasi; MT5'te yok).
+Hedef: girişten sonra fiyat once +%d mi -%d mi gider. LightGBM ve lojistik,
+ogrenme 2022-01..2024-06, ayar 2024-07..12, TEST 2025-01..2026-11.
+
+| bariyer (BTC 47 800'de) | basabas dogruluk | mum, tum sinyaller | mum, en emin %5 | mum + emir akisi, en emin %5 |
+|---|---|---|---|---|
+| %0.10 (~48 $) | %56.8 | %51.1 | %52.3 | %52.9 |
+| %0.25 (~120 $) | %52.7 | %50.6 | %51.9 | %52.1 |
+| %0.50 (~240 $) | %51.4 | %49.5 | %49.0 | %50.5 |
+
+- Hicbir model, hicbir guven esiginde basabasi gecmedi; her islem ortalama
+  eksi (spread). Emir akisi 0.5-1 puan ekliyor ama yetmiyor ve MT5'te yok.
+- %0.50'de model neredeyse hic ogrenemedi (2-5 agac): o mesafede yon ~yazi-tura.
+- En etkili ozellikler mikro degil: gunun saati ve 4 saatlik hareket.
+- Yeni surum yapilmadi.
