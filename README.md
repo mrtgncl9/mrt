@@ -1740,3 +1740,21 @@ ogrenme 2022-01..2024-06, ayar 2024-07..12, TEST 2025-01..2026-11.
 - %0.50'de model neredeyse hic ogrenemedi (2-5 agac): o mesafede yon ~yazi-tura.
 - En etkili ozellikler mikro degil: gunun saati ve 4 saatlik hareket.
 - Yeni surum yapilmadi.
+
+### Dalgali piyasa filtresi (`Tools/research/dalgali_filtre.py`, sikayet: "bot onceki gibi gidiyor")
+
+Ekran: surum 35 SELL 47 799 stop (~48 034), hemen ardindan tepede BUY 48 067:
+yatay piyasada trend takibi iki yonde de yakalanir. Surum 35 ayarina filtre
+(sadece H1 trend gucluyken gir; ya da yatayda ortaya donus yonunde gir):
+
+| filtre | islem/gun | ort gun 2022-24 / 2025-26 | -30 $ gun |
+|---|---|---|---|
+| yok (surum 35) | 17.7 | -1.00 / -1.58 $ | %5.2 |
+| H1 |kapanis-EMA50| > 2 ATR | 10.5 | -0.97 / -1.04 $ | %1.2 |
+| H1 |kapanis-EMA50| > 3 ATR | 6.7 | -0.13 / -0.42 $ | %0.6 |
+| H1 Bollinger(50) disi (2.5) | 2.7 | +0.10 / -0.53 $ | %0.4 |
+| rejim (yatayda ters) 2.0 | 17.1 | -1.34 / -1.93 $ | %7.0 |
+
+Filtreler islemi ve kaybi azaltiyor, arti yapmiyor; yatayda ters islem daha
+kotu. Yeni surum yapilmadi. Testlerde iki donemde de arti olan cok islemli tek
+kural seti surum 18 (surum 21 / 29 / 30).
