@@ -196,6 +196,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 31 | `Experts/BTC_31_Dakika_1000.mq5` | Istek uzerine ("BTC bot gunluk en az 1000 islem acmali"): surum 17 M1'de, her 1 dk mumunda onceki mumun yonune girer, mum bitince kapatir: gunde ~1440 islem, 0.01 lot; gun +200 / -100 $ olunca durur. DIKKAT: 0.01 lotta ortalama gun -85 $, 5 yilda arti gun %0.2, her yil ~-30 000 $; 140-200 $ kasa 2-3 gunde biter. Sadece demo |
 | 32 | `Experts/BTC_32_Hedef_300.mq5` | Istek uzerine ("gunluk kazanc en az BTC'de 300 dolar"): surum 9 (BTC gunde tek islem, stopta kasa gider) hedef +300 $. Test (her sabah 200 $, 2022-2026): +300 gun %38, 200 $ giden gun %55, ortalama gun +9.5 $ (2022-23 eksi, 2024-26 arti), en uzun kayip serisi 13 gun, en buyuk nakit dususu 14 413 $. Her gun 300 $ YOK. Sadece demo |
 | 33 | `Experts/BTC_33_Sabah_Hedef_300.mq5` | "Yanlis sinyal buluyor" uzerine: surum 32 ile ayni yon ve hedef (+300 $), ama sadece sabah girer (son giris TR 11:15; gec eklenirse ertesi sabah TR 08:00) ve acik islemi TR 23:45'te kapatir, testteki gibi. Surum 32 gece eklenince hemen trend yonunde giriyordu (test edilmemis durum; gece girisleri saat testinde en kotu). Test: +300 gun %38, kasa giden gun %55, ortalama gun +9.5 $. Her gun 300 $ YOK. Sadece demo |
+| 34 | `Experts/BTC_34_Kucuk_Kar.mq5` | Istek uzerine ("kucuk karla devam edecegiz"): ilk islem sabah (surum 33 gibi), sonra her islem kapaninca hemen yenisi, hep H1 trend yonunde; islem +10 $ / stop %0.5 (lot stopta 10 $), gun -50 $ ya da +300 $ olunca durur, TR 23:45 kapanis. Test: gunde ~12 islem, ortalama gun +0.4 / +0.6 $ (2022-24 / 2025-26), +300 gun %0; 200 $ hesap 30 gunde 58'de 9 biter. 192 ayarin 189'u eksi. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1644,3 +1645,33 @@ gelince kapanir; islem suresi medyani 169 dk, aksam 23:45 kapanisina kalan gun
 
 Dar stop islemi kisaltir ama spread (%0.0136) stopun buyuk payini yer; sureyi
 kesmek +300 gununu azaltir. Simdiki ayar tum donemde en iyisi.
+
+## 34 - BTC Kucuk Kar (istek uzerine: "tek islemden de o kari alamayiz, kucuk karla devam edecegiz")
+
+`Experts/BTC_34_Kucuk_Kar.mq5` — BTCUSDTm. Surum 28'in cok islem iskeleti,
+surum 33'un sabah girisi ve gun sonu:
+
+- Ilk islem TR 08:00-11:15 (M15 sinyali, yoksa TR 11:00'de). Gec eklenirse o
+  gun girmez.
+- Her islem kapaninca hemen yenisi; her islem H1 trend (EMA50) yonunde.
+- Islem basina +10 $ net hedef, stop fiyatin %0.5'i, lot stopta 10 $ gidecek
+  kadar (BTC 47 700'de 0.04 lot).
+- Gun -50 $ ya da +300 $ olunca durur; TR 23:45'te acik islem kapanir.
+
+### Test (`Tools/research/kucuk_kar.py`, `kucuk_kar.csv`, `kucuk_kar.txt`)
+
+BTCUSDT 1 dk 2022-02 .. 2026-12-10, hafta sonu dahil, spread %0.0136, 200 $
+hesap. 192 ayar (islem +10/20/30/50 $, risk 1-3 kati, stop %0.1-0.5, gunluk
+zarar 50/100 $, yon sabit / H1 trend): 2022-24'te 189'u eksi. Iki donemde de
+arti 3 ayar var, hepsi stop %0.5 + H1 trend:
+
+| islem / risk / gunluk zarar | islem/gun | ort gun 2022-24 / 2025-26 | +300 gun | -L gun | 200 $ hesap 30 gunde biten | 140 $ |
+|---|---|---|---|---|---|---|
+| **+10 / 10 / 50 (surum 34)** | 12.2 | +0.43 / +0.55 $ | %0 | %4.9 | 9/58 (medyan 235 $) | 19/58 |
+| +20 / 20 / 100 | 12.8 | +0.52 / +1.33 $ | %0.2 | %4.5 | 31/58 | 40/58 |
+| +30 / 30 / 100 (2022-24 en iyisi) | 11.1 | +0.60 / +2.86 $ | %2.0 | %9.5 | 40/58 | 48/58 |
+
+- Surum 34 yillara gore ortalama gun: 2022 -2.16, 2023 +1.54, 2024 +1.69,
+  2025 +0.75, 2026 +0.32 $. 1-10 Aralik 2026: +244 $.
+- Dar stop (kucuk hareketle kucuk kar) en kotu: stop %0.1 ayarlari ortalama
+  -63 $/gun. Kucuk kar gunluk sonucu buyutmuyor, sifira yaklastiriyor.
