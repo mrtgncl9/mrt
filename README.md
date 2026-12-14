@@ -203,6 +203,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 38 | `Experts/BTC_38_Altin_10dk_Yon.mq5` | Istek uzerine ("mikro analizle en gec 10 dk'da yon bulmali"): surum 37 + her islem en gec 10 dk sonra kapanir, varsayilan sinyal 1 dk EMA20/50, magic 20261350. Test: 10 dk yonunu basit kurallar %49-51, makine ogrenmesi en iyi %54 biliyor, spread icin %56-59 gerekir. Bot gunde 70 islem, ortalama gun -56.17 / -20.46 $, gunlerin %93'u -60 $; 1-10 Aralik 2026 -331 $. Surum 37'den (sure siniri yok) cok kotu. Sadece demo |
 | 39 | `Experts/BTC_39_Altin_8_Islem.mq5` | Istek uzerine ("0.03 lot ayni anda 8 islem, kar hedefi 20 dolar"): surum 37/38 iskeleti, XAUUSDm, HEDGE; her yeni 1 dk mumda 1 dk EMA20/50 yonunde 0.03 lot (en fazla 8 acik), TP +20 $ net (~6.7 $ fiyat), stop x2 (~40 $), sure siniri yok, gun -150 / +300 $, magic 20261360. Test: 63 ayarin 63'u 2022-24'te eksi; bu ayar gunde 13.6 islem, -2.76 / -5.38 $/gun, gunlerin %35'i +300, %61'i -150; 1-10 Aralik 2026 -348 $. Surum 36 ve 37'den kotu. Sadece demo |
 | 40 | `Experts/BTC_40_Altin_Sepet_20.mq5` | Istek uzerine ("0.03 lot, actigi 10 islemin toplam kari 20 dolara ulasinca kapanacak"): surum 39 iskeleti, XAUUSDm, HEDGE; her yeni 1 dk mumda son 5 dk yonunde 0.03 lot ekler (en fazla 10), acik islemlerin TOPLAM kari +20 $ olunca hepsi kapanir (sepet), tek islemde TP yok, acil stop 100 $, gun -60 / +300 $, `InpOpenMode` ile 10'u birden acma secenegi, magic 20261370. Test: 112 ayarin 112'si 2022-24'te eksi; bu ayar gunde ~2 sepet, -17.37 / -28.52 $/gun, gunlerin %51'i -60; 1-10 Aralik 2026 -441 $. Surum 36-39'dan kotu. Sadece demo |
+| 41 | `Experts/BTC_41_Altin_Sepet_Yon.mq5` | Istek uzerine ("yon konusunu gelistir, baya iyi yon bulsun"): surum 40 sepeti (0.03 lot x 10, toplam +20 $ kapat, gun -60 / +300 $) + YON MOTORU: her 1 dk mumda 8 gosterge (son 5 / 15 dk, 1 dk EMA, H1, H4, gunluk, VWAP, gun acilisi) panelde "Yon oyu AL x / SAT y" ve H1/H4/gunluk trend oklari; 13 yon yontemi secilebilir (oylama dahil), varsayilan son 5 dk (2022-24'te hala en iyisi), magic 20261380. Test: 15 yontem + oylama + LightGBM, hicbiri rastgele yonden iyi degil (sepet yarisi %67 / %57, rastgele %67 / %57, basabas %75; ML gormedigi 2025-26'da %49.8). Sonuc surum 40 ile ayni: -17.37 / -28.52 $/gun. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1953,3 +1954,39 @@ sepette spread ~11 $, yani +20 $ net icin fiyatin ~31 $ brut lehte gitmesi gerek
 - Spread %0.006'da -7.97 / -14.24 $, %0.02'de -29.65 / -44.84 $.
 - 22 islem gunu para cekmeden: 200 $ -> 107/112 baslangicta kasa erir; 500 $ -> 68/112; 1 000 $ -> 12/112 (medyan 505 $).
 - Surum 39 -2.76 / -5.38 $, surum 37 -1.41 / +3.18 $, surum 36 +0.44 / +1.60 $. Sadece demo.
+
+## 41 - Altin Sepet Yon (istek uzerine: "yon konusunu gelistir, baya iyi yon bulsun")
+
+`Experts/BTC_41_Altin_Sepet_Yon.mq5` — surum 40 sepeti aynen (0.03 lot x en fazla 10, acik islemlerin
+toplam kari +20 $ olunca hepsi kapanir, gun -60 / +300 $, TR 08:00-23:45, HEDGE) + YON MOTORU. Her 1 dk
+mum kapanisinda 8 gosterge hesaplanir: son 5 dk, son 15 dk, 1 dk EMA20/50, H1 EMA50, H4 EMA50, gunluk
+EMA20, gunun VWAP'i (05:00'ten), bugunun acilisi. Panelde "Yon oyu (8 gosterge): AL x / SAT y" ve
+"Trend H1 / H4 / Gun" oklari. `InpSignal` 13 yontemden birini secer (tek gosterge, Asya araligi
+kirilimi, dunun yuksek/dusuk kirilimi, H1 trendde M5 RSI geri cekilmesi, H1+H4+gunluk uyumu, 8 gosterge
+oylamasi; `InpVoteMin` en az oy farki). Varsayilan son 5 dk yonu.
+
+### Test (`Tools/research/altin_yon.py`, `altin_yon.csv`, `altin_yon.txt`)
+
+- Yon yarisi: sinyal yonunde 10 x 0.03 lot birden acilsa once +20 $ mi, once -60 $ mi? Basabas %75.
+  15 yontemin hepsi %66.6-67.5 (2022-24) / %55.2-57.4 (2025-26); rastgele yon %67.0 / %57.0.
+  Simetrik +-1.5 $ yon dogrulugu hepsinde %49.5-50.4 / %47.2-48.6 (rastgele %49.9 / %48.3).
+- LightGBM (38 ozellik, ogrenme 2022-02..2024-06): ogrendigi veride %55.9, dogrulamada (2024 2. yari)
+  %51.1, gormedigi 2025-26'da %49.8, 1-10 Aralik %48.7.
+- Sepet botu, 60 kural ayarinin 60'i 2022-24'te eksi:
+
+| yon (kademeli acilis) | ort gun 2022-24 / 2025-26 | -60 gun | 1-10 Ara |
+|---|---|---|---|
+| **son 5 dk (varsayilan, surum 40)** | -17.37 / -28.52 $ | %51 | -441 $ |
+| H1 trend + M5 RSI geri cekilme | -19.07 / -25.24 $ | %74 | -616 $ |
+| son 15 dk | -19.91 / -28.09 $ | %73 | -337 $ |
+| 8 gosterge oylamasi (fark >= 8) | -21.38 / -27.37 $ | %65 | -366 $ |
+| VWAP | -22.32 / -25.90 $ | %77 | -217 $ |
+| dun kirilimi | -26.66 / -29.76 $ | %72 | -394 $ |
+| H4 trend | -28.58 / -38.19 $ | %88 | -728 $ |
+| her zaman AL | -28.41 / -45.30 $ | %89 | -616 $ |
+| rastgele yon | -16.18 / -27.12 $ | %43 | -2 $ |
+
+- Yon donunce sepeti kapatmak hizli yontemlerde -50 .. -63 $/gun (eklenmedi).
+- Sonuc: altinda 1-2 $'lik hareketin yonunu hicbir yontem rastgeleden iyi bulmuyor; sepet +20 / gun -60
+  yapisi (sepet basi ~11 $ spread) yon ne olursa olsun kaybediyor. Surum 36 (+0.44 / +1.60 $/gun) hala
+  en iyisi. Sadece demo.
