@@ -1,0 +1,88 @@
+KADEMELI GIRIS TESTI (altin_kademeli.py). gun_a / gun_b: gun basina net $ (2022-24 / 2025-26). batma_*: 22 gunde kac kez 200 $ gitti.
+derin_pay: en kotu anda bakiyenin %50si eksiye dusen sepet payi. aralik: 1-10 Ara 2026 net $ (aralik_batma: 200 $ giden sayisi).
+
+IKI DONEMDE DE ARTI: 0 / 160
+
+--- giris (diger ayarlarin ortalamasi)
+               gun_a   gun_b  batma_a  batma_b  derin_pay
+giris                                                    
+1 + her 10 $  -3.540 -27.906    2.975   14.481      0.117
+1 + her 2 $   -9.520 -46.950    5.885   19.442      0.139
+1 + her 4 $   -6.805 -41.488    4.592   18.015      0.129
+1 + her 6 $   -6.257 -34.356    3.934   16.491      0.123
+hepsi birden -16.121 -54.505    8.280   21.539      0.174
+
+--- yon (diger ayarlarin ortalamasi)
+                    gun_a   gun_b  batma_a  batma_b  derin_pay
+yon                                                           
+rastgele          -11.692 -54.178    5.863   21.617      0.140
+rsi_asiri_geri     -6.126 -12.008    3.684    8.965      0.133
+uyum4              -8.058 -52.426    5.593   21.212      0.137
+uyum4_dipte_satma  -7.920 -45.553    5.392   20.181      0.135
+
+--- hedef (diger ayarlarin ortalamasi)
+                gun_a   gun_b  batma_a  batma_b  derin_pay
+hedef                                                     
+islem basi 10  -7.575 -36.144    5.332   17.758      0.120
+islem basi 5  -11.610 -64.051    5.154   19.033      0.073
+toplam 20      -8.322 -38.382    5.069   17.661      0.135
+toplam 40      -6.288 -25.587    4.978   17.523      0.218
+
+--- boy (diger ayarlarin ortalamasi)
+              gun_a   gun_b  batma_a  batma_b  derin_pay
+boy                                                     
+100 $/islem  -4.789 -30.271    3.252   14.973      0.128
+50 $/islem  -12.109 -51.811    7.014   21.014      0.144
+
+1 + her 10 $ hepsi birdenden iyi: %97 ayarda
+1 + her 2 $ hepsi birdenden iyi: %72 ayarda
+1 + her 4 $ hepsi birdenden iyi: %81 ayarda
+1 + her 6 $ hepsi birdenden iyi: %91 ayarda
+
+--- uyum4, 50 $/islem, toplam hedef
+  yon        giris     hedef        boy  gun_a   gun_b  arti_a  arti_b  batma_a  batma_b  derin_pay  sepet_gun   aralik  aralik_batma
+uyum4 hepsi birden toplam 20 50 $/islem -37.82 -127.16    0.14    0.05    14.81    33.16       0.16      11.50  -375.00            10
+uyum4 hepsi birden toplam 40 50 $/islem -17.93  -69.11    0.32    0.09    13.28    28.72       0.23       6.56   -43.26             9
+uyum4  1 + her 2 $ toplam 20 50 $/islem -11.82  -71.09    0.36    0.12     8.54    26.37       0.14       9.10 -1125.00            13
+uyum4  1 + her 2 $ toplam 40 50 $/islem  -9.09  -61.71    0.39    0.19     8.13    25.86       0.22       5.02   -58.98             9
+uyum4  1 + her 4 $ toplam 20 50 $/islem -10.37  -58.44    0.33    0.21     6.35    24.00       0.14       7.82 -1230.00            13
+uyum4  1 + her 4 $ toplam 40 50 $/islem -12.48  -56.98    0.36    0.12     6.39    24.14       0.23       4.27 -1679.34            15
+uyum4  1 + her 6 $ toplam 20 50 $/islem  -7.21  -41.49    0.39    0.21     5.01    21.14       0.13       6.95   220.00             7
+uyum4  1 + her 6 $ toplam 40 50 $/islem -14.10  -42.46    0.28    0.23     5.46    21.56       0.23       3.72   324.52             7
+uyum4 1 + her 10 $ toplam 20 50 $/islem  -4.69  -30.90    0.41    0.28     3.61    17.84       0.13       5.74  -745.00            11
+uyum4 1 + her 10 $ toplam 40 50 $/islem  -1.99  -20.25    0.46    0.33     3.33    17.00       0.22       3.12 -1536.84            14
+
+--- rsi_asiri_geri, 100 $/islem, toplam hedef
+           yon        giris     hedef         boy  gun_a  gun_b  arti_a  arti_b  batma_a  batma_b  derin_pay  sepet_gun  aralik  aralik_batma
+rsi_asiri_geri hepsi birden toplam 20 100 $/islem  -9.91  -5.56    0.30    0.42     3.54     7.98       0.13       3.36 -160.00             4
+rsi_asiri_geri hepsi birden toplam 40 100 $/islem  -5.77  -4.35    0.41    0.49     3.49    11.26       0.21       2.45 -580.00             8
+rsi_asiri_geri  1 + her 2 $ toplam 20 100 $/islem  -4.65  -7.35    0.41    0.33     2.91     7.98       0.13       3.15  -56.92             4
+rsi_asiri_geri  1 + her 2 $ toplam 40 100 $/islem  -4.41  -0.36    0.39    0.56     3.19    10.53       0.20       2.30 -350.00             7
+rsi_asiri_geri  1 + her 4 $ toplam 20 100 $/islem  -4.98  -5.36    0.41    0.47     2.88     7.47       0.13       3.05 -105.00             4
+rsi_asiri_geri  1 + her 4 $ toplam 40 100 $/islem  -5.41  -2.44    0.43    0.51     3.04     9.95       0.21       2.13  -90.00             6
+rsi_asiri_geri  1 + her 6 $ toplam 20 100 $/islem  -3.21  -2.14    0.42    0.49     2.59     6.88       0.12       2.95  240.18             2
+rsi_asiri_geri  1 + her 6 $ toplam 40 100 $/islem  -8.34  -3.75    0.35    0.44     3.09     9.72       0.21       2.01 -880.00             8
+rsi_asiri_geri 1 + her 10 $ toplam 20 100 $/islem  -4.16  -6.85    0.43    0.42     2.46     6.86       0.13       2.73 -285.00             4
+rsi_asiri_geri 1 + her 10 $ toplam 40 100 $/islem  -4.29  -3.09    0.39    0.37     2.52     9.00       0.20       1.88 -190.00             5
+
+--- SURUM 49 (varsayilan):
+           yon       giris     hedef         boy  gun_a  gun_b  arti_a  arti_b  batma_a  batma_b  derin_pay  sepet_gun  aralik  aralik_batma
+rsi_asiri_geri 1 + her 6 $ toplam 20 100 $/islem  -3.21  -2.14    0.42    0.49     2.59     6.88       0.12       2.95  240.18             2
+
+--- iki donem ortalamasina gore en iyi 15:
+              yon        giris         hedef         boy  gun_a  gun_b  arti_a  arti_b  batma_a  batma_b  derin_pay  sepet_gun   aralik  aralik_batma
+   rsi_asiri_geri  1 + her 2 $     toplam 40 100 $/islem  -4.41  -0.36    0.39    0.56     3.19    10.53       0.20       2.30  -350.00             7
+            uyum4 1 + her 10 $     toplam 40 100 $/islem  -0.61  -4.49    0.51    0.44     2.59    13.35       0.21       2.66   512.55             5
+   rsi_asiri_geri  1 + her 6 $     toplam 20 100 $/islem  -3.21  -2.14    0.42    0.49     2.59     6.88       0.12       2.95   240.18             2
+            uyum4  1 + her 6 $     toplam 40 100 $/islem   1.43  -7.48    0.55    0.44     2.75    14.74       0.21       2.93  -928.62            11
+   rsi_asiri_geri  1 + her 6 $ islem basi 10 100 $/islem  -5.75  -0.77    0.39    0.53     2.64     5.44       0.09       3.69    45.00             2
+   rsi_asiri_geri 1 + her 10 $     toplam 40 100 $/islem  -4.29  -3.09    0.39    0.37     2.52     9.00       0.20       1.88  -190.00             5
+   rsi_asiri_geri  1 + her 4 $     toplam 40 100 $/islem  -5.41  -2.44    0.43    0.51     3.04     9.95       0.21       2.13   -90.00             6
+   rsi_asiri_geri  1 + her 4 $  islem basi 5 100 $/islem  -5.12  -3.99    0.38    0.49     2.07     4.16       0.05       4.87  -485.60             4
+uyum4_dipte_satma  1 + her 6 $     toplam 40 100 $/islem  -3.05  -6.06    0.45    0.53     2.97    14.58       0.21       2.88 -1862.60            14
+   rsi_asiri_geri 1 + her 10 $ islem basi 10 100 $/islem  -3.91  -5.43    0.39    0.47     2.22     5.23       0.08       3.57   337.50             1
+   rsi_asiri_geri  1 + her 2 $ islem basi 10 100 $/islem  -5.83  -3.93    0.39    0.44     2.84     6.93       0.11       3.51  -359.42             5
+uyum4_dipte_satma 1 + her 10 $     toplam 40  50 $/islem   2.05 -12.02    0.57    0.37     2.90    15.88       0.21       3.06 -2852.66            19
+   rsi_asiri_geri hepsi birden     toplam 40 100 $/islem  -5.77  -4.35    0.41    0.49     3.49    11.26       0.21       2.45  -580.00             8
+   rsi_asiri_geri  1 + her 4 $     toplam 20 100 $/islem  -4.98  -5.36    0.41    0.47     2.88     7.47       0.13       3.05  -105.00             4
+            uyum4  1 + her 2 $     toplam 40 100 $/islem   5.00 -15.63    0.61    0.44     3.12    16.44       0.21       3.28 -1093.03            12

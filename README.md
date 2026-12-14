@@ -211,6 +211,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 46 | `Experts/BTC_46_Altin_Bakiyeye_Gore.mq5` | Kullanici surum 44'u demoda 200 $ ile calistirdi (14 sepet +20 $, bakiye 482.80 $; 15. sepet -189 $, bakiye yetti) ve "ilk islemde bu olsaydi hesap biterdi" dedi: surum 45 (stopsuz, +20 $ sepet, kar kilidi %75 / 100 $) + sepetteki islem sayisi bakiyeye gore (her 50 $ icin 1: 200 $ = 4, 400 $+ = 8), magic 20261430. Test: 41/112 sifirlandi, 71/112 karda durdu, ort son 182 $ (surum 45: 161 $). Sadece demo |
 | 47 | `Experts/BTC_47_Altin_Kasa_Devam.mq5` | Istek: "kar kilidi devreye girdi kapandi, bir daha kendi acilmiyor mu?": surum 46 + kilitten 1 dk sonra bot KENDI devam eder; kilitlenen kar KASAya girer, bir daha riske girmez; her tur en fazla 200 $ kaybedebilir, biterse bot durur (kasa korunur); islem sayisi turdaki riskli paraya gore, magic 20261440. Test: 200 ustu 31/112, 40'inda 200 $ gitti kasa kaldi, 41 sifir, ort son 131 $ (surum 46: 182 $). Sadece demo |
 | 48 | `Experts/BTC_48_Altin_RSI_Geri.mq5` | Istek: "gunluk en cok kazanmak icin ayarlari dene, yon konusunda gelistir": surum 47 (stopsuz, kar kilidi, kasa, kendi devam) + yeni varsayilan yon RSI ASIRI UC GERI DONUS (1 dk RSI14 75 ustu SAT, 25 alti AL; ayrica 5 dk sicrama / Bollinger / SMA240 geri donus), 100 $ / islem (200 $ = 2 islem), sepet +40 $, panelde RSI, magic 20261450. Test: 37 yon yontemi yarisinda sadece geri donus yontemleri rastgeleden iyi (RSI +1.2 / +1.5 puan, basabas yine yok); 2304 ayarin hicbiri iki donemde de arti degil; bu ayar -5.77 / -4.35 $/gun (surum 47 gibi -37.82 / -127.16), 1-10 Aralik 2026 -580 $. Sadece demo |
+| 49 | `Experts/BTC_49_Altin_Kademeli.mq5` | Kullanici surum 46'yi canli demoda calistirdi (14 Aralik: 14/14 sepet, +267.80 $; son SAT sepeti 3660.5'ten 7 islem birden acildi, altin 3669.6'ya cikti, ~-190 $, sonra karda kapandi) ve "islem girdi yere bak, bakiye yetmese hesap biterdi, cozum ne" dedi: surum 48 + KADEMELI GIRIS (sepet 1 islemle acilir, fiyat en kotu giristen her 6 $ ters gidince 1 islem eklenir, en fazla turdaki riskli para / 100 $), sepet +20 $, magic 20261460. Test: kademeli 6 $ hepsi birdenden 160 ayarin %91'inde iyi; bu ayar -3.21 / -2.14 $/gun, 22 gunde 200 $ giden 2.6 / 6.9 (surum 48: -5.77 / -4.35, 3.5 / 11.3), 1-10 Aralik 2026 +240 $. Iki donemde de arti degil. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2181,3 +2182,28 @@ cekim; 200 $, kilitte kar cekilir, 200 $ biterse yeniden 200 $; gun basina net, 
 - Iki donemde de arti olan ayar yok (0/2304). Az islem (100 $/islem) ve +40 $ hedef zarari en cok azaltiyor; saat, kilit ve gunluk
   cekim fark etmiyor (gurultu). RSI ayni ayarda rastgeleden 288 ayarin hepsinde iyi.
 - Gunde ~2.45 sepet. Zarar azaldi ama kazanc yok: cok islem = cok zarar. Sadece demo.
+
+## 49 - Altin Kademeli Giris (istek: girdigi yer kotu, bakiye yetmese hesap biterdi)
+
+Kullanici surum 46'yi 14 Aralik 2026'da canli demoda calistirdi: 14/14 sepet hedefle kapandi, gun +267.80 $, bakiye 418.13 $.
+Ama son sepet TR ~22:45'te altin 3667.5'ten 3660.5'e dustukten SONRA 7 islem birden SAT acti; altin 3669.6'ya cikti (~9 $ ters,
+sepet ~-190 $), TR ~23:59'da 3658.5'e dusunce karda kapandi. ~10 $ daha cikis hesabi bitirecekti.
+
+`Experts/BTC_49_Altin_Kademeli.mq5` — surum 48 aynen (stop yok, RSI asiri uc geri donus yonu, 100 $ / islem, kar kilidi, kasa,
+kendi devam) + `InpOpenMode` = `ACILIS_TERSE_EKLE` (varsayilan): sepet `InpFirstTrades` (1) islemle acilir, fiyat en kotu
+girisinden her `InpAddStepUSD` (6 $) ters gidince 1 islem eklenir (en fazla turdaki riskli para / 100 $: 200 $ = 2, 400 $ = 4),
+gece tasinan sepete de. Sepet hedefi toplam +20 $. Panel: "Sepet 1/2, hedef +20.00 $, ekleme 3666.50".
+Ornek (14 Aralik): 3660.5 SAT, 3666.5'te ekleme, ortalama 3663.5; 3669.6'da sepet ~-40 $ (surum 46 ~-190 $).
+
+Test (`Tools/research/altin_kademeli.py` / `.txt` / `.csv`; 160 ayar, 200 $, kilitte kar cekilir, 200 $ biterse yeniden 200 $):
+
+| ayar | $/gun (2022-24 / 2025-26) | 22 gunde 200 $ giden | 1-10 Ara 2026 |
+|---|---|---|---|
+| surum 46 gibi (uyum4, 50 $/islem, hepsi birden, +20 $) | -37.82 / -127.16 | 14.8 / 33.2 | -375 $ |
+| ayni + kademeli her 6 $ | -7.21 / -41.49 | 5.0 / 21.1 | +220 $ |
+| surum 48 (RSI, 100 $/islem, hepsi birden, +40 $) | -5.77 / -4.35 | 3.5 / 11.3 | -580 $ |
+| **surum 49 (RSI, 100 $/islem, 1 + her 6 $, +20 $)** | **-3.21 / -2.14** | **2.6 / 6.9** | **+240 $** |
+
+- Kademeli giris "hepsi birden"den 160 ayarin %72-97'sinde iyi (adim 10 $ %97, 6 $ %91). RSI'da adim 2-10 $ -2.4 .. -6.0 $/gun.
+- "Dipte satma" filtresi (uyum4 + RSI 30 / 70) cok az fark (-7.92 / -45.55 vs -8.06 / -52.43 $/gun). RSI yonu en iyi.
+- Iki donemde de arti ayar yok (0/160): zarar ve batma azaldi, ama ortalama hala hafif eksi. Sadece demo.
