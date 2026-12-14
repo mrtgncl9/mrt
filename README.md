@@ -207,6 +207,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 42 | `Experts/BTC_42_Altin_8_Birden.mq5` | Istek uzerine ("0.03 lot ayni anda 8 tane islem acmiyor"): surum 41 iskeleti, sepet bosken 8 x 0.03 lot AYNI ANDA acilir (reddedilen emir 60 sn icinde tamamlanir), 8 islemin toplam kari +20 $ olunca hepsi kapanir, yon gunun VWAP'i, gun -60 / +300 $, magic 20261390. Test: 45 ayarin 45'i 2022-24'te eksi; bu ayar gunde ~4 sepet, gunlerin %84-92'si -60 $, %8-14'u +300 $; -19.59 / -42.58 $/gun; 1-10 Aralik 2026 -337 $. Sadece demo |
 | 43 | `Experts/BTC_43_Altin_M1_Yon.mq5` | Istek uzerine ("M1'de calisiliyor, dakikalik analizle yurumeli"): surum 42 sepeti (8 x 0.03 lot ayni anda, toplam +20 $ kapat, gun -60 / +300 $) + SADECE M1 yon motoru: varsayilan son 5/15/30/60 dk hepsi ayni yondeyse o yon, degilse bekler; panelde 4 ok ve 8 M1 gosterge oyu; 16 M1 yontemi secilebilir, magic 20261400. Test: 18 M1 yontemi 2022-24'te 18'i eksi, yon yarisi %68.2-69.0 (rastgele %68.5); bu ayar -26.53 / -46.94 $/gun, 1-10 Aralik 2026 -664 $; surum 42 (VWAP) -19.59 / -42.58. Sadece demo |
 | 44 | `Experts/BTC_44_Altin_Stopsuz.mq5` | Istek uzerine ("stop koymadan ver surum"): surum 43 (8 x 0.03 lot ayni anda, toplam +20 $ kapat, M1 uyum yonu) ama islem stopu, sepet stopu ve gunluk zarar siniri YOK; gun sonunda acik sepet kapanmaz, gece / hafta sonu dahil +20 $ olana kadar tutulur, magic 20261410. Test: sepetlerin %99.5'i +20 $ ile kapaniyor ama kalan %0.5 hesabi bitiriyor; 200 $ hesap 112 pencerenin 112'sinde sifirlandi (medyan 1. gun), 1 000 $ 94/112. Sadece demo |
+| 45 | `Experts/BTC_45_Altin_Kar_Kilidi.mq5` | Surum 44 testi 200 $ -> 916 $'a cikip 3 Aralik'ta tek SAT sepetinde (altin 40 dk'da +36 $) patlayinca: surum 44 aynen (stopsuz, 8 x 0.03, +20 $ sepet) + KAR KILIDI: bot kari +100 $ olduktan sonra en yuksek karin %75'ine inerse hepsi kapanir, bot durur (kari cek, BASLAT = yeni baslangic), magic 20261420. Test: 63/112 pencerede karda durdu (medyan +75 $), 49/112'de 100 $ kara ulasmadan 200 $ bitti, ort -39 $ / pencere (surum 44: -200 $). Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2075,3 +2076,30 @@ acik zarar) 0 olunca hesap biter (Exness stop out ~%0). 8 x 0.03 lot = 24 ons: f
 - Geri cekilmede giris (tepeden almamak; `altin_stopsuz_geri.py`): 8 cesit (EMA100 trend + 3 dk geri, 30+60 dk trend + 3/5 dk geri,
   15 dk tepeden 1/2/3 $ geri, EMA20'den en fazla 1.5/3 $ uzak) denendi; 200 $ hesap yine 64-69/69 + 42-43/43 sifirlandi, fark yok.
 - Stopsuz hesap cogu zaman ilk gun sifirlaniyor. Surum 43 (gun -60 $) ve surum 36 (+0.44 / +1.60 $/gun) cok daha guvenli. Sadece demo.
+
+## 45 - Altin Kar Kilidi (surum 44 testinde "kazaniyor ama en sonda patladi")
+
+`Experts/BTC_45_Altin_Kar_Kilidi.mq5` — surum 44 aynen (stop yok, 8 x 0.03 lot ayni anda, toplam +20 $ olunca kapanir,
+acik sepet gece / hafta sonu tutulur, M1 uyum yonu) + **kar kilidi**: botun kari (takildigindan beri kapanan + acik sepet)
+`InpLockMinUSD` (100 $) olduktan sonra en yuksek karin `InpLockPct`'sine (%75) inerse hepsi kapanir ve bot durur. Panelde
+"Kar kilidi: en yuksek / kilit" satiri; durunca "KAR KILIDI: +X $ korundu". BASLAT ya da botu kaldirip takmak sayimi sifirlar.
+Para cekme / yatirma kilidi etkilemez. Ilk 100 $ kara kadar surum 44 gibi stopsuz.
+
+Patlama (kullanicinin strateji testi, 1-13 Ara 2026, 200 $, kaldirac 1:200): 1 Ara +298 $, 2 Ara +272 $ (bakiye 916 $),
+3 Ara TR 09:03 8 x 0.03 SAT 3648.4 -> altin 40 dk'da 3684.8 (+36 $) -> -872 $, stop out, bakiye -8 $. Altin ayni gun +131 $
+gitti, girise ertesi sabah dondu (dayanmak icin ~3 150 $ gerekirdi). Testte kaldirac 1:200 oldugu icin 200 $ ile once 3 islem
+acildi; hesap 1:2000, orada 8 islem hemen acilir.
+
+### Test (`Tools/research/altin_kar_kilidi.py`, `altin_kar_kilidi.txt`; 200 $, 1:2000, 22 islem gunu, 112 pencere)
+
+| koruma | 200 $ sifirlanan | karda biten | ort / pencere |
+|---|---|---|---|
+| yok (surum 44) | 112/112 | 0 | -200 $ |
+| felaket stopu bakiyenin %50'si | 110/112 | 2 | -148 $ |
+| **kar kilidi %75, 100 $ (surum 45)** | 49/112 | 63 (medyan +75 $) | -39 $ |
+| kar kilidi %50, 100 $ | 49/112 | 63 | -50 $ |
+| kilit + ertesi gun cekmeden devam | 112/112 | 0 | -200 $ |
+| her sabah 200 $, ustunu cek (kilitsiz / kilitli) | 14.8 / 9.3 kez | - | -59 / -34 $/gun |
+
+- 1-10 Aralik 2026: 200 $ -> 0 (kar 100 $'a ulasmadan bitti).
+- Kilit kazanilani korur ama ortalamayi artiya cevirmez (her sepet ~8.8 $ spread, yon ~rastgele). Sadece demo.

@@ -1,0 +1,48 @@
+KAR KILIDI TESTI (Tools/research/altin_kar_kilidi.py) - surum 45
+
+1) KULLANICININ STRATEJI TESTI (surum 44, XAUUSDm M1, 2026.12.01-13, 200 $, test cihazi kaldiraci 1:200, gercek tik)
+   40 sepet. 1 Ara +297.88 $, 2 Ara +271.74 $ (bakiye en yuksek 915.95 $), 3 Ara -777.89 $ -> bakiye -8.27 $.
+   Ilk sepetler 3-7 islem: 1:200'de 0.03 lot teminati ~55 $, 200 $ ile sadece 3 islem acilabildi; bakiye buyudukce 8'e cikti.
+   Patlayan sepet: 3 Ara 06:03 sunucu (TR 09:03) 8 x 0.03 SAT, ortalama 3648.44. 06:44'te (TR 09:44) fiyat 3684.80:
+   24 ons x 36.4 $ = -872.61 $ -> Exness stop out ("so -1.89%"), 8 islem ayni anda kapandi.
+   Bu veride (XAUUSD 1 dk, ~+7 $ fark) altin ayni gun 13:12'ye kadar girisin +131 $ ustune cikti, giris fiyatina ancak
+   4 Ara 05:40'ta (TR 08:40) dondu: sepetin dayanmasi icin ~3 150 $ acik zarar tasimak gerekirdi.
+   Testte 8 islemi acmak / kapatmak ~30 sn surdu (tek tek emir); stop out disindaki 39 sepet ortalama +17.03 $ (en kotu -32.69 $).
+
+2) FELAKET STOPU ve TEMINAT SINIRI
+M1 uyum4, sepet +20 $, hedefe kadar tut; 22 islem gunluk 112 pencere (2022-26), 200 $ ile baslar; 1-10 Ara 2026 ayri
+  8 islem hep (1:2000 hesap) | felaket stopu yok | biten 112/112 | 22 gun sonra: medyan      0 $, 200 ustu %  0, ortalama  -9.09 $/gun | felaket stopu/pencere 0.0 | 1-10 Ara: 200 -> 0 $ (2 sepet)
+  8 islem hep (1:2000 hesap) | felaket stopu bakiyenin %25 | biten 112/112 | 22 gun sonra: medyan      0 $, 200 ustu %  0, ortalama  -9.09 $/gun | felaket stopu/pencere 18.1 | 1-10 Ara: 200 -> 0 $ (13 sepet)
+  8 islem hep (1:2000 hesap) | felaket stopu bakiyenin %50 | biten 110/112 | 22 gun sonra: medyan      0 $, 200 ustu %  2, ortalama  -6.71 $/gun | felaket stopu/pencere 9.4 | 1-10 Ara: 200 -> 0 $ (10 sepet)
+  8 islem hep (1:2000 hesap) | felaket stopu bakiyenin %75 | biten 109/112 | 22 gun sonra: medyan      0 $, 200 ustu %  3, ortalama  -6.64 $/gun | felaket stopu/pencere 4.9 | 1-10 Ara: 200 -> 0 $ (7 sepet)
+teminat sinirli (1:200 test) | felaket stopu yok | biten 112/112 | 22 gun sonra: medyan      0 $, 200 ustu %  0, ortalama  -9.09 $/gun | felaket stopu/pencere 0.0 | 1-10 Ara: 200 -> 0 $ (4 sepet)
+teminat sinirli (1:200 test) | felaket stopu bakiyenin %25 | biten 112/112 | 22 gun sonra: medyan     33 $, 200 ustu %  0, ortalama  -7.28 $/gun | felaket stopu/pencere 16.7 | 1-10 Ara: 200 -> 61 $ (18 sepet)
+teminat sinirli (1:200 test) | felaket stopu bakiyenin %50 | biten 110/112 | 22 gun sonra: medyan     31 $, 200 ustu %  2, ortalama  -5.16 $/gun | felaket stopu/pencere 5.5 | 1-10 Ara: 200 -> 38 $ (14 sepet)
+teminat sinirli (1:200 test) | felaket stopu bakiyenin %75 | biten 108/112 | 22 gun sonra: medyan     25 $, 200 ustu %  4, ortalama  -5.68 $/gun | felaket stopu/pencere 2.3 | 1-10 Ara: 200 -> 52 $ (13 sepet)
+
+3) KAR KILIDI (kilit calisinca bot durur)
+KAR KILIDI: M1 uyum4, 8 x 0.03 stopsuz sepet +20 $, 200 $ ile 22 islem gunu (112 pencere 2022-26); kilit calisinca bot durur, kar cekilir
+    1:2000 (8 islem hep) |                          kilit yok | sifirlanan 112/112 | kilit calisti   0 | 200 $ ustunde biten   0/112 | en yuksek bakiyesi 400+ olan  45 | ort son     0 $ ( -9.09 $/gun) | 1-10 Ara 200 -> 0 $ (en yuksek 240)
+    1:2000 (8 islem hep) | kilit: karin %50u, kar >= 100 $ olunca | sifirlanan  49/112 | kilit calisti  63 | 200 $ ustunde biten  63/112 | en yuksek bakiyesi 400+ olan   8 | ort son   150 $ ( -2.29 $/gun) | 1-10 Ara 200 -> 0 $ (en yuksek 240)
+    1:2000 (8 islem hep) | kilit: karin %50u, kar >= 200 $ olunca | sifirlanan  67/112 | kilit calisti  45 | 200 $ ustunde biten  45/112 | en yuksek bakiyesi 400+ olan  45 | ort son   130 $ ( -3.17 $/gun) | 1-10 Ara 200 -> 0 $ (en yuksek 240)
+    1:2000 (8 islem hep) | kilit: karin %75u, kar >= 100 $ olunca | sifirlanan  49/112 | kilit calisti  63 | 200 $ ustunde biten  63/112 | en yuksek bakiyesi 400+ olan   0 | ort son   161 $ ( -1.79 $/gun) | 1-10 Ara 200 -> 0 $ (en yuksek 240)
+ 1:200 (teminat sinirli) |                          kilit yok | sifirlanan 112/112 | kilit calisti   0 | 200 $ ustunde biten   0/112 | en yuksek bakiyesi 400+ olan  42 | ort son     0 $ ( -9.09 $/gun) | 1-10 Ara 200 -> 0 $ (en yuksek 280)
+ 1:200 (teminat sinirli) | kilit: karin %50u, kar >= 100 $ olunca | sifirlanan  44/112 | kilit calisti  68 | 200 $ ustunde biten  68/112 | en yuksek bakiyesi 400+ olan  10 | ort son   163 $ ( -1.66 $/gun) | 1-10 Ara 200 -> 0 $ (en yuksek 280)
+ 1:200 (teminat sinirli) | kilit: karin %50u, kar >= 200 $ olunca | sifirlanan  70/112 | kilit calisti  42 | 200 $ ustunde biten  42/112 | en yuksek bakiyesi 400+ olan  42 | ort son   131 $ ( -3.15 $/gun) | 1-10 Ara 200 -> 0 $ (en yuksek 280)
+ 1:200 (teminat sinirli) | kilit: karin %75u, kar >= 100 $ olunca | sifirlanan  44/112 | kilit calisti  68 | 200 $ ustunde biten  68/112 | en yuksek bakiyesi 400+ olan   0 | ort son   172 $ ( -1.25 $/gun) | 1-10 Ara 200 -> 0 $ (en yuksek 280)
+
+4) KILITTEN SONRA NE OLUR
+8 x 0.03 stopsuz sepet +20 $ (1:2000, 8 islem hep), M1 uyum4, 200 $; 22 islem gunu x 112 pencere 2022-26 (+ 1-10 Ara 2026)
+      kilitten sonra bot durur (kar cekilir) |              kilit yok | 22 gunde net: ort    -200 $ ( -9.09 $/gun), medyan   -200, arti biten %  0 | sifirlanma/pencere  1.0, kilit/pencere  0.0 | 1-10 Ara net  -200 $
+      kilitten sonra bot durur (kar cekilir) | kilit %75 (kar >= 100) | 22 gunde net: ort     -39 $ ( -1.79 $/gun), medyan    +75, arti biten % 56 | sifirlanma/pencere  0.4, kilit/pencere  0.6 | 1-10 Ara net  -200 $
+      kilitten sonra bot durur (kar cekilir) | kilit %50 (kar >= 100) | 22 gunde net: ort     -50 $ ( -2.29 $/gun), medyan    +50, arti biten % 56 | sifirlanma/pencere  0.4, kilit/pencere  0.6 | 1-10 Ara net  -200 $
+  kilitten sonra ertesi gun devam (cekmeden) | kilit %75 (kar >= 100) | 22 gunde net: ort    -200 $ ( -9.09 $/gun), medyan   -200, arti biten %  0 | sifirlanma/pencere  1.0, kilit/pencere  1.9 | 1-10 Ara net  -200 $
+  kilitten sonra ertesi gun devam (cekmeden) | kilit %50 (kar >= 100) | 22 gunde net: ort    -200 $ ( -9.09 $/gun), medyan   -200, arti biten %  0 | sifirlanma/pencere  1.0, kilit/pencere  1.7 | 1-10 Ara net  -200 $
+       her sabah 200 $ ile basla, ustunu cek |              kilit yok | 22 gunde net: ort   -1301 $ (-59.15 $/gun), medyan  -1270, arti biten % 12 | sifirlanma/pencere 14.8, kilit/pencere  0.0 | 1-10 Ara net  -600 $
+       her sabah 200 $ ile basla, ustunu cek | kilit %75 (kar >= 100) | 22 gunde net: ort    -758 $ (-34.45 $/gun), medyan   -802, arti biten % 13 | sifirlanma/pencere  9.3, kilit/pencere 12.3 | 1-10 Ara net  -440 $
+       her sabah 200 $ ile basla, ustunu cek | kilit %50 (kar >= 100) | 22 gunde net: ort    -893 $ (-40.60 $/gun), medyan   -985, arti biten % 10 | sifirlanma/pencere  9.3, kilit/pencere 11.8 | 1-10 Ara net  -470 $
+
+SONUC: tek basina hicbir koruma ortalamayi artiya cevirmiyor (sepet basina ~8.8 $ spread, yon ~rastgele).
+Kar kilidi %75 / 100 $ kazanilani en iyi koruyor: 63/112 pencerede bot karda durdu (medyan +75 $), 49/112'de kar 100 $'a
+ulasmadan 200 $ bitti; ortalama -39 $ / pencere (kilitsiz -200 $). Kilitten sonra para cekilmezse kar yine gidiyor.
+Surum 45 = surum 44 + kar kilidi %75 / 100 $.
