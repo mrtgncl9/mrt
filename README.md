@@ -201,6 +201,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 36 | `Experts/BTC_36_Altin_Trend_Kar.mq5` | Istek uzerine ("altinda bol islemli saglam kazanc"): XAUUSDm, surum 35 iskeleti; eklenince hemen H1 trend yonunde, her kapanista yenisi; islem +20 $ / stop %0.5 (0.01 lot, ~18 $ risk), gun -60 $ olunca durur, TR 08:00-23:45. Test: 120 ayarin 108'i eksi, gunde 10+ islem acanlarin hepsi eksi; bu ayar gunde 3.5 islem, ortalama gun +0.44 / +1.60 $ (spread %0.01), spread %0.02'de eksi. Sadece demo |
 | 37 | `Experts/BTC_37_Altin_10_Islem.mq5` | Istek uzerine ("0.03 ayni anda 10 islem, altinda kar hedefi 30 $, mikro analizle al cik"): XAUUSDm, HEDGE hesap; her yeni 1 dk mumda mikro sinyal (son 15 dk yonu), bos yer varsa 0.03 lot acar (en fazla 10 acik), TP +30 $ net, stop TP x2 (~60 $); gun (kapanan + acik) -60 $ ya da +300 $ olunca hepsini kapatir; TR 08:00-23:45. Test: 54 ayarin 54'u de 2022-24'te eksi; bu ayar gunde 12 islem, ortalama gun -1.41 / +3.18 $, gunlerin %76'si -60 $, %16.5'i +300 $; 1-10 Aralik 2026 -206 $. En az ~1 000 $. Sadece demo |
 | 38 | `Experts/BTC_38_Altin_10dk_Yon.mq5` | Istek uzerine ("mikro analizle en gec 10 dk'da yon bulmali"): surum 37 + her islem en gec 10 dk sonra kapanir, varsayilan sinyal 1 dk EMA20/50, magic 20261350. Test: 10 dk yonunu basit kurallar %49-51, makine ogrenmesi en iyi %54 biliyor, spread icin %56-59 gerekir. Bot gunde 70 islem, ortalama gun -56.17 / -20.46 $, gunlerin %93'u -60 $; 1-10 Aralik 2026 -331 $. Surum 37'den (sure siniri yok) cok kotu. Sadece demo |
+| 39 | `Experts/BTC_39_Altin_8_Islem.mq5` | Istek uzerine ("0.03 lot ayni anda 8 islem, kar hedefi 20 dolar"): surum 37/38 iskeleti, XAUUSDm, HEDGE; her yeni 1 dk mumda 1 dk EMA20/50 yonunde 0.03 lot (en fazla 8 acik), TP +20 $ net (~6.7 $ fiyat), stop x2 (~40 $), sure siniri yok, gun -150 / +300 $, magic 20261360. Test: 63 ayarin 63'u 2022-24'te eksi; bu ayar gunde 13.6 islem, -2.76 / -5.38 $/gun, gunlerin %35'i +300, %61'i -150; 1-10 Aralik 2026 -348 $. Surum 36 ve 37'den kotu. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1891,3 +1892,28 @@ Arti olanlar icinde en cok kazancli gun surum 36 (%51); hicbir bot gunlerin %52'
 kazanmiyor. Ortalama gunu en yuksek olanlar (surum 9, 32/33) gunlerin %57-63'unde 197 $ kaybediyor
 (her gun 200 $ yeniden yatirmak gerekir). En saglami surum 18 / 29 (5 yilin 5'i arti, 200 $ hesap
 neredeyse hic bitmiyor) ama gunlerin cogunda islem kapanmiyor ve kazanc gunde 1 $ civari.
+
+## 39 - Altin 8 Islem (istek uzerine: "0.03 lot ayni anda 8 islem, kar hedefi 20 dolar")
+
+`Experts/BTC_39_Altin_8_Islem.mq5` — surum 38 iskeleti (sure siniri kapali, `InpMaxHoldMin` = 0):
+her yeni 1 dk mumda 1 dk EMA20 / EMA50 yonunde, acik islem 8'den azsa 0.03 lot; TP +20 $ net
+(~6.7 $ fiyat), stop TP x2 (~13.3 $ fiyat, ~40 $); gun (kapanan + acik) -150 $ ya da +300 $
+olunca hepsini kapatir; TR 08:00-23:45.
+
+### Test (`Tools/research/altin_8_acik.py`, `altin_8_acik.csv`, `altin_8_acik.txt`)
+
+altin_10_acik.py simulasyonu, en fazla 8 pozisyon, TP +20 $. 8 sinyal x stop 0.5/1/2 x gunluk
+zarar 60/100/150 $: rastgele haric 63 ayarin 63'u 2022-24'te eksi.
+
+| ayar | islem/gun | ort gun 2022-24 / 2025-26 | arti gun | -L gun | 1-10 Ara |
+|---|---|---|---|---|---|
+| **1 dk EMA, stop x2, gun -150 (surum 39)** | 13.6 | -2.76 / -5.38 $ | %35 | %61 | -348 $ |
+| 5 dk + H1 trend, stop x2, gun -100 | 11.8 | -2.99 / +2.94 $ | %28 | %71 | -505 $ |
+| H1 trend, stop x2, gun -60 | 10.5 | -4.98 / -1.26 $ | %19 | %81 | -635 $ |
+| son 15 dk, stop x2, gun -60 | 12.5 | -6.95 / -8.07 $ | %18 | %79 | +229 $ |
+| rastgele, stop x2, gun -60 | 19.2 | -12.81 / -29.20 $ | %24 | %72 | +284 $ |
+
+- Surum 39 yillar: 2022 -1.12, 2023 -27.47, 2024 +20.25, 2025 -2.39, 2026 -8.64 $/gun; en kotu gun -335 $.
+- Spread %0.006'da +1.16 / +0.87 $, %0.02'de -13.02 / -22.75 $.
+- 22 islem gunu para cekmeden: 200 $ -> 100/112 baslangicta kasa erir; 500 $ -> 73/112; 1 000 $ -> 46/112.
+- Surum 37 (10 x +30 $) -1.41 / +3.18 $, surum 36 (+20 $, 0.01 lot, tek islem) +0.44 / +1.60 $. Sadece demo.
