@@ -99,7 +99,18 @@ if MODE == 'ozet':
         for col in G.columns:
             g = G[col].dropna(); dec = g.index >= '2026-12-01'; gg = g[~dec]
             a = gg[gg.index.year <= 2024]; b = gg[gg.index.year >= 2025]
+            lose = (gg < -0.005).astype(int).values; st = mx = 0
+            for x in lose: st = st + 1 if x else 0; mx = max(mx, st)
+            v = gg.values; fin = []
+            for s0 in range(0, len(v) - 22, 11):            # 22 islem gunu, 200 $, para eklemeden / cekmeden
+                E = 200.0
+                for x in v[s0:s0 + 22]:
+                    E += x
+                    if E <= 0: E = 0.0; break
+                fin.append(E)
+            fin = np.array(fin)
             rows.append(dict(bot=col, sembol=sym, gun=len(gg), kazancli=100 * (gg > 0.005).mean(), zararli=100 * (gg < -0.005).mean(),
+                             seri=mx, ay_medyan=np.median(fin), ay_biten=100 * (fin <= 20).mean(),
                              ort_a=a.mean(), ort_b=b.mean(), kazanc_ort=gg[gg > 0.005].mean(), zarar_ort=gg[gg < -0.005].mean(),
                              en_kotu=gg.min(), yil_arti=sum(gg[gg.index.year == y].sum() > 0 for y in range(2022, 2027)),
                              aralik=g[dec].sum(), aralik_k=int((g[dec] > 0.005).sum()), aralik_n=int(dec.sum())))
@@ -107,7 +118,8 @@ if MODE == 'ozet':
     df['iyi'] = (df.ort_a > 0) & (df.ort_b > 0)
     df = df.sort_values(['iyi', 'kazancli'], ascending=[False, False])
     df.to_csv(os.path.join(HERE, 'en_iyi_gun.csv'), index=False, float_format='%.3f')
-    print(f'{"bot":>30} {"sembol":>5} | kazancli gun | zararli | ort gun 2022-24 / 2025-26 | kazancli gun ort / zararli ort | en kotu | arti yil | 1-10 Ara')
+    print(f'{"bot":>30} {"sembol":>5} | kazancli | zararli | ort gun 2022-24 / 2025-26 | kazancli ort / zararli ort | en kotu | arti yil | '
+          f'en uzun zarar serisi | 200 $ 1 ay: medyan / biten | 1-10 Ara')
     for _, r in df.iterrows():
         print(f'{r.bot:>30} {r.sembol:>5} | %{r.kazancli:5.1f} | %{r.zararli:5.1f} | {r.ort_a:+8.2f} / {r.ort_b:+8.2f} $ | {r.kazanc_ort:+7.2f} / {r.zarar_ort:+7.2f} $ | '
-              f'{r.en_kotu:+7.1f} | {r.yil_arti}/5 | {r.aralik:+6.1f} $ ({r.aralik_k}/{r.aralik_n}) {"IYI" if r.iyi else ""}')
+              f'{r.en_kotu:+7.1f} | {r.yil_arti}/5 | {r.seri:3d} gun | {r.ay_medyan:5.0f} $ / %{r.ay_biten:4.1f} | {r.aralik:+6.1f} $ ({r.aralik_k}/{r.aralik_n}) {"IYI" if r.iyi else ""}')

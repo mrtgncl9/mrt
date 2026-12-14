@@ -1863,3 +1863,31 @@ Bot (0.03 lot, en fazla 10 acik, en gec 10 dk, TP +30 $, gun -60 / +300 $):
 10 dk siniri her islemi spread'e boguyor: surum 37 (sure siniri yok) -1.41 / +3.18 $/gun.
 Varsayilan sinyal: 2022-24'te EMA ile H1 trend esit (-56.17 / -55.92 $), istek mikro
 analiz oldugu icin 1 dk EMA. Sadece demo.
+
+## En cok kazancli gun: botlarin karsilastirmasi (istek: "test et, iyi en cok kazancli gun olan EA bul")
+
+`Tools/research/en_iyi_gun.py`, `en_iyi_gun.csv`, `en_iyi_gun.txt`. 22 bot ayni veride, varsayilan
+ayarlariyla, gun gun: altin 2022-02 .. 2026-11 hafta ici (1 255 gun, spread %0.01), BTC 2022-02 ..
+2026-11 her gun (1 774 gun, spread %0.0136). Her gun 200 $ ile baslar (surum 18 ailesi: sabit 0.01 lot,
+kapanan islemin gunu). Kazancli gun = gunun kari > 0. "Iyi" = ortalama gun 2022-24 ve 2025-26'da arti.
+
+| bot | kazancli gun | zararli gun | ort gun 2022-24 / 2025-26 | en kotu gun | arti yil | 200 $ 1 ay biten | 1-10 Ara |
+|---|---|---|---|---|---|---|---|
+| **36 Altin Trend Kar** | **%51.2** | %48.8 | +0.44 / +1.60 $ | -59.5 $ | 4/5 | %8.9 | -18 $ |
+| 34 Kucuk Kar (BTC) | %49.7 | %50.3 | +0.43 / +0.55 $ | -50.0 $ | 4/5 | %6.3 | +244 $ |
+| 32/33 Hedef 300 (BTC) | %42.5 | %57.5 | +0.35 / +23.40 $ | -197 $ | 3/5 | %72.3 | +2 006 $ |
+| 09 Hedef Avcisi +400 (BTC) | %37.1 | %62.9 | +3.45 / +22.47 $ | -197 $ | 4/5 | %71.7 | +1 015 $ |
+| 21 Coklu Sembol (BTC+ETH) | %32.3 | %57.3 | +0.84 / +0.23 $ | -97 $ | 4/5 | %0 | +163 $ |
+| 29 Bol Islem Rejim (BTC+ETH) | %30.8 | %59.6 | +1.40 / +0.74 $ | -108 $ | 5/5 | %1.3 | +155 $ |
+| 30 Sinirsiz Rejim (BTC+ETH) | %28.9 | %61.5 | +3.61 / +1.57 $ | -253 $ | 5/5 | %19.9 | +329 $ |
+| 18 Rejim Kollar (BTC) | %28.5 | %50.2 | +0.53 / +0.29 $ | -68 $ | 5/5 | %0 | +202 $ |
+| 23 Altin Kisa Hedef | %49.9 | %50.1 | -2.53 / +7.12 $ | -200 $ | 2/5 | %69.6 | +12 $ |
+| 35 Hemen Kucuk Kar (BTC) | %45.8 | %54.2 | -0.07 / -1.07 $ | -30 $ | 2/5 | %0.6 | -27 $ |
+| 37 Altin 10 Islem | %20.8 | %79.2 | -1.41 / +3.18 $ | -250 $ | 3/5 | %68.8 | -206 $ |
+| 38 Altin 10dk Yon | %7.1 | %92.9 | -56.17 / -20.46 $ | -231 $ | 0/5 | %95.5 | -331 $ |
+
+Diger botlar (22, 24-28, 31) iki donemde de arti degil; tam liste `en_iyi_gun.txt`.
+Arti olanlar icinde en cok kazancli gun surum 36 (%51); hicbir bot gunlerin %52'sinden fazlasinda
+kazanmiyor. Ortalama gunu en yuksek olanlar (surum 9, 32/33) gunlerin %57-63'unde 197 $ kaybediyor
+(her gun 200 $ yeniden yatirmak gerekir). En saglami surum 18 / 29 (5 yilin 5'i arti, 200 $ hesap
+neredeyse hic bitmiyor) ama gunlerin cogunda islem kapanmiyor ve kazanc gunde 1 $ civari.
