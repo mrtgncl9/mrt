@@ -200,6 +200,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 35 | `Experts/BTC_35_Hemen_Kucuk_Kar.mq5` | "Kar hedefine az tut, islem acmiyor" uzerine: surum 34 ogleden sonra eklenince ertesi sabahi bekliyordu. Surum 35 eklenince HEMEN H1 trend yonunde girer, her kapanista hemen yenisi, 24 saat; islem +5 $ / stop %0.5 (lot stopta 5 $, ~0.02), gun -30 $ olunca durur. Test: gunde ~18 islem, ortalama gun -0.07 / -1.06 $ (2022-24 / 2025-26), 200 $ hesap 30 gunde 58'de 2 biter. Ortalama ~0, gunde 300 $ YOK. Sadece demo |
 | 36 | `Experts/BTC_36_Altin_Trend_Kar.mq5` | Istek uzerine ("altinda bol islemli saglam kazanc"): XAUUSDm, surum 35 iskeleti; eklenince hemen H1 trend yonunde, her kapanista yenisi; islem +20 $ / stop %0.5 (0.01 lot, ~18 $ risk), gun -60 $ olunca durur, TR 08:00-23:45. Test: 120 ayarin 108'i eksi, gunde 10+ islem acanlarin hepsi eksi; bu ayar gunde 3.5 islem, ortalama gun +0.44 / +1.60 $ (spread %0.01), spread %0.02'de eksi. Sadece demo |
 | 37 | `Experts/BTC_37_Altin_10_Islem.mq5` | Istek uzerine ("0.03 ayni anda 10 islem, altinda kar hedefi 30 $, mikro analizle al cik"): XAUUSDm, HEDGE hesap; her yeni 1 dk mumda mikro sinyal (son 15 dk yonu), bos yer varsa 0.03 lot acar (en fazla 10 acik), TP +30 $ net, stop TP x2 (~60 $); gun (kapanan + acik) -60 $ ya da +300 $ olunca hepsini kapatir; TR 08:00-23:45. Test: 54 ayarin 54'u de 2022-24'te eksi; bu ayar gunde 12 islem, ortalama gun -1.41 / +3.18 $, gunlerin %76'si -60 $, %16.5'i +300 $; 1-10 Aralik 2026 -206 $. En az ~1 000 $. Sadece demo |
+| 38 | `Experts/BTC_38_Altin_10dk_Yon.mq5` | Istek uzerine ("mikro analizle en gec 10 dk'da yon bulmali"): surum 37 + her islem en gec 10 dk sonra kapanir, varsayilan sinyal 1 dk EMA20/50, magic 20261350. Test: 10 dk yonunu basit kurallar %49-51, makine ogrenmesi en iyi %54 biliyor, spread icin %56-59 gerekir. Bot gunde 70 islem, ortalama gun -56.17 / -20.46 $, gunlerin %93'u -60 $; 1-10 Aralik 2026 -331 $. Surum 37'den (sure siniri yok) cok kotu. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1825,3 +1826,40 @@ gidince gun -60 $.
 - Gunluk zarar 300 $ ile EMA ayari iki donemde de arti ama iki donem gorulerek
   bulundu; o genis grupta 2022-24'un en iyisi (zarar 1 000 $) 2025-26'da eksi.
 - Ortalama gun ~0: gunlerin cogu -60 $, bazen +300 $. Gunde 300 $ yok. Sadece demo.
+
+## 38 - Altin 10 dk Yon (istek uzerine: "mikro analizle en gec 10 dk'da yon bulmali")
+
+`Experts/BTC_38_Altin_10dk_Yon.mq5` — surum 37 + sure siniri (`InpMaxHoldMin` = 10):
+her islem 10 dk icinde TP'ye (+30 $) gitmezse 10. dakikada kapanir. Varsayilan
+sinyal 1 dk EMA20/EMA50; girdiden son 5/15 dk yonu ya da tersi, H1 trend
+secilebilir. Eklenince ilk tikte girer. Panelde "Sure siniri / en eski" satiri.
+
+### Test (`Tools/research/altin_10dk.py`, `altin_10dk.txt`)
+
+XAUUSD 1 dk 2022-01 .. 2026-12-10, islem saatleri, sonraki mumun acilisinda gir,
+10. mumun kapanisinda cik. Altin 10 dk'da ortalama 1.0-1.3 $ (2022-24) / 2.4-4.4 $
+(2025-26) gidiyor; spread %0.01 ile basabas dogruluk %59.2 / %55.8.
+
+| yontem | 10 dk yon dogru 2022-24 / 2025-26 | islem basi $ (0.03 lot) |
+|---|---|---|
+| son 1 / 5 / 15 dk yonu | %49.0-49.5 / %48.9-49.3 | -0.63 .. -1.29 |
+| son 1 / 5 / 15 dk tersi | %50.5-51.0 / %50.7-51.1 | -0.59 .. -1.13 |
+| 1 dk EMA20/50 | %49.5 / %49.2 | -0.59 / -1.15 |
+| H1 trend | %50.5 / %51.0 | -0.55 / -0.96 |
+| LightGBM, hepsi (2025-26 hic gorulmemis) | %51.2 dogrulama / %51.4 | -0.70 / -1.04 |
+| LightGBM, en emin %3 | %53.2 / %54.4 | -0.79 / -0.56 |
+| lojistik, en emin %10 | %51.7 / %53.4 | -0.70 / -0.67 |
+
+Bot (0.03 lot, en fazla 10 acik, en gec 10 dk, TP +30 $, gun -60 / +300 $):
+
+| sinyal | islem/gun | ort gun 2022-24 / 2025-26 | -60 gun | 1-10 Ara |
+|---|---|---|---|---|
+| **1 dk EMA20/50 (surum 38)** | 70.2 | -56.17 / -20.46 $ | %92.9 | -331 $ |
+| H1 trend | 71.6 | -55.92 / -26.95 $ | %93.2 | -638 $ |
+| son 15 dk | 74.0 | -60.42 / -28.26 $ | %94.9 | -219 $ |
+| LightGBM en emin %30 (2024-2.yari -52.36) | 76.7 | ogrenme / -45.38 $ | %87.5 | +160 $ |
+| rastgele | 85.2 | -62.28 / -64.16 $ | %99.5 | -591 $ |
+
+10 dk siniri her islemi spread'e boguyor: surum 37 (sure siniri yok) -1.41 / +3.18 $/gun.
+Varsayilan sinyal: 2022-24'te EMA ile H1 trend esit (-56.17 / -55.92 $), istek mikro
+analiz oldugu icin 1 dk EMA. Sadece demo.

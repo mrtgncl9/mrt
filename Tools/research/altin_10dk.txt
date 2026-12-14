@@ -1,0 +1,40 @@
+# BTC1M=xau1m.pkl python3 -I altin_10dk.py
+ornek 1170166 dk | ortalama |10 dk hareket| 2022: 1.07 $, 2023: 0.95 $, 2024: 1.32 $, 2025: 2.38 $, 2026: 4.41 $ | spread ~0.28 $
+basabas dogruluk: 2022-24 %59.2, 2025-26 %55.8
+
+1) BASIT MIKRO KURALLAR (her dakika, 10 dk tut)
+     son1dk: dogru %49.5 / %49.3 | islem basi -0.64 / -1.29 $ | 1-10 Ara %50.5 -0.95 $
+    ters1dk: dogru %50.5 / %50.7 | islem basi -0.59 / -1.06 $ | 1-10 Ara %49.5 -1.29 $
+     son5dk: dogru %49.2 / %49.1 | islem basi -0.64 / -1.28 $ | 1-10 Ara %49.7 -1.49 $
+    ters5dk: dogru %50.8 / %50.9 | islem basi -0.59 / -1.07 $ | 1-10 Ara %50.3 -0.75 $
+    son15dk: dogru %49.0 / %48.9 | islem basi -0.63 / -1.23 $ | 1-10 Ara %48.0 -1.78 $
+   ters15dk: dogru %51.0 / %51.1 | islem basi -0.60 / -1.13 $ | 1-10 Ara %52.0 -0.46 $
+   ema20/50: dogru %49.5 / %49.2 | islem basi -0.59 / -1.15 $ | 1-10 Ara %50.5 -1.47 $
+   h1 trend: dogru %50.5 / %51.0 | islem basi -0.55 / -0.96 $ | 1-10 Ara %50.8 -0.52 $
+
+2) MAKINE OGRENMESI (sonraki 10 dk yonu)
+  LightGBM 47 agac; en etkili: hc 12%, vr240 8%, ema20 7%, pos240 7%, hs 7%, r240 7%
+  LightGBM en emin %100: dogrulama dogru %51.2 -0.70 $/islem (931.4/gun) | TEST 2025-26 dogru %51.4 -1.04 $/islem (929.4/gun) | 1-10 Ara %50.9 -0.73 $
+  LightGBM en emin % 30: dogrulama dogru %52.0 -0.66 $/islem (279.5/gun) | TEST 2025-26 dogru %52.4 -0.88 $/islem (270.9/gun) | 1-10 Ara %53.2 -0.47 $
+  LightGBM en emin % 10: dogrulama dogru %52.3 -0.73 $/islem ( 93.2/gun) | TEST 2025-26 dogru %53.0 -0.88 $/islem ( 90.8/gun) | 1-10 Ara %55.3 -0.32 $
+  LightGBM en emin %  3: dogrulama dogru %53.2 -0.79 $/islem ( 27.9/gun) | TEST 2025-26 dogru %54.4 -0.56 $/islem ( 28.3/gun) | 1-10 Ara %56.0 -0.00 $
+  Lojistik en emin %100: dogrulama dogru %50.9 -0.72 $/islem (931.4/gun) | TEST 2025-26 dogru %51.4 -1.04 $/islem (929.4/gun) | 1-10 Ara %49.7 -0.97 $
+  Lojistik en emin % 30: dogrulama dogru %51.8 -0.66 $/islem (279.4/gun) | TEST 2025-26 dogru %52.6 -0.88 $/islem (272.0/gun) | 1-10 Ara %51.9 -0.20 $
+  Lojistik en emin % 10: dogrulama dogru %51.7 -0.70 $/islem ( 93.2/gun) | TEST 2025-26 dogru %53.4 -0.67 $/islem ( 91.1/gun) | 1-10 Ara %53.8 -0.20 $
+  Lojistik en emin %  3: dogrulama dogru %52.5 -0.77 $/islem ( 28.0/gun) | TEST 2025-26 dogru %54.1 -0.59 $/islem ( 28.8/gun) | 1-10 Ara %52.0 -1.53 $
+
+3) BOT (0.03 lot, en fazla 10 acik, her islem en gec 10 dk, TP +30 $, stop TP x2, gun -60 / +300 $)
+                 son15dk TP  30 gun - 60 | islem/gun  74.0 | 2022-24  -60.42 | 2024-2.yari  -47.63 | 2025-26  -28.26 $ | -L gun %94.9 | +300 % 5.1 | 1-10 Ara  -219 $
+                 son15dk TP  10 gun - 60 | islem/gun  78.8 | 2022-24  -61.70 | 2024-2.yari  -50.75 | 2025-26  -40.54 $ | -L gun %96.2 | +300 % 3.8 | 1-10 Ara  -669 $
+                  son5dk TP  30 gun - 60 | islem/gun  76.0 | 2022-24  -61.22 | 2024-2.yari  -55.17 | 2025-26  -38.65 $ | -L gun %96.6 | +300 % 3.4 | 1-10 Ara  -298 $
+                  son5dk TP  10 gun - 60 | islem/gun  81.4 | 2022-24  -61.69 | 2024-2.yari  -57.90 | 2025-26  -61.47 $ | -L gun %98.9 | +300 % 1.0 | 1-10 Ara  -561 $
+                 ters1dk TP  30 gun - 60 | islem/gun  87.6 | 2022-24  -62.87 | 2024-2.yari  -64.46 | 2025-26  -71.05 $ | -L gun %99.8 | +300 % 0.2 | 1-10 Ara  -611 $
+                 ters1dk TP  10 gun - 60 | islem/gun  88.3 | 2022-24  -62.87 | 2024-2.yari  -64.29 | 2025-26  -73.46 $ | -L gun %100.0 | +300 % 0.0 | 1-10 Ara  -204 $
+                ema20/50 TP  30 gun - 60 | islem/gun  70.2 | 2022-24  -56.17 | 2024-2.yari  -52.34 | 2025-26  -20.46 $ | -L gun %92.9 | +300 % 7.1 | 1-10 Ara  -331 $
+                ema20/50 TP  10 gun - 60 | islem/gun  74.0 | 2022-24  -57.08 | 2024-2.yari  -53.48 | 2025-26  -36.51 $ | -L gun %94.5 | +300 % 5.5 | 1-10 Ara  -682 $
+                h1 trend TP  30 gun - 60 | islem/gun  71.6 | 2022-24  -55.92 | 2024-2.yari  -50.74 | 2025-26  -26.95 $ | -L gun %93.2 | +300 % 6.8 | 1-10 Ara  -638 $
+                h1 trend TP  10 gun - 60 | islem/gun  75.6 | 2022-24  -55.52 | 2024-2.yari  -51.67 | 2025-26  -37.10 $ | -L gun %94.1 | +300 % 5.9 | 1-10 Ara  -651 $
+  ML: dogrulamada en iyi = LightGBM en emin %30 (2022-24 ogrenme donemi, sadece 2024-2.yari ve 2025-26 gecerli)
+            LightGBM %30 TP  30 gun - 60 | islem/gun  76.7 | 2022-24  -40.80 | 2024-2.yari  -52.36 | 2025-26  -45.38 $ | -L gun %87.5 | +300 % 4.1 | 1-10 Ara  +160 $
+            LightGBM %30 TP  10 gun - 60 | islem/gun  79.3 | 2022-24  -41.62 | 2024-2.yari  -51.95 | 2025-26  -52.17 $ | -L gun %88.1 | +300 % 2.6 | 1-10 Ara  -682 $
+                rastgele TP  30 gun - 60 | islem/gun  85.2 | 2022-24  -62.28 | 2024-2.yari  -63.27 | 2025-26  -64.16 $ | -L gun %99.5 | +300 % 0.5 | 1-10 Ara  -591 $
