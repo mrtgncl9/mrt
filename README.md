@@ -210,6 +210,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 45 | `Experts/BTC_45_Altin_Kar_Kilidi.mq5` | Surum 44 testi 200 $ -> 916 $'a cikip 3 Aralik'ta tek SAT sepetinde (altin 40 dk'da +36 $) patlayinca: surum 44 aynen (stopsuz, 8 x 0.03, +20 $ sepet) + KAR KILIDI: bot kari +100 $ olduktan sonra en yuksek karin %75'ine inerse hepsi kapanir, bot durur (kari cek, BASLAT = yeni baslangic), magic 20261420. Test: 63/112 pencerede karda durdu (medyan +75 $), 49/112'de 100 $ kara ulasmadan 200 $ bitti, ort -39 $ / pencere (surum 44: -200 $). Sadece demo |
 | 46 | `Experts/BTC_46_Altin_Bakiyeye_Gore.mq5` | Kullanici surum 44'u demoda 200 $ ile calistirdi (14 sepet +20 $, bakiye 482.80 $; 15. sepet -189 $, bakiye yetti) ve "ilk islemde bu olsaydi hesap biterdi" dedi: surum 45 (stopsuz, +20 $ sepet, kar kilidi %75 / 100 $) + sepetteki islem sayisi bakiyeye gore (her 50 $ icin 1: 200 $ = 4, 400 $+ = 8), magic 20261430. Test: 41/112 sifirlandi, 71/112 karda durdu, ort son 182 $ (surum 45: 161 $). Sadece demo |
 | 47 | `Experts/BTC_47_Altin_Kasa_Devam.mq5` | Istek: "kar kilidi devreye girdi kapandi, bir daha kendi acilmiyor mu?": surum 46 + kilitten 1 dk sonra bot KENDI devam eder; kilitlenen kar KASAya girer, bir daha riske girmez; her tur en fazla 200 $ kaybedebilir, biterse bot durur (kasa korunur); islem sayisi turdaki riskli paraya gore, magic 20261440. Test: 200 ustu 31/112, 40'inda 200 $ gitti kasa kaldi, 41 sifir, ort son 131 $ (surum 46: 182 $). Sadece demo |
+| 48 | `Experts/BTC_48_Altin_RSI_Geri.mq5` | Istek: "gunluk en cok kazanmak icin ayarlari dene, yon konusunda gelistir": surum 47 (stopsuz, kar kilidi, kasa, kendi devam) + yeni varsayilan yon RSI ASIRI UC GERI DONUS (1 dk RSI14 75 ustu SAT, 25 alti AL; ayrica 5 dk sicrama / Bollinger / SMA240 geri donus), 100 $ / islem (200 $ = 2 islem), sepet +40 $, panelde RSI, magic 20261450. Test: 37 yon yontemi yarisinda sadece geri donus yontemleri rastgeleden iyi (RSI +1.2 / +1.5 puan, basabas yine yok); 2304 ayarin hicbiri iki donemde de arti degil; bu ayar -5.77 / -4.35 $/gun (surum 47 gibi -37.82 / -127.16), 1-10 Aralik 2026 -580 $. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2143,3 +2144,40 @@ hepsi kapanir ve bot tamamen durur (kasa korunur, BASLAT = sifirdan). Islem sayi
 
 - 1-10 Aralik 2026: surum 47 200 -> 75 $ (kilit +75 kasaya, sonra 200 $ gitti); surum 46 200 -> 275 $.
 - Kendi devam ortalamada daha kotu: her yeni tur 200 $'i yeniden riske atiyor. Kilit calisinca kari cekmek en iyisi. Sadece demo.
+
+## 48 - Altin RSI Geri Donus (istek: gunluk en cok kazanc ayarlari + yon gelistirme)
+
+`Experts/BTC_48_Altin_RSI_Geri.mq5` — surum 47 aynen (stop yok, sepet gece tutulur, kar kilidi %75 / 100 $, kasa, kilitten 1 dk
+sonra kendi devam) + yeni varsayilan yon `YON_RSI_GERI`: kapanan 1 dk mumda RSI(14) 75 ustu = SAT, 25 alti = AL, arada islem yok
+(gunun ~%3'u dakikasi; panel "RSI 52 | 75 ustu SAT, 25 alti AL bekler" yazar). Ek secenekler: `YON_SICRAMA_GERI` (son 5 dk 4 $),
+`YON_BOLLINGER_GERI` (20, 2), `YON_ORT240_GERI` (SMA240'tan 5 $). Islem sayisi (200 $ + tur kari) / 100 $ (200 $ = 2, 800 $+ = 8),
+sepet hedefi +40 $.
+
+Yon yarisi (`Tools/research/altin_en_iyi_yon.py` / `.txt`; stopsuz 8 islem, sinyalden sonra once +20 $ mi, once 200 $ kaybi mi;
+basabas %90.9):
+
+| yon | 2022-24 | 2025-26 |
+|---|---|---|
+| rastgele | %88.19 | %85.61 |
+| uyum4 (surum 43-47) | %88.09 | %85.52 |
+| EMA / Supertrend / egim / kirilim | %87.9-88.3 | %85.4-85.7 |
+| devam (5 dk 4 $) | %87.23 | %84.90 |
+| **RSI asiri uc geri donus** | **%89.37** | **%87.07** |
+| 5 dk 4 $ geri donus | %88.83 | %86.24 |
+| SMA240 5 $ geri donus | %89.27 | %86.02 |
+
+Simetrik +-X $ (stoplu islem, `altin_simetrik_yon.py` / `.txt`): butun yontemler %50 alti (en iyi ~%49.5). Stoplu kenar da yok.
+
+Ayar izgarasi (`altin_en_iyi_ayar.py` / `.txt` / `.csv`; 2304 ayar: 8 yon x 3 saat x 4 islem sayisi x 3 hedef x 4 kilit x 2 gunluk
+cekim; 200 $, kilitte kar cekilir, 200 $ biterse yeniden 200 $; gun basina net, 2022-24 / 2025-26):
+
+| ayar | $/gun | 22 gunde 200 $ giden | 1-10 Ara 2026 |
+|---|---|---|---|
+| surum 44 gibi (uyum4, hep 8, +20 $, kilit yok) | -43.63 / -157.72 | 9.5 / 22.6 | -3 300 $ |
+| surum 47 gibi (uyum4, 50 $/islem, +20 $, kilit) | -37.82 / -127.16 | 14.8 / 33.2 | -375 $ |
+| surum 48 ayari, yon uyum4 | -3.20 / -20.60 | 3.9 / 17.5 | -1 076 $ |
+| **surum 48 (RSI, 100 $/islem, +40 $, kilit)** | **-5.77 / -4.35** | **3.5 / 11.3** | **-580 $** |
+
+- Iki donemde de arti olan ayar yok (0/2304). Az islem (100 $/islem) ve +40 $ hedef zarari en cok azaltiyor; saat, kilit ve gunluk
+  cekim fark etmiyor (gurultu). RSI ayni ayarda rastgeleden 288 ayarin hepsinde iyi.
+- Gunde ~2.45 sepet. Zarar azaldi ama kazanc yok: cok islem = cok zarar. Sadece demo.

@@ -1,0 +1,110 @@
+AYAR IZGARASI (altin_en_iyi_ayar.py): stopsuz sepet, 200 $ ile baslar; kilitte kar cekilir, 200 $ ile devam; 200 $ biterse yeniden 200 $.
+gun_a / gun_b: gun basina net $ (2022-24 / 2025-26; 22 islem gunluk 69 + 43 pencere). arti_*: pencerelerin arti biten payi.
+batma_*: 22 gunde kac kez 200 $ gitti. sepet_gun: gunde sepet. aralik: 1-10 Ara 2026 net $, aralik_batma: o donemde 200 $ giden sayisi.
+her_gun_cek 1: her gun basi 200 $ ustu cekilir.
+
+IKI DONEMDE DE ARTI: 0 / 2304   (2022-24 arti 59, 2025-26 arti 7)
+
+--- yon (diger ayarlarin ortalamasi, $/gun)
+                 gun_a   gun_b
+yon                           
+geri_don_5dk_4$  -7.92 -100.06
+rsi_asiri_geri  -12.65  -38.05
+ort240_geri_5$  -19.52 -122.28
+geri_don_5dk_2$ -21.17 -130.53
+bollinger_geri  -27.66 -100.09
+h1_ema50_trend  -35.59 -122.98
+uyum4           -36.17 -127.98
+rastgele        -39.46 -134.52
+
+--- saat (diger ayarlarin ortalamasi, $/gun)
+             gun_a   gun_b
+saat                      
+TR 08-15    -14.40  -92.19
+TR 15-23:45 -27.75 -116.07
+tum gun     -32.90 -120.43
+
+--- boy (diger ayarlarin ortalamasi, $/gun)
+             gun_a   gun_b
+boy                       
+100 $/islem  -6.38  -36.90
+hep 4       -15.82  -85.24
+50 $/islem  -21.27 -105.61
+hep 8       -56.61 -210.50
+
+--- hedef (diger ayarlarin ortalamasi, $/gun)
+       gun_a   gun_b
+hedef               
+40.0  -14.03  -60.49
+20.0  -23.71  -97.69
+10.0  -37.31 -170.51
+
+--- kilit (diger ayarlarin ortalamasi, $/gun)
+               gun_a   gun_b
+kilit                       
+kilit yok     -21.80 -106.82
+kilit %75/100 -24.75 -105.69
+kilit %75/50  -26.25 -111.47
+kilit %50/50  -27.26 -114.28
+
+--- her_gun_cek (diger ayarlarin ortalamasi, $/gun)
+             gun_a   gun_b
+her_gun_cek               
+1           -24.39 -106.82
+0           -25.64 -112.31
+
+--- ayni ayarda yon karsilastirmasi (iki donem ortalamasi $/gun, 288 ayar):
+yon
+rsi_asiri_geri    -25.35
+geri_don_5dk_4$   -53.99
+bollinger_geri    -63.88
+ort240_geri_5$    -70.90
+geri_don_5dk_2$   -75.85
+h1_ema50_trend    -79.28
+uyum4             -82.08
+rastgele          -86.99
+rsi_asiri_geri rastgeleden iyi: %100 ayarda, uyum4 rastgeleden iyi: %67
+
+--- karsilastirma
+surum 44 gibi:
+  yon    saat   boy  hedef     kilit  her_gun_cek  gun_a   gun_b  arti_a  arti_b  batma_a  batma_b  sepet_gun  aralik  aralik_batma
+uyum4 tum gun hep 8   20.0 kilit yok            0 -43.63 -157.72    0.26    0.12     9.45    22.58       9.66 -3300.0            17
+surum 47 gibi:
+  yon    saat        boy  hedef         kilit  her_gun_cek  gun_a   gun_b  arti_a  arti_b  batma_a  batma_b  sepet_gun  aralik  aralik_batma
+uyum4 tum gun 50 $/islem   20.0 kilit %75/100            0 -37.82 -127.16    0.14    0.05    14.81    33.16       11.5  -375.0            10
+SURUM 48 (varsayilan):
+           yon    saat         boy  hedef         kilit  her_gun_cek  gun_a  gun_b  arti_a  arti_b  batma_a  batma_b  sepet_gun  aralik  aralik_batma
+rsi_asiri_geri tum gun 100 $/islem   40.0 kilit %75/100            0  -5.77  -4.35    0.41    0.49     3.49    11.26       2.45  -580.0             8
+rsi_asiri_geri tum gun 100 $/islem   40.0 kilit %75/100            1  -6.02  -1.04    0.35    0.49     3.80    12.30       2.16  -570.0             8
+surum 48 ayari, yon uyum4 / rastgele:
+     yon    saat         boy  hedef         kilit  her_gun_cek  gun_a  gun_b  arti_a  arti_b  batma_a  batma_b  sepet_gun   aralik  aralik_batma
+   uyum4 tum gun 100 $/islem   40.0 kilit %75/100            0  -3.20 -20.60    0.52    0.30     3.86    17.51       3.36 -1075.94            12
+rastgele tum gun 100 $/islem   40.0 kilit %75/100            0 -10.24 -36.33    0.30    0.26     4.49    19.16       3.37  -321.85             9
+RSI, TR 08-15 saatleri:
+           yon     saat         boy  hedef         kilit  her_gun_cek  gun_a  gun_b  arti_a  arti_b  batma_a  batma_b  sepet_gun  aralik  aralik_batma
+rsi_asiri_geri TR 08-15 100 $/islem   40.0     kilit yok            0 -11.47 -20.08    0.22    0.23     2.57     4.77       1.33  -400.0             4
+rsi_asiri_geri TR 08-15 100 $/islem   40.0     kilit yok            1  -2.90  -3.16    0.39    0.42     3.01     7.05       1.04  -280.0             4
+rsi_asiri_geri TR 08-15 100 $/islem   40.0 kilit %75/100            0  -5.51  -7.36    0.36    0.33     2.43     5.70       1.25  -340.0             4
+rsi_asiri_geri TR 08-15 100 $/islem   40.0 kilit %75/100            1  -3.04  -6.07    0.39    0.40     3.01     7.09       1.06  -280.0             4
+rsi_asiri_geri TR 08-15 100 $/islem   40.0  kilit %50/50            0  -2.78  -5.15    0.52    0.47     1.94     4.53       1.45  -180.0             3
+rsi_asiri_geri TR 08-15 100 $/islem   40.0  kilit %50/50            1  -3.88  -2.61    0.38    0.35     3.04     6.44       1.11  -240.0             4
+rsi_asiri_geri TR 08-15 100 $/islem   40.0  kilit %75/50            0  -4.05  -8.12    0.36    0.30     2.51     5.84       1.38  -470.0             4
+rsi_asiri_geri TR 08-15 100 $/islem   40.0  kilit %75/50            1  -3.78  -2.59    0.35    0.37     3.04     6.63       1.12  -240.0             4
+
+--- iki donem ortalamasina gore en iyi 15 (hicbiri iki donemde de arti degil; tek donem artisi gurultu):
+            yon        saat         boy  hedef         kilit  her_gun_cek  gun_a  gun_b  arti_a  arti_b  batma_a  batma_b  sepet_gun  aralik  aralik_batma   ort
+ rsi_asiri_geri TR 15-23:45 100 $/islem   40.0     kilit yok            1  -4.63  12.56    0.41    0.58     3.49     8.07       1.44 -648.53             5  3.97
+ rsi_asiri_geri TR 15-23:45       hep 4   40.0     kilit yok            0  -4.12   4.93    0.36    0.49     3.13     4.88       1.93  400.00             2  0.41
+ rsi_asiri_geri TR 15-23:45 100 $/islem   40.0 kilit %75/100            1  -6.53   7.22    0.36    0.58     3.46     7.98       1.50 -348.53             4  0.35
+geri_don_5dk_4$ TR 15-23:45 100 $/islem   40.0  kilit %50/50            1  -1.18  -1.78    0.41    0.51     3.09    13.33       2.75 -807.14            11 -1.48
+          uyum4    TR 08-15 100 $/islem   40.0  kilit %75/50            0  -6.30   2.78    0.33    0.56     3.20    10.21       2.45 -753.42             7 -1.76
+ rsi_asiri_geri TR 15-23:45 100 $/islem   40.0 kilit %75/100            0  -4.53   0.61    0.36    0.47     3.06     6.95       1.73 -458.53             4 -1.96
+ rsi_asiri_geri    TR 08-15 100 $/islem   20.0 kilit %75/100            1  -3.63  -0.88    0.38    0.42     2.48     4.79       1.51 -500.00             4 -2.25
+ rsi_asiri_geri     tum gun 100 $/islem   40.0     kilit yok            1 -10.47   5.86    0.26    0.60     4.12    12.44       2.00 -259.46             7 -2.30
+geri_don_5dk_4$ TR 15-23:45 100 $/islem   40.0     kilit yok            1  -0.50  -4.12    0.49    0.44     3.16    14.37       2.22 -849.71            12 -2.31
+ rsi_asiri_geri    TR 08-15 100 $/islem   20.0     kilit yok            1  -3.63  -1.19    0.38    0.42     2.48     4.84       1.50 -500.00             4 -2.41
+ rsi_asiri_geri TR 15-23:45 100 $/islem   20.0  kilit %75/50            1  -3.51  -1.57    0.35    0.47     3.06     5.86       2.26 -135.00             3 -2.54
+          uyum4    TR 08-15 100 $/islem   40.0  kilit %50/50            0  -3.62  -1.49    0.39    0.42     2.64     8.35       2.63 -960.00             7 -2.56
+ bollinger_geri TR 15-23:45 100 $/islem   40.0     kilit yok            1  -3.50  -1.63    0.41    0.58     4.07    14.07       2.40  417.10             6 -2.56
+ rsi_asiri_geri TR 15-23:45 100 $/islem   40.0  kilit %75/50            1  -4.58  -1.44    0.36    0.42     3.36     8.26       1.62  220.00             3 -3.01
+ rsi_asiri_geri    TR 08-15 100 $/islem   40.0     kilit yok            1  -2.90  -3.16    0.39    0.42     3.01     7.05       1.04 -280.00             4 -3.03

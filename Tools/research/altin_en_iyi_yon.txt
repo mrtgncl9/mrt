@@ -1,0 +1,52 @@
+YON YARISI (stopsuz sepet): sinyalden sonra fiyat once hedefe mi (+20 $ + spread) gider, once 200 $ hesabi bitiren ters harekete mi?
+8 x 0.03 (24 ons): hedef ~1.2 $, batma ~8 $ -> basabas %90.9 | 4 x 0.03 (12 ons): hedef ~2.0 $, batma ~16 $ -> basabas %90.9; 15 dk arayla ornek
+                  son5 | aktif %100 | 8 islem: 22-24 %88.22  25-26 %85.56 | 4 islem: 22-24 %89.35  25-26 %88.58 | ornek 78438
+                 son15 | aktif %100 | 8 islem: 22-24 %88.12  25-26 %85.39 | 4 islem: 22-24 %89.35  25-26 %88.57 | ornek 78439
+                 son30 | aktif %100 | 8 islem: 22-24 %88.27  25-26 %85.39 | 4 islem: 22-24 %89.45  25-26 %88.50 | ornek 78439
+                 son60 | aktif %100 | 8 islem: 22-24 %88.27  25-26 %85.45 | 4 islem: 22-24 %89.37  25-26 %88.29 | ornek 78439
+              ema20_50 | aktif %100 | 8 islem: 22-24 %88.18  25-26 %85.68 | 4 islem: 22-24 %89.36  25-26 %88.49 | ornek 78439
+             ema50_200 | aktif %100 | 8 islem: 22-24 %87.85  25-26 %85.39 | 4 islem: 22-24 %89.16  25-26 %88.32 | ornek 78439
+          ema100_fiyat | aktif %100 | 8 islem: 22-24 %88.10  25-26 %85.46 | 4 islem: 22-24 %89.31  25-26 %88.41 | ornek 78439
+                egim30 | aktif %100 | 8 islem: 22-24 %88.09  25-26 %85.56 | 4 islem: 22-24 %89.30  25-26 %88.62 | ornek 78439
+                egim60 | aktif %100 | 8 islem: 22-24 %88.24  25-26 %85.63 | 4 islem: 22-24 %89.30  25-26 %88.33 | ornek 78439
+            supertrend | aktif %100 | 8 islem: 22-24 %88.10  25-26 %85.63 | 4 islem: 22-24 %89.27  25-26 %88.43 | ornek 78439
+             kirilim20 | aktif %100 | 8 islem: 22-24 %88.24  25-26 %85.51 | 4 islem: 22-24 %89.22  25-26 %88.66 | ornek 78439
+               kanal60 | aktif %100 | 8 islem: 22-24 %88.18  25-26 %85.43 | 4 islem: 22-24 %89.31  25-26 %88.28 | ornek 78439
+             uyum_5_60 | aktif % 58 | 8 islem: 22-24 %88.12  25-26 %85.59 | 4 islem: 22-24 %89.32  25-26 %88.40 | ornek 71692
+                 uyum4 | aktif % 41 | 8 islem: 22-24 %88.09  25-26 %85.52 | 4 islem: 22-24 %89.27  25-26 %88.36 | ornek 61044
+            trend_geri | aktif % 38 | 8 islem: 22-24 %88.29  25-26 %85.68 | 4 islem: 22-24 %89.25  25-26 %88.30 | ornek 67381
+              oylama_4 | aktif % 72 | 8 islem: 22-24 %88.03  25-26 %85.51 | 4 islem: 22-24 %89.19  25-26 %88.41 | ornek 72295
+              oylama_6 | aktif % 51 | 8 islem: 22-24 %88.14  25-26 %85.45 | 4 islem: 22-24 %89.34  25-26 %88.65 | ornek 61733
+              oylama_8 | aktif % 24 | 8 islem: 22-24 %87.88  25-26 %85.33 | 4 islem: 22-24 %89.20  25-26 %88.31 | ornek 37359
+              rastgele | aktif %100 | 8 islem: 22-24 %88.19  25-26 %85.61 | 4 islem: 22-24 %89.33  25-26 %88.48 | ornek 78439
+       geri_don_5dk_2$ | aktif % 18 | 8 islem: 22-24 %88.96  25-26 %85.99 | 4 islem: 22-24 %89.88  25-26 %88.79 | ornek 36243
+          devam_5dk_2$ | aktif % 18 | 8 islem: 22-24 %87.63  25-26 %85.35 | 4 islem: 22-24 %89.16  25-26 %88.52 | ornek 36243
+       geri_don_5dk_4$ | aktif %  7 | 8 islem: 22-24 %88.83  25-26 %86.24 | 4 islem: 22-24 %89.61  25-26 %88.95 | ornek 16334
+          devam_5dk_4$ | aktif %  7 | 8 islem: 22-24 %87.23  25-26 %84.90 | 4 islem: 22-24 %89.61  25-26 %87.91 | ornek 16334
+      geri_don_15dk_4$ | aktif % 15 | 8 islem: 22-24 %88.57  25-26 %85.85 | 4 islem: 22-24 %89.61  25-26 %88.79 | ornek 25078
+         devam_15dk_4$ | aktif % 15 | 8 islem: 22-24 %87.25  25-26 %84.86 | 4 islem: 22-24 %88.72  25-26 %87.91 | ornek 25078
+      geri_don_15dk_8$ | aktif %  5 | 8 islem: 22-24 %88.46  25-26 %85.05 | 4 islem: 22-24 %89.37  25-26 %88.80 | ornek 9579
+         devam_15dk_8$ | aktif %  5 | 8 islem: 22-24 %85.22  25-26 %83.59 | 4 islem: 22-24 %88.26  25-26 %87.55 | ornek 9579
+      geri_don_30dk_8$ | aktif %  9 | 8 islem: 22-24 %89.97  25-26 %85.55 | 4 islem: 22-24 %90.02  25-26 %88.72 | ornek 13872
+         devam_30dk_8$ | aktif %  9 | 8 islem: 22-24 %86.96  25-26 %84.17 | 4 islem: 22-24 %88.49  25-26 %87.54 | ornek 13872
+     geri_don_60dk_12$ | aktif %  9 | 8 islem: 22-24 %88.59  25-26 %86.00 | 4 islem: 22-24 %88.93  25-26 %88.89 | ornek 11031
+        devam_60dk_12$ | aktif %  9 | 8 islem: 22-24 %88.72  25-26 %84.72 | 4 islem: 22-24 %89.40  25-26 %88.11 | ornek 11031
+        rsi_asiri_geri | aktif %  3 | 8 islem: 22-24 %89.37  25-26 %87.07 | 4 islem: 22-24 %89.71  25-26 %89.00 | ornek 9194
+        bollinger_geri | aktif % 10 | 8 islem: 22-24 %88.41  25-26 %86.74 | 4 islem: 22-24 %89.09  25-26 %88.94 | ornek 41089
+     bollinger_kirilim | aktif % 10 | 8 islem: 22-24 %88.01  25-26 %85.15 | 4 islem: 22-24 %89.34  25-26 %88.51 | ornek 41089
+        ort240_geri_5$ | aktif % 31 | 8 islem: 22-24 %89.27  25-26 %86.02 | 4 islem: 22-24 %90.28  25-26 %88.64 | ornek 33551
+     trend60_dusus5_2$ | aktif %  6 | 8 islem: 22-24 %88.77  25-26 %85.74 | 4 islem: 22-24 %89.29  25-26 %88.43 | ornek 21370
+        h1_ema50_trend | aktif %100 | 8 islem: 22-24 %88.28  25-26 %86.03 | 4 islem: 22-24 %89.71  25-26 %88.73 | ornek 78439
+
+rastgeleye gore fark (8 islem), 22-24 en iyi 10:
+              yon    aktif     k8_a     k8_b   fark_a    fark_b
+ geri_don_30dk_8$ 0.093373 0.899713 0.855493 0.017835 -0.000594
+   rsi_asiri_geri 0.029617 0.893667 0.870737 0.011789  0.014649
+   ort240_geri_5$ 0.314499 0.892728 0.860244 0.010850  0.004156
+  geri_don_5dk_2$ 0.183207 0.889590 0.859932 0.007712  0.003844
+  geri_don_5dk_4$ 0.066928 0.888296 0.862436 0.006418  0.006348
+trend60_dusus5_2$ 0.063545 0.887748 0.857400 0.005870  0.001313
+   devam_60dk_12$ 0.086057 0.887248 0.847186 0.005370 -0.008902
+geri_don_60dk_12$ 0.086057 0.885906 0.859973 0.004028  0.003885
+ geri_don_15dk_4$ 0.152373 0.885742 0.858465 0.003864  0.002378
+ geri_don_15dk_8$ 0.051420 0.884615 0.850541 0.002737 -0.005546
