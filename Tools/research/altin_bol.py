@@ -107,3 +107,31 @@ if __name__ == '__main__' and len(sys.argv) == 1:
     print('\nrastgele yon (ayni ayar, trend ailesi icin kontrol):')
     for fam in ('trend', 'rastgele'):
         s = summary(run(fam, b['T'], b['R'], b['stop'], b['L'], SP)); print(f'  {fam}: {s[0]:.1f} islem, {s[1]:+.2f} / {s[2]:+.2f} $')
+
+
+# Iki donemde de arti, en cok islem acan ayar (surum 36): trend, +20 / 20 $, stop %0.5, gunluk -60 $
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'secilen':
+    T, R, p, L = 20.0, 20.0, 0.005, 60.0
+    for sp in (0.00006, 0.0001, 0.0002):
+        s = summary(run('trend', T, R, p, L, sp))
+        print(f'spread %{sp * 100:.3f}: {s[0]:.1f} islem/gun, ort gun {s[1]:+.2f} / {s[2]:+.2f} $, arti gun %{100 * s[3]:.1f}, 1-10 Ara {s[4]:+.0f} $', flush=True)
+    Rr = run('trend', T, R, p, L, 0.0001); di = Rr[:, 0].astype(int); g = Rr[:, 1]
+    for y in range(2022, 2027):
+        m = (A.yrs[di] == y) & ~A.dec[di]
+        print(f'{y}: ort gun {g[m].mean():+6.2f} $, arti gun %{100 * (g[m] > 0).mean():4.1f}, -60 gun %{100 * (g[m] <= -L + 1).mean():4.1f}', flush=True)
+    c = A.dec[di]; print('1-10 Aralik 2026:', ' '.join(f'{A.days[d].day}:{x:+.0f}' for d, x in zip(di[c], g[c])))
+    nd = len(A.days)
+    for E0 in (200.0, 500.0):
+        ends = []
+        for s0 in range(0, nd - 22, 22):
+            if A.dec[s0:s0 + 22].any(): continue
+            E = E0
+            for d_ in range(s0, s0 + 22):
+                Le = min(L, E - 3.0)
+                if Le < 19: break
+                x = day(d_, 'trend', T, R, p, Le, 0.0001)
+                if x is not None: E += x[0]
+            ends.append(E)
+        e = np.array(ends)
+        print(f'{E0:.0f} $ ile 22 islem gunu (1 ay, para cekme yok, {len(e)} baslangic): son medyan {np.median(e):.0f} $, '
+              f'baslangicin ustunde {int((e > E0).sum())}, hesap bitti (islem acamaz) {int((e < 22).sum())}', flush=True)

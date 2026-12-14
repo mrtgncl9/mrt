@@ -198,6 +198,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 33 | `Experts/BTC_33_Sabah_Hedef_300.mq5` | "Yanlis sinyal buluyor" uzerine: surum 32 ile ayni yon ve hedef (+300 $), ama sadece sabah girer (son giris TR 11:15; gec eklenirse ertesi sabah TR 08:00) ve acik islemi TR 23:45'te kapatir, testteki gibi. Surum 32 gece eklenince hemen trend yonunde giriyordu (test edilmemis durum; gece girisleri saat testinde en kotu). Test: +300 gun %38, kasa giden gun %55, ortalama gun +9.5 $. Her gun 300 $ YOK. Sadece demo |
 | 34 | `Experts/BTC_34_Kucuk_Kar.mq5` | Istek uzerine ("kucuk karla devam edecegiz"): ilk islem sabah (surum 33 gibi), sonra her islem kapaninca hemen yenisi, hep H1 trend yonunde; islem +10 $ / stop %0.5 (lot stopta 10 $), gun -50 $ ya da +300 $ olunca durur, TR 23:45 kapanis. Test: gunde ~12 islem, ortalama gun +0.4 / +0.6 $ (2022-24 / 2025-26), +300 gun %0; 200 $ hesap 30 gunde 58'de 9 biter. 192 ayarin 189'u eksi. Sadece demo |
 | 35 | `Experts/BTC_35_Hemen_Kucuk_Kar.mq5` | "Kar hedefine az tut, islem acmiyor" uzerine: surum 34 ogleden sonra eklenince ertesi sabahi bekliyordu. Surum 35 eklenince HEMEN H1 trend yonunde girer, her kapanista hemen yenisi, 24 saat; islem +5 $ / stop %0.5 (lot stopta 5 $, ~0.02), gun -30 $ olunca durur. Test: gunde ~18 islem, ortalama gun -0.07 / -1.06 $ (2022-24 / 2025-26), 200 $ hesap 30 gunde 58'de 2 biter. Ortalama ~0, gunde 300 $ YOK. Sadece demo |
+| 36 | `Experts/BTC_36_Altin_Trend_Kar.mq5` | Istek uzerine ("altinda bol islemli saglam kazanc"): XAUUSDm, surum 35 iskeleti; eklenince hemen H1 trend yonunde, her kapanista yenisi; islem +20 $ / stop %0.5 (0.01 lot, ~18 $ risk), gun -60 $ olunca durur, TR 08:00-23:45. Test: 120 ayarin 108'i eksi, gunde 10+ islem acanlarin hepsi eksi; bu ayar gunde 3.5 islem, ortalama gun +0.44 / +1.60 $ (spread %0.01), spread %0.02'de eksi. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1758,3 +1759,30 @@ yatay piyasada trend takibi iki yonde de yakalanir. Surum 35 ayarina filtre
 Filtreler islemi ve kaybi azaltiyor, arti yapmiyor; yatayda ters islem daha
 kotu. Yeni surum yapilmadi. Testlerde iki donemde de arti olan cok islemli tek
 kural seti surum 18 (surum 21 / 29 / 30).
+
+## 36 - Altin Trend Kar (istek uzerine: "altinda bol islemli saglam kazanc veren bot")
+
+`Experts/BTC_36_Altin_Trend_Kar.mq5` — XAUUSDm. Surum 35 iskeleti, altin ayarlari:
+eklenince hemen H1 trend (EMA50) yonunde girer, her islem kapaninca yenisi;
+islem +20 $ net / stop fiyatin %0.5'i (0.01 lot = 1 ons, ~18 $ risk); gun -60 $
+ya da +300 $ olunca durur; TR 08:00-23:45, 23:45'te kapanir; piyasa kapaliysa
+(hafta sonu) bekler.
+
+### Test (`Tools/research/altin_bol.py`, `altin_bol.csv`, `altin_bol.txt`)
+
+XAUUSD 1 dk 2022-01 .. 2026-12-10, hafta ici, 200 $ hesap, spread %0.01. 120 ayar
+(H1 trend / tersi / M15 Bollinger ortaya donus / Bollinger kirilim; islem
++10/20/40 $; stop %0.1-0.5; gunluk zarar 30/60 $): 2022-24'te 108'i eksi.
+
+| ayar | islem/gun | ort gun 2022-24 / 2025-26 |
+|---|---|---|
+| trend +10 $ stop %0.1 gunluk -60 (bol islem) | 35.2 | -21.04 / -25.60 $ |
+| trend +10 $ stop %0.2 gunluk -60 | 14.7 | -3.31 / -4.23 $ |
+| **trend +20 $ stop %0.5 gunluk -60 (surum 36)** | 3.5 | +0.44 / +1.60 $ |
+| trend +40 $ stop %0.3 gunluk -30 (2022-24 en iyisi) | 2.8 | +1.05 / -0.99 $ |
+| Bollinger(20, 2.5) ortaya donus +20 $ stop %0.5 | 1.2 | +0.09 / +0.23 $ |
+
+- Surum 36 yillar: 2022 +0.83, 2023 +0.29, 2024 +0.22, 2025 -0.15, 2026 +3.51 $/gun.
+  1-10 Aralik 2026: -18 $. Spread %0.006'da +0.71 / +2.21 $, %0.02'de -0.29 / -0.29 $.
+- 1 ay para cekmeden: 200 $ hesap 57 baslangicin 6'sinda islem acamaz hale gelir
+  (medyan 224 $); 500 $ hesapta 0/57.
