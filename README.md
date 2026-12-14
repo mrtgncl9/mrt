@@ -2072,4 +2072,6 @@ acik zarar) 0 olunca hesap biter (Exness stop out ~%0). 8 x 0.03 lot = 24 ons: f
 
 - Sepetlerin %1'inde acik zarar -1 455 .. -5 506 $'i gecti; en kotu -92 029 $ (2024 sonunda acilan satis, altin yukselisinde hic donmedi).
 - 19 Mart 2026: gun sonu kapatmada tek sepet gun icinde -8 426 $ gordu (altin gun icinde -200 $).
+- Geri cekilmede giris (tepeden almamak; `altin_stopsuz_geri.py`): 8 cesit (EMA100 trend + 3 dk geri, 30+60 dk trend + 3/5 dk geri,
+  15 dk tepeden 1/2/3 $ geri, EMA20'den en fazla 1.5/3 $ uzak) denendi; 200 $ hesap yine 64-69/69 + 42-43/43 sifirlandi, fark yok.
 - Stopsuz hesap cogu zaman ilk gun sifirlaniyor. Surum 43 (gun -60 $) ve surum 36 (+0.44 / +1.60 $/gun) cok daha guvenli. Sadece demo.

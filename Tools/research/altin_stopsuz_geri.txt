@@ -1,0 +1,25 @@
+GERI CEKILMEDE GIRIS, STOPSUZ SEPET (Tools/research/altin_stopsuz_geri.py) - 8 x 0.03 lot ayni anda, +20 $ sepet, stop yok
+tut = acik sepet +20 $ olana kadar tutulur (surum 44); 23:45 kapat = gun sonunda kapanir. Pencere: 22 islem gunu, 2022-24 69 + 2025-26 43.
+
+                            uyum4 (surum 44) tut | aktif % 41 | sepet/gun  0.2 kazanan % 99.5 | acik zarar %99  -3494 en kotu  -92029 | 200$ biten 69/69+43/43 | 500$ 64+42 | 1000$ 54+40 -17.82/-28.36 $/gun | Ara 200$->0
+                            uyum4 (surum 44) 23:45 kapat | aktif % 41 | sepet/gun 10.3 kazanan % 94.2 | acik zarar %99  -1150 en kotu   -8426 | 200$ biten 68/69+42/43 | 500$ 62+41 | 1000$ 51+39 -26.81/-32.07 $/gun | Ara 200$->0
+              trend_geri (EMA100 + 3dk geri) tut | aktif % 38 | sepet/gun  0.4 kazanan % 99.8 | acik zarar %99  -2048 en kotu  -88034 | 200$ biten 67/69+43/43 | 500$ 62+42 | 1000$ 53+40 -16.93/-28.71 $/gun | Ara 200$->0
+              trend_geri (EMA100 + 3dk geri) 23:45 kapat | aktif % 38 | sepet/gun 10.2 kazanan % 94.1 | acik zarar %99  -1147 en kotu  -13477 | 200$ biten 65/69+43/43 | 500$ 60+41 | 1000$ 50+41 -25.86/-37.35 $/gun | Ara 200$->0
+                30+60 dk ayni, son 3 dk geri tut | aktif % 29 | sepet/gun  0.2 kazanan % 99.7 | acik zarar %99  -2059 en kotu  -95650 | 200$ biten 65/69+43/43 | 500$ 59+42 | 1000$ 50+40  -9.03/-32.93 $/gun | Ara 200$->0
+                30+60 dk ayni, son 3 dk geri 23:45 kapat | aktif % 29 | sepet/gun 10.3 kazanan % 94.2 | acik zarar %99  -1141 en kotu  -13477 | 200$ biten 68/69+43/43 | 500$ 64+42 | 1000$ 52+41 -28.87/-40.44 $/gun | Ara 200$->0
+                30+60 dk ayni, son 5 dk geri tut | aktif % 26 | sepet/gun  0.3 kazanan % 99.7 | acik zarar %99  -2145 en kotu  -92418 | 200$ biten 66/69+42/43 | 500$ 62+40 | 1000$ 57+38 -23.09/-18.75 $/gun | Ara 200$->0
+                30+60 dk ayni, son 5 dk geri 23:45 kapat | aktif % 26 | sepet/gun 10.1 kazanan % 94.0 | acik zarar %99  -1164 en kotu   -8362 | 200$ biten 65/69+42/43 | 500$ 63+41 | 1000$ 53+38 -30.85/-29.66 $/gun | Ara 200$->0
+30+60 dk ayni, 15 dk tepeden/dipten 1 $ geri tut | aktif % 31 | sepet/gun  0.2 kazanan % 99.6 | acik zarar %99  -2661 en kotu  -91948 | 200$ biten 67/69+43/43 | 500$ 63+41 | 1000$ 56+40 -21.13/-32.62 $/gun | Ara 200$->0
+30+60 dk ayni, 15 dk tepeden/dipten 1 $ geri 23:45 kapat | aktif % 31 | sepet/gun 10.2 kazanan % 94.1 | acik zarar %99  -1163 en kotu   -8422 | 200$ biten 69/69+43/43 | 500$ 66+41 | 1000$ 56+39 -32.65/-31.20 $/gun | Ara 200$->0
+30+60 dk ayni, 15 dk tepeden/dipten 2 $ geri tut | aktif % 17 | sepet/gun  0.1 kazanan % 99.5 | acik zarar %99  -3626 en kotu  -91934 | 200$ biten 64/69+43/43 | 500$ 56+42 | 1000$ 51+40 -12.73/-29.79 $/gun | Ara 200$->0
+30+60 dk ayni, 15 dk tepeden/dipten 2 $ geri 23:45 kapat | aktif % 17 | sepet/gun  9.3 kazanan % 94.2 | acik zarar %99  -1162 en kotu   -8362 | 200$ biten 66/69+42/43 | 500$ 57+39 | 1000$ 39+38 -18.77/-28.42 $/gun | Ara 200$->0
+30+60 dk ayni, 15 dk tepeden/dipten 3 $ geri tut | aktif % 10 | sepet/gun  0.2 kazanan % 99.7 | acik zarar %99  -3208 en kotu  -89905 | 200$ biten 65/69+43/43 | 500$ 60+42 | 1000$ 48+39 -14.25/-27.06 $/gun | Ara 200$->0
+30+60 dk ayni, 15 dk tepeden/dipten 3 $ geri 23:45 kapat | aktif % 10 | sepet/gun  7.6 kazanan % 94.2 | acik zarar %99  -1324 en kotu   -8362 | 200$ biten 65/69+43/43 | 500$ 56+41 | 1000$ 40+39 -26.03/-35.61 $/gun | Ara 200$->0
+         uyum4, EMA20den en fazla 1.5 $ uzak tut | aktif % 25 | sepet/gun  0.3 kazanan % 99.7 | acik zarar %99  -1213 en kotu  -91012 | 200$ biten 68/69+43/43 | 500$ 65+42 | 1000$ 56+40 -21.95/-33.02 $/gun | Ara 200$->0
+         uyum4, EMA20den en fazla 1.5 $ uzak 23:45 kapat | aktif % 25 | sepet/gun  9.8 kazanan % 93.6 | acik zarar %99  -1078 en kotu   -6746 | 200$ biten 66/69+43/43 | 500$ 61+43 | 1000$ 52+40 -28.06/-38.53 $/gun | Ara 200$->0
+         uyum4, EMA20den en fazla 3.0 $ uzak tut | aktif % 34 | sepet/gun  0.2 kazanan % 99.6 | acik zarar %99  -3032 en kotu  -92029 | 200$ biten 68/69+43/43 | 500$ 61+43 | 1000$ 53+42 -14.39/-40.87 $/gun | Ara 200$->0
+         uyum4, EMA20den en fazla 3.0 $ uzak 23:45 kapat | aktif % 34 | sepet/gun 10.2 kazanan % 94.1 | acik zarar %99  -1132 en kotu   -8422 | 200$ biten 65/69+43/43 | 500$ 62+42 | 1000$ 55+41 -28.37/-42.25 $/gun | Ara 200$->0
+                                    rastgele tut | aktif %100 | sepet/gun  0.2 kazanan % 99.6 | acik zarar %99  -5506 en kotu  -90605 | 200$ biten 67/69+43/43 | 500$ 65+43 | 1000$ 60+43 -27.66/-45.45 $/gun | Ara 200$->0
+                                    rastgele 23:45 kapat | aktif %100 | sepet/gun 10.1 kazanan % 93.9 | acik zarar %99  -1256 en kotu  -12561 | 200$ biten 69/69+43/43 | 500$ 67+43 | 1000$ 57+43 -37.90/-45.45 $/gun | Ara 200$->0
+
+Sonuc: hicbir geri cekilme / uzaklik filtresi 200 $ hesabin sifirlanmasini azaltmadi (64-69/69 + 42-43/43); rastgele yonle ayni. Surum 44 aynen kaldi.
