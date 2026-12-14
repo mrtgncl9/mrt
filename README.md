@@ -204,6 +204,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 39 | `Experts/BTC_39_Altin_8_Islem.mq5` | Istek uzerine ("0.03 lot ayni anda 8 islem, kar hedefi 20 dolar"): surum 37/38 iskeleti, XAUUSDm, HEDGE; her yeni 1 dk mumda 1 dk EMA20/50 yonunde 0.03 lot (en fazla 8 acik), TP +20 $ net (~6.7 $ fiyat), stop x2 (~40 $), sure siniri yok, gun -150 / +300 $, magic 20261360. Test: 63 ayarin 63'u 2022-24'te eksi; bu ayar gunde 13.6 islem, -2.76 / -5.38 $/gun, gunlerin %35'i +300, %61'i -150; 1-10 Aralik 2026 -348 $. Surum 36 ve 37'den kotu. Sadece demo |
 | 40 | `Experts/BTC_40_Altin_Sepet_20.mq5` | Istek uzerine ("0.03 lot, actigi 10 islemin toplam kari 20 dolara ulasinca kapanacak"): surum 39 iskeleti, XAUUSDm, HEDGE; her yeni 1 dk mumda son 5 dk yonunde 0.03 lot ekler (en fazla 10), acik islemlerin TOPLAM kari +20 $ olunca hepsi kapanir (sepet), tek islemde TP yok, acil stop 100 $, gun -60 / +300 $, `InpOpenMode` ile 10'u birden acma secenegi, magic 20261370. Test: 112 ayarin 112'si 2022-24'te eksi; bu ayar gunde ~2 sepet, -17.37 / -28.52 $/gun, gunlerin %51'i -60; 1-10 Aralik 2026 -441 $. Surum 36-39'dan kotu. Sadece demo |
 | 41 | `Experts/BTC_41_Altin_Sepet_Yon.mq5` | Istek uzerine ("yon konusunu gelistir, baya iyi yon bulsun"): surum 40 sepeti (0.03 lot x 10, toplam +20 $ kapat, gun -60 / +300 $) + YON MOTORU: her 1 dk mumda 8 gosterge (son 5 / 15 dk, 1 dk EMA, H1, H4, gunluk, VWAP, gun acilisi) panelde "Yon oyu AL x / SAT y" ve H1/H4/gunluk trend oklari; 13 yon yontemi secilebilir (oylama dahil), varsayilan son 5 dk (2022-24'te hala en iyisi), magic 20261380. Test: 15 yontem + oylama + LightGBM, hicbiri rastgele yonden iyi degil (sepet yarisi %67 / %57, rastgele %67 / %57, basabas %75; ML gormedigi 2025-26'da %49.8). Sonuc surum 40 ile ayni: -17.37 / -28.52 $/gun. Sadece demo |
+| 42 | `Experts/BTC_42_Altin_8_Birden.mq5` | Istek uzerine ("0.03 lot ayni anda 8 tane islem acmiyor"): surum 41 iskeleti, sepet bosken 8 x 0.03 lot AYNI ANDA acilir (reddedilen emir 60 sn icinde tamamlanir), 8 islemin toplam kari +20 $ olunca hepsi kapanir, yon gunun VWAP'i, gun -60 / +300 $, magic 20261390. Test: 45 ayarin 45'i 2022-24'te eksi; bu ayar gunde ~4 sepet, gunlerin %84-92'si -60 $, %8-14'u +300 $; -19.59 / -42.58 $/gun; 1-10 Aralik 2026 -337 $. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1990,3 +1991,31 @@ oylamasi; `InpVoteMin` en az oy farki). Varsayilan son 5 dk yonu.
 - Sonuc: altinda 1-2 $'lik hareketin yonunu hicbir yontem rastgeleden iyi bulmuyor; sepet +20 / gun -60
   yapisi (sepet basi ~11 $ spread) yon ne olursa olsun kaybediyor. Surum 36 (+0.44 / +1.60 $/gun) hala
   en iyisi. Sadece demo.
+
+## 42 - Altin 8 Birden (istek uzerine: "0.03 lot ayni anda 8 tane islem acmiyor")
+
+`Experts/BTC_42_Altin_8_Birden.mq5` — surum 39-41 her yeni 1 dk mumda 1 islem ekliyordu (8'e ~8 dk'da
+ulasiyordu). Surum 42 sepet bosken yon yonunde 8 x 0.03 lot'u AYNI ANDA acar (tek tikte 8 emir; reddedilen
+olursa 60 sn icinde ayni yonde tamamlanir). 8 islemin toplam kari (spread dahil) +20 $ olunca hepsi kapanir,
+sonraki 1 dk mumda yeni sepet. Tek islemde TP yok, acil stop 100 $. Gun -60 / +300 $; TR 08:00-23:45; HEDGE.
+Yon: gunun VWAP'i (05:00'ten) ustunde AL, altinda SAT; surum 41 yon motoru ve panel oyu aynen.
+
+### Test (`Tools/research/altin_8_birden.py`, `altin_8_birden.csv`, `altin_8_birden.txt`)
+
+altin_yon.py sepet simulasyonu, 8 islem birden (8 x 0.03 lotta ~8.8 $ spread). 15 yon x gun -60/-100/-150:
+45 ayarin 45'i 2022-24'te eksi. Yon yarisi (once +20 $ mi, once -60 $ mi; basabas %75): yontemler
+%68.1-68.9, rastgele %68.5.
+
+| yon, gun -60 | sepet/gun | ort gun 2022-24 / 2025-26 | -60 gun | +300 gun | 1-10 Ara |
+|---|---|---|---|---|---|
+| **VWAP (surum 42)** | 3.9 | -19.59 / -42.58 $ | %87 | %11 | -337 $ |
+| H4 trend | 3.9 | -24.36 / -43.49 $ | %88 | %10 | -629 $ |
+| dun kirilimi | 3.3 | -24.82 / -39.08 $ | %73 | %8 | -272 $ |
+| H1 trend | 3.8 | -24.91 / -41.78 $ | %88 | %10 | -641 $ |
+| son 5 dk | 3.6 | -32.90 / -49.84 $ | %90 | %8 | -305 $ |
+| rastgele | 3.6 | -30.86 / -45.80 $ | %90 | %9 | -791 $ |
+
+- Surum 42 yillar: 2022 -25.02, 2023 -17.58, 2024 -16.61, 2025 -33.70, 2026 -52.28 $/gun; en kotu gun -304 $.
+- Spread %0.006'da -10.67 / -32.74 $, %0.02'de -40.65 / -59.99 $.
+- 22 islem gunu para cekmeden: 200 $ -> 106/112 baslangicta kasa erir; 500 $ -> 87/112; 1 000 $ -> 45/112.
+- Gun -100 / -150 daha kotu (VWAP -29.81 / -38.27 $). Surum 40/41 -17.37 / -28.52 $, surum 36 +0.44 / +1.60 $. Sadece demo.
