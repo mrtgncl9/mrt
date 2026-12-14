@@ -202,6 +202,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 37 | `Experts/BTC_37_Altin_10_Islem.mq5` | Istek uzerine ("0.03 ayni anda 10 islem, altinda kar hedefi 30 $, mikro analizle al cik"): XAUUSDm, HEDGE hesap; her yeni 1 dk mumda mikro sinyal (son 15 dk yonu), bos yer varsa 0.03 lot acar (en fazla 10 acik), TP +30 $ net, stop TP x2 (~60 $); gun (kapanan + acik) -60 $ ya da +300 $ olunca hepsini kapatir; TR 08:00-23:45. Test: 54 ayarin 54'u de 2022-24'te eksi; bu ayar gunde 12 islem, ortalama gun -1.41 / +3.18 $, gunlerin %76'si -60 $, %16.5'i +300 $; 1-10 Aralik 2026 -206 $. En az ~1 000 $. Sadece demo |
 | 38 | `Experts/BTC_38_Altin_10dk_Yon.mq5` | Istek uzerine ("mikro analizle en gec 10 dk'da yon bulmali"): surum 37 + her islem en gec 10 dk sonra kapanir, varsayilan sinyal 1 dk EMA20/50, magic 20261350. Test: 10 dk yonunu basit kurallar %49-51, makine ogrenmesi en iyi %54 biliyor, spread icin %56-59 gerekir. Bot gunde 70 islem, ortalama gun -56.17 / -20.46 $, gunlerin %93'u -60 $; 1-10 Aralik 2026 -331 $. Surum 37'den (sure siniri yok) cok kotu. Sadece demo |
 | 39 | `Experts/BTC_39_Altin_8_Islem.mq5` | Istek uzerine ("0.03 lot ayni anda 8 islem, kar hedefi 20 dolar"): surum 37/38 iskeleti, XAUUSDm, HEDGE; her yeni 1 dk mumda 1 dk EMA20/50 yonunde 0.03 lot (en fazla 8 acik), TP +20 $ net (~6.7 $ fiyat), stop x2 (~40 $), sure siniri yok, gun -150 / +300 $, magic 20261360. Test: 63 ayarin 63'u 2022-24'te eksi; bu ayar gunde 13.6 islem, -2.76 / -5.38 $/gun, gunlerin %35'i +300, %61'i -150; 1-10 Aralik 2026 -348 $. Surum 36 ve 37'den kotu. Sadece demo |
+| 40 | `Experts/BTC_40_Altin_Sepet_20.mq5` | Istek uzerine ("0.03 lot, actigi 10 islemin toplam kari 20 dolara ulasinca kapanacak"): surum 39 iskeleti, XAUUSDm, HEDGE; her yeni 1 dk mumda son 5 dk yonunde 0.03 lot ekler (en fazla 10), acik islemlerin TOPLAM kari +20 $ olunca hepsi kapanir (sepet), tek islemde TP yok, acil stop 100 $, gun -60 / +300 $, `InpOpenMode` ile 10'u birden acma secenegi, magic 20261370. Test: 112 ayarin 112'si 2022-24'te eksi; bu ayar gunde ~2 sepet, -17.37 / -28.52 $/gun, gunlerin %51'i -60; 1-10 Aralik 2026 -441 $. Surum 36-39'dan kotu. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1917,3 +1918,38 @@ zarar 60/100/150 $: rastgele haric 63 ayarin 63'u 2022-24'te eksi.
 - Spread %0.006'da +1.16 / +0.87 $, %0.02'de -13.02 / -22.75 $.
 - 22 islem gunu para cekmeden: 200 $ -> 100/112 baslangicta kasa erir; 500 $ -> 73/112; 1 000 $ -> 46/112.
 - Surum 37 (10 x +30 $) -1.41 / +3.18 $, surum 36 (+20 $, 0.01 lot, tek islem) +0.44 / +1.60 $. Sadece demo.
+
+## 40 - Altin Sepet +20 (istek uzerine: "0.03 lot, 10 islemin toplam kari 20 dolar olunca kapanacak")
+
+`Experts/BTC_40_Altin_Sepet_20.mq5` — surum 39 iskeleti: her islem 0.03 lot, ayni anda en fazla 10.
+Acik islemlerin TOPLAM kar/zarari (spread dahil) +20 $ olunca hepsi birlikte kapanir, sonra yeni
+sepet baslar. Tek islemde TP yok, sadece acil stop (100 $, ~33 $ fiyat). `InpOpenMode`:
+KADEMELI (varsayilan) her yeni 1 dk mumda son 5 dk yonunde 1 islem ekler; HEPSI sepet bosken 10
+islemi birden acar. `InpBasketStopUSD` sepet stopu (varsayilan 0 = yok). Gun (kapanan + acik)
+-60 $ ya da +300 $ olunca hepsini kapatir; TR 08:00-23:45. Panelde "Sepet K/Z / hedef" ve
+"Bugun islem / sepet (hedefle)".
+
+### Test (`Tools/research/altin_sepet.py`, `altin_sepet.csv`, `altin_sepet.txt`)
+
+Sepet K/Z fiyata gore dogrusal (0.03 lot x net yon x fiyat - giris toplami - spread); her 1 dk
+mumda once acilis boslugu, sonra sepet stopu, sonra +20 $ hedefi kontrol edilir. 10 x 0.03 lot
+sepette spread ~11 $, yani +20 $ net icin fiyatin ~31 $ brut lehte gitmesi gerekir.
+2 acilis x 8 sinyal x sepet stopu 20/40/60/100/yok x gun -60/-150: rastgele haric 112 ayarin
+112'si 2022-24'te eksi.
+
+| ayar | sepet/gun | ort gun 2022-24 / 2025-26 | arti gun | -L gun | 1-10 Ara |
+|---|---|---|---|---|---|
+| **kademeli, son 5 dk, stop yok, gun -60 (surum 40)** | 2.0 | -17.37 / -28.52 $ | %29 | %51 | -441 $ |
+| kademeli, son 15 dk, stop yok, gun -60 | 3.3 | -19.91 / -28.09 $ | %19 | %74 | -337 $ |
+| kademeli, son 5 dk, sepet stop 40, gun -60 | 4.4 | -25.58 / -50.43 $ | %18 | %53 | -352 $ |
+| kademeli, rastgele yon, stop yok, gun -60 | 1.1 | -16.18 / -27.12 $ | %30 | %43 | -2 $ |
+| hepsi birden, 5 dk + H1, stop yok, gun -60 | 3.6 | -27.47 / -52.21 $ | %10 | %90 | -727 $ |
+| hepsi birden, sepet stop 20, gun -60 | 8.0 | -60.20 / -60.09 $ | %0 | %100 | -480 $ |
+
+- Sepetlerin hepsi +20 $ ile kapanir ama zarardaki sepet hedefe donmeden gunluk -60 $ sinirina
+  carpar; rastgele yon de ayni sonucu verir (sinyalin ustunlugu yok).
+- Surum 40 yillar: 2022 -13.44, 2023 -14.67, 2024 -23.65, 2025 -31.47, 2026 -25.29 $/gun; gun
+  dagilimi %5/25/50/75/95: -75 / -63 / -60 / +6 / +94 $; en kotu gun -141 $.
+- Spread %0.006'da -7.97 / -14.24 $, %0.02'de -29.65 / -44.84 $.
+- 22 islem gunu para cekmeden: 200 $ -> 107/112 baslangicta kasa erir; 500 $ -> 68/112; 1 000 $ -> 12/112 (medyan 505 $).
+- Surum 39 -2.76 / -5.38 $, surum 37 -1.41 / +3.18 $, surum 36 +0.44 / +1.60 $. Sadece demo.
