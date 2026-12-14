@@ -208,6 +208,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 43 | `Experts/BTC_43_Altin_M1_Yon.mq5` | Istek uzerine ("M1'de calisiliyor, dakikalik analizle yurumeli"): surum 42 sepeti (8 x 0.03 lot ayni anda, toplam +20 $ kapat, gun -60 / +300 $) + SADECE M1 yon motoru: varsayilan son 5/15/30/60 dk hepsi ayni yondeyse o yon, degilse bekler; panelde 4 ok ve 8 M1 gosterge oyu; 16 M1 yontemi secilebilir, magic 20261400. Test: 18 M1 yontemi 2022-24'te 18'i eksi, yon yarisi %68.2-69.0 (rastgele %68.5); bu ayar -26.53 / -46.94 $/gun, 1-10 Aralik 2026 -664 $; surum 42 (VWAP) -19.59 / -42.58. Sadece demo |
 | 44 | `Experts/BTC_44_Altin_Stopsuz.mq5` | Istek uzerine ("stop koymadan ver surum"): surum 43 (8 x 0.03 lot ayni anda, toplam +20 $ kapat, M1 uyum yonu) ama islem stopu, sepet stopu ve gunluk zarar siniri YOK; gun sonunda acik sepet kapanmaz, gece / hafta sonu dahil +20 $ olana kadar tutulur, magic 20261410. Test: sepetlerin %99.5'i +20 $ ile kapaniyor ama kalan %0.5 hesabi bitiriyor; 200 $ hesap 112 pencerenin 112'sinde sifirlandi (medyan 1. gun), 1 000 $ 94/112. Sadece demo |
 | 45 | `Experts/BTC_45_Altin_Kar_Kilidi.mq5` | Surum 44 testi 200 $ -> 916 $'a cikip 3 Aralik'ta tek SAT sepetinde (altin 40 dk'da +36 $) patlayinca: surum 44 aynen (stopsuz, 8 x 0.03, +20 $ sepet) + KAR KILIDI: bot kari +100 $ olduktan sonra en yuksek karin %75'ine inerse hepsi kapanir, bot durur (kari cek, BASLAT = yeni baslangic), magic 20261420. Test: 63/112 pencerede karda durdu (medyan +75 $), 49/112'de 100 $ kara ulasmadan 200 $ bitti, ort -39 $ / pencere (surum 44: -200 $). Sadece demo |
+| 46 | `Experts/BTC_46_Altin_Bakiyeye_Gore.mq5` | Kullanici surum 44'u demoda 200 $ ile calistirdi (14 sepet +20 $, bakiye 482.80 $; 15. sepet -189 $, bakiye yetti) ve "ilk islemde bu olsaydi hesap biterdi" dedi: surum 45 (stopsuz, +20 $ sepet, kar kilidi %75 / 100 $) + sepetteki islem sayisi bakiyeye gore (her 50 $ icin 1: 200 $ = 4, 400 $+ = 8), magic 20261430. Test: 41/112 sifirlandi, 71/112 karda durdu, ort son 182 $ (surum 45: 161 $). Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2103,3 +2104,24 @@ acildi; hesap 1:2000, orada 8 islem hemen acilir.
 
 - 1-10 Aralik 2026: 200 $ -> 0 (kar 100 $'a ulasmadan bitti).
 - Kilit kazanilani korur ama ortalamayi artiya cevirmez (her sepet ~8.8 $ spread, yon ~rastgele). Sadece demo.
+
+## 46 - Altin Bakiyeye Gore (ilk sepette buyuk ters hareket)
+
+`Experts/BTC_46_Altin_Bakiyeye_Gore.mq5` — surum 45 aynen (stop yok, sepet toplam +20 $, gece tutulur, M1 uyum yonu,
+kar kilidi %75 / 100 $) + sepetteki islem sayisi bakiyeye gore: her `InpBalancePerTrade` (50 $) icin 1 islem, en az 1, en
+fazla `InpMaxOpen` (8). 200 $ ile ilk sepet 4 x 0.03 (12 ons, ~16.7 $ ters harekete dayanir; 8 islemde ~8.3 $), bakiye 400 $
+olunca 8 islem. Panelde "Acik / en fazla" bakiyeye gore sayiyi gosterir.
+
+Kullanicinin demosu (14 Ara 2026, surum 44): 200 $ -> 14 sepet +20 $ (+282.64 $), bakiye 482.80 $; 15. sepet 8 x 0.03 SAT
+-189 $, altin girisin ~8 $ ustunde; bakiye yetti, 200 $'la ilk sepette olsaydi biterdi.
+
+| ayar (200 $, 1:2000, 22 islem gunu, 112 pencere) | sifirlanan | karda durdu | ort son |
+|---|---|---|---|
+| surum 44: hep 8, kilit yok | 112/112 | 0 | 0 $ |
+| surum 45: hep 8 + kilit | 49/112 | 63 | 161 $ |
+| **surum 46: 50 $ / islem + kilit** | 41/112 | 71 | 182 $ |
+| 75 / 100 / 150 $ / islem + kilit | 40-41/112 | 71-72 | 186-190 $ |
+| 50-150 $ / islem, kilit yok | 104-111/112 | 0 | 20-117 $ |
+
+- 1-10 Aralik 2026: surum 46 200 $ -> 275 $ (kilit karda durdurdu); surum 44 / 45 0 $.
+- Kayip azaliyor ama ortalama hala hafif eksi (-0.81 $/gun). Kilit calisinca kari cek. Sadece demo.

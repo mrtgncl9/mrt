@@ -1,0 +1,22 @@
+BAKIYEYE GORE ISLEM SAYISI (Tools/research/altin_bakiye_olcek.py) - surum 46
+
+Kullanicinin demo hesabi, 14 Ara 2026 TR 17:49 (surum 44): 200 $ ile basladi, 14 sepetin 14'u +20 $ (+282.64 $, 112 islem),
+bakiye 482.80 $; 15. sepet 8 x 0.03 SAT -189.27 $ (varlik 293.53 $), altin girisin ~8 $ ustunde, oncesinde daha da yukaridaydi.
+200 $ ile 8 islem (24 ons) ~8.3 $ ters harekete dayanir; ilk sepette olsaydi hesap biterdi.
+
+BAKIYEYE GORE ISLEM SAYISI: stopsuz sepet 0.03 lot x m, toplam +20 $; m = bakiye / X (en az 1, en fazla 8); M1 uyum4; 200 $, 1:2000;
+22 islem gunu x 112 pencere 2022-26; ilk sepet: 200 $ ile kac islem; dayanabildigi ters hareket = 200 / (3 ons x m)
+           hep 8 islem (ilk sepet 8,  8.3 $ dayanir) |         kilit yok | sifirlanan 112/112 | karda durdu   0 | 200 ustu biten   0 | ort son     0 $ ( -9.09 $/gun), medyan     0 | sepet/pencere  13.5 | 1-10 Ara 200 -> 0 $ (2 sepet)
+           hep 8 islem (ilk sepet 8,  8.3 $ dayanir) | kilit %75 / 100 $ | sifirlanan  49/112 | karda durdu  63 | 200 ustu biten  63 | ort son   161 $ ( -1.79 $/gun), medyan   275 | sepet/pencere   3.9 | 1-10 Ara 200 -> 0 $ (2 sepet)
+ her 50 $ icin 1 islem (ilk sepet 4, 16.7 $ dayanir) |         kilit yok | sifirlanan 111/112 | karda durdu   0 | 200 ustu biten   1 | ort son    20 $ ( -8.19 $/gun), medyan     0 | sepet/pencere  16.5 | 1-10 Ara 200 -> 0 $ (5 sepet)
+ her 50 $ icin 1 islem (ilk sepet 4, 16.7 $ dayanir) | kilit %75 / 100 $ | sifirlanan  41/112 | karda durdu  71 | 200 ustu biten  71 | ort son   182 $ ( -0.81 $/gun), medyan   275 | sepet/pencere   4.2 | 1-10 Ara 200 -> 275 $ (5 sepet)
+ her 75 $ icin 1 islem (ilk sepet 2, 33.3 $ dayanir) |         kilit yok | sifirlanan 108/112 | karda durdu   0 | 200 ustu biten   4 | ort son    80 $ ( -5.47 $/gun), medyan     0 | sepet/pencere  19.8 | 1-10 Ara 200 -> 0 $ (3 sepet)
+ her 75 $ icin 1 islem (ilk sepet 2, 33.3 $ dayanir) | kilit %75 / 100 $ | sifirlanan  41/112 | karda durdu  71 | 200 ustu biten  71 | ort son   186 $ ( -0.64 $/gun), medyan   275 | sepet/pencere   4.6 | 1-10 Ara 200 -> 0 $ (3 sepet)
+her 100 $ icin 1 islem (ilk sepet 2, 33.3 $ dayanir) |         kilit yok | sifirlanan 106/112 | karda durdu   0 | 200 ustu biten   6 | ort son   117 $ ( -3.78 $/gun), medyan     0 | sepet/pencere  22.8 | 1-10 Ara 200 -> 0 $ (3 sepet)
+her 100 $ icin 1 islem (ilk sepet 2, 33.3 $ dayanir) | kilit %75 / 100 $ | sifirlanan  40/112 | karda durdu  72 | 200 ustu biten  72 | ort son   188 $ ( -0.53 $/gun), medyan   275 | sepet/pencere   4.6 | 1-10 Ara 200 -> 0 $ (3 sepet)
+her 150 $ icin 1 islem (ilk sepet 1, 66.7 $ dayanir) |         kilit yok | sifirlanan 104/112 | karda durdu   0 | 200 ustu biten   8 | ort son   101 $ ( -4.52 $/gun), medyan     0 | sepet/pencere  19.7 | 1-10 Ara 200 -> 0 $ (24 sepet)
+her 150 $ icin 1 islem (ilk sepet 1, 66.7 $ dayanir) | kilit %75 / 100 $ | sifirlanan  40/112 | karda durdu  72 | 200 ustu biten  72 | ort son   190 $ ( -0.48 $/gun), medyan   275 | sepet/pencere   4.6 | 1-10 Ara 200 -> 290 $ (6 sepet)
+
+SONUC: bakiyeye gore islem sayisi tek basina hesabi kurtarmiyor (104-111/112 sifir); kar kilidiyle birlikte en iyi:
+50 $ / islem + kilit %75 / 100 $ (surum 46): 41/112 sifir, 71/112 karda durdu, ort son 182 $ (-0.81 $/gun); surum 45: 49 / 63 / 161 $.
+Ortalama hala hafif eksi (sepet basina spread, yon ~rastgele).
