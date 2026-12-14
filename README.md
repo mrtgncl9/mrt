@@ -199,6 +199,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 34 | `Experts/BTC_34_Kucuk_Kar.mq5` | Istek uzerine ("kucuk karla devam edecegiz"): ilk islem sabah (surum 33 gibi), sonra her islem kapaninca hemen yenisi, hep H1 trend yonunde; islem +10 $ / stop %0.5 (lot stopta 10 $), gun -50 $ ya da +300 $ olunca durur, TR 23:45 kapanis. Test: gunde ~12 islem, ortalama gun +0.4 / +0.6 $ (2022-24 / 2025-26), +300 gun %0; 200 $ hesap 30 gunde 58'de 9 biter. 192 ayarin 189'u eksi. Sadece demo |
 | 35 | `Experts/BTC_35_Hemen_Kucuk_Kar.mq5` | "Kar hedefine az tut, islem acmiyor" uzerine: surum 34 ogleden sonra eklenince ertesi sabahi bekliyordu. Surum 35 eklenince HEMEN H1 trend yonunde girer, her kapanista hemen yenisi, 24 saat; islem +5 $ / stop %0.5 (lot stopta 5 $, ~0.02), gun -30 $ olunca durur. Test: gunde ~18 islem, ortalama gun -0.07 / -1.06 $ (2022-24 / 2025-26), 200 $ hesap 30 gunde 58'de 2 biter. Ortalama ~0, gunde 300 $ YOK. Sadece demo |
 | 36 | `Experts/BTC_36_Altin_Trend_Kar.mq5` | Istek uzerine ("altinda bol islemli saglam kazanc"): XAUUSDm, surum 35 iskeleti; eklenince hemen H1 trend yonunde, her kapanista yenisi; islem +20 $ / stop %0.5 (0.01 lot, ~18 $ risk), gun -60 $ olunca durur, TR 08:00-23:45. Test: 120 ayarin 108'i eksi, gunde 10+ islem acanlarin hepsi eksi; bu ayar gunde 3.5 islem, ortalama gun +0.44 / +1.60 $ (spread %0.01), spread %0.02'de eksi. Sadece demo |
+| 37 | `Experts/BTC_37_Altin_10_Islem.mq5` | Istek uzerine ("0.03 ayni anda 10 islem, altinda kar hedefi 30 $, mikro analizle al cik"): XAUUSDm, HEDGE hesap; her yeni 1 dk mumda mikro sinyal (son 15 dk yonu), bos yer varsa 0.03 lot acar (en fazla 10 acik), TP +30 $ net, stop TP x2 (~60 $); gun (kapanan + acik) -60 $ ya da +300 $ olunca hepsini kapatir; TR 08:00-23:45. Test: 54 ayarin 54'u de 2022-24'te eksi; bu ayar gunde 12 islem, ortalama gun -1.41 / +3.18 $, gunlerin %76'si -60 $, %16.5'i +300 $; 1-10 Aralik 2026 -206 $. En az ~1 000 $. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -1786,3 +1787,41 @@ XAUUSD 1 dk 2022-01 .. 2026-12-10, hafta ici, 200 $ hesap, spread %0.01. 120 aya
   1-10 Aralik 2026: -18 $. Spread %0.006'da +0.71 / +2.21 $, %0.02'de -0.29 / -0.29 $.
 - 1 ay para cekmeden: 200 $ hesap 57 baslangicin 6'sinda islem acamaz hale gelir
   (medyan 224 $); 500 $ hesapta 0/57.
+
+## 37 - Altin 10 Islem (istek uzerine: "0.03 ayni anda 10 islem, kar hedefi 30 $, mikro analizle al cik")
+
+`Experts/BTC_37_Altin_10_Islem.mq5` — XAUUSDm, HEDGE hesap gerekir. Her yeni 1 dk
+mumda kapanan mumlara bakar (mikro sinyal, varsayilan: son 15 dk yonu; girdiden
+son 5 dk / 1 dk EMA20-50 / 5 dk + H1 trend / H1 trend secilebilir). Acik islem
+10'dan azsa o yonde 0.03 lot acar (mumda en fazla 1): TP +30 $ net (spread dahil,
+~10 $ fiyat), stop TP mesafesinin 2 kati (~20 $ fiyat, ~60 $). Gunun kapanan +
+acik kar/zarari -60 $ olunca ya da +300 $ olunca hepsini kapatir, o gun biter.
+TR 08:00-23:45 (sunucu 05:00-20:45), 23:45'te kapanir. Eklenince ilk tikte son
+kapanan mumun sinyaliyle hemen girer; gece eklenirse panelde "Gun sonu. Yeni
+islem 05:00 sunucu (TR 08:00)" yazar.
+
+### Test (`Tools/research/altin_10_acik.py`, `altin_10_acik.csv`, `altin_10_acik.txt`)
+
+XAUUSD 1 dk 2022-01 .. 2026-12-10, hafta ici, spread %0.01 (~0.37 $). 7 sinyal
+(son 5 dk, tersi, son 15 dk, 1 dk EMA20/50, 5 dk + H1 trend, H1 trend, rastgele)
+x stop 0.5 / 1 / 2 kat x gunluk zarar 60 / 100 / 150 $: rastgele haric 54 ayarin
+54'u de 2022-24'te eksi. 10 x 0.03 lot = 0.30 lot (30 ons): fiyat 2 $ ters
+gidince gun -60 $.
+
+| ayar | islem/gun | ort gun 2022-24 / 2025-26 | -L gun | +300 gun | 1-10 Ara |
+|---|---|---|---|---|---|
+| **son 15 dk, stop x2, gun -60 (surum 37)** | 12.3 | -1.41 / +3.18 $ | %76 | %16.5 | -206 $ |
+| son 5 dk, stop x2, gun -60 | 13.9 | -6.19 / +0.91 $ | %71 | | -172 $ |
+| H1 trend, stop x1, gun -150 | 11.6 | -3.17 / +4.56 $ | %63 | %33 | -913 $ |
+| rastgele, stop x1, gun -60 | 22.1 | -15.21 / -32.06 $ | %71 | | -138 $ |
+| 1 dk EMA, stop x2, gun -300 | 13.1 | +4.24 / +8.83 $ | %41 | | -653 $ |
+| 1 dk EMA, stop x2, gun -1 000 | 18.4 | +21.62 / -23.76 $ | %9 | | -177 $ |
+
+- Surum 37 yillar: 2022 -11.61, 2023 -4.18, 2024 +10.66, 2025 +1.83, 2026 +4.66 $/gun.
+  Gun dagilimi: medyan -63 $, en kotu -250 $ (hizli mumda -60'in otesine kayar).
+  Spread %0.006'da +2.62 / +5.92 $, %0.02'de -9.80 / -4.04 $.
+- 22 islem gunu para cekmeden: 200 $ -> 112 baslangicin 89'unda kasa erir;
+  500 $ -> 52/112; 1 000 $ -> 16/112 (medyan 919 $).
+- Gunluk zarar 300 $ ile EMA ayari iki donemde de arti ama iki donem gorulerek
+  bulundu; o genis grupta 2022-24'un en iyisi (zarar 1 000 $) 2025-26'da eksi.
+- Ortalama gun ~0: gunlerin cogu -60 $, bazen +300 $. Gunde 300 $ yok. Sadece demo.
