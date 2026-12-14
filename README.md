@@ -209,6 +209,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 44 | `Experts/BTC_44_Altin_Stopsuz.mq5` | Istek uzerine ("stop koymadan ver surum"): surum 43 (8 x 0.03 lot ayni anda, toplam +20 $ kapat, M1 uyum yonu) ama islem stopu, sepet stopu ve gunluk zarar siniri YOK; gun sonunda acik sepet kapanmaz, gece / hafta sonu dahil +20 $ olana kadar tutulur, magic 20261410. Test: sepetlerin %99.5'i +20 $ ile kapaniyor ama kalan %0.5 hesabi bitiriyor; 200 $ hesap 112 pencerenin 112'sinde sifirlandi (medyan 1. gun), 1 000 $ 94/112. Sadece demo |
 | 45 | `Experts/BTC_45_Altin_Kar_Kilidi.mq5` | Surum 44 testi 200 $ -> 916 $'a cikip 3 Aralik'ta tek SAT sepetinde (altin 40 dk'da +36 $) patlayinca: surum 44 aynen (stopsuz, 8 x 0.03, +20 $ sepet) + KAR KILIDI: bot kari +100 $ olduktan sonra en yuksek karin %75'ine inerse hepsi kapanir, bot durur (kari cek, BASLAT = yeni baslangic), magic 20261420. Test: 63/112 pencerede karda durdu (medyan +75 $), 49/112'de 100 $ kara ulasmadan 200 $ bitti, ort -39 $ / pencere (surum 44: -200 $). Sadece demo |
 | 46 | `Experts/BTC_46_Altin_Bakiyeye_Gore.mq5` | Kullanici surum 44'u demoda 200 $ ile calistirdi (14 sepet +20 $, bakiye 482.80 $; 15. sepet -189 $, bakiye yetti) ve "ilk islemde bu olsaydi hesap biterdi" dedi: surum 45 (stopsuz, +20 $ sepet, kar kilidi %75 / 100 $) + sepetteki islem sayisi bakiyeye gore (her 50 $ icin 1: 200 $ = 4, 400 $+ = 8), magic 20261430. Test: 41/112 sifirlandi, 71/112 karda durdu, ort son 182 $ (surum 45: 161 $). Sadece demo |
+| 47 | `Experts/BTC_47_Altin_Kasa_Devam.mq5` | Istek: "kar kilidi devreye girdi kapandi, bir daha kendi acilmiyor mu?": surum 46 + kilitten 1 dk sonra bot KENDI devam eder; kilitlenen kar KASAya girer, bir daha riske girmez; her tur en fazla 200 $ kaybedebilir, biterse bot durur (kasa korunur); islem sayisi turdaki riskli paraya gore, magic 20261440. Test: 200 ustu 31/112, 40'inda 200 $ gitti kasa kaldi, 41 sifir, ort son 131 $ (surum 46: 182 $). Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2125,3 +2126,20 @@ Kullanicinin demosu (14 Ara 2026, surum 44): 200 $ -> 14 sepet +20 $ (+282.64 $)
 
 - 1-10 Aralik 2026: surum 46 200 $ -> 275 $ (kilit karda durdurdu); surum 44 / 45 0 $.
 - Kayip azaliyor ama ortalama hala hafif eksi (-0.81 $/gun). Kilit calisinca kari cek. Sadece demo.
+
+## 47 - Altin Kasa + Kendi Devam (istek: kilitten sonra kendi acilsin)
+
+`Experts/BTC_47_Altin_Kasa_Devam.mq5` — surum 46 aynen (stop yok, sepet toplam +20 $, gece tutulur, M1 uyum yonu, kar kilidi
+%75 / 100 $) + kilit calisinca `InpLockResumeMin` (1) dk sonra bot kendi yeni tura baslar (`InpAutoResume` = false: surum 46
+gibi durur). Kilitlenen kar **kasa**ya girer ve bir daha riske girmez; her tur en fazla `InpRiskUSD` (200 $) kaybedebilir, kaybederse
+hepsi kapanir ve bot tamamen durur (kasa korunur, BASLAT = sifirdan). Islem sayisi turdaki riskli paraya gore ((200 $ + tur kari)
+/ 50 $, en fazla 8). Panelde "Kasa / tur kari (kilit)".
+
+| kilitten sonra (200 $, 1:2000, 22 islem gunu, 112 pencere) | 200 $ ustu | 0-200 $ | sifir | ort son |
+|---|---|---|---|---|
+| bot durur, kar cekilir (surum 46) | 71 | 0 | 41 | 182 $ |
+| 1 dk sonra kendi devam, kasa yok | 0 | 0 | 112 | 0 $ |
+| **1 dk sonra kendi devam + kasa (surum 47)** | 31 | 40 | 41 | 131 $ |
+
+- 1-10 Aralik 2026: surum 47 200 -> 75 $ (kilit +75 kasaya, sonra 200 $ gitti); surum 46 200 -> 275 $.
+- Kendi devam ortalamada daha kotu: her yeni tur 200 $'i yeniden riske atiyor. Kilit calisinca kari cekmek en iyisi. Sadece demo.

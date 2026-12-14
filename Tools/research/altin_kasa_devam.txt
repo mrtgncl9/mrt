@@ -1,0 +1,10 @@
+KILITTEN SONRA KENDI DEVAM + KASA (Tools/research/altin_kasa_devam.py) - surum 47
+
+KILITTEN SONRA KENDI DEVAM: stopsuz sepet +20 $, 50 $ / islem (en fazla 8), kilit %75 / 100 $, M1 uyum4, 200 $, 1:2000; 22 islem gunu x 112 pencere
+                kilitte dur (surum 46) | 22 gun sonra: 200 ustu  71/112, 0-200 arasi   0, sifir  41 | ort son   182 $ ( -0.81 $/gun), medyan   275, en iyi   350 | kilit/pencere  0.6 | 1-10 Ara 200 -> 275 $ (1 kilit)
+            1 dk sonra devam, kasa yok | 22 gun sonra: 200 ustu   0/112, 0-200 arasi   0, sifir 112 | ort son     0 $ ( -9.09 $/gun), medyan     0, en iyi     0 | kilit/pencere  2.5 | 1-10 Ara 200 -> 0 $ (1 kilit)
+  1 dk sonra devam + kasa (risk 200 $) | 22 gun sonra: 200 ustu  31/112, 0-200 arasi  40, sifir  41 | ort son   131 $ ( -3.16 $/gun), medyan    90, en iyi   540 | kilit/pencere  1.5 | 1-10 Ara 200 -> 75 $ (1 kilit)
+
+SONUC: kendi devam etmek, kilitte durup kari cekmekten ortalamada kotu (131 $ / 182 $): her yeni tur 200 $'i yeniden riske atiyor
+ve tur basina beklenen sonuc eksi. Kasa olmadan kilitlenen kar hep geri gidiyor (112/112 sifir). Kasa ile 40 pencerede 200 $ gitti
+ama kilitlenen kar kaldi; en iyi pencere 540 $.
