@@ -1,0 +1,24 @@
+ALTIN STOPSUZ SEPET TESTI (Tools/research/altin_stopsuz.py) - 8 x 0.03 lot ayni anda, toplam +20 $ kapat, hicbir stop yok
+XAUUSD 1 dk 2022-02 .. 2026-12-10, spread %0.01, yeni sepet TR 08:00-23:45 hafta ici, gunluk hedef +300 $
+
+STOPSUZ SEPET: 8 x 0.03 lot ayni anda, toplam +20 $ olunca kapanir; islem / sepet / gunluk zarar stopu YOK
+Hesap testi: bot her pencerede (22 islem gunu, 11 gunde bir; 2022-24: pencere_a, 2025-26: pencere_b) yeni hesaba eklenir;
+varlik 0 olursa hesap biter. $/gun = (son bakiye - baslangic) / 22, biten hesaplar dahil.
+     uyum4   gun sonu kapat | sepet/gun 10.3, kazanan % 94.2, en buyuk acik zarar medyan  -39 / %99  -1150 / en kotu   -8426 $, tutma %99    15 dk | 200 $ hesap: biten 68/69 + 42/43,  -8.48 /  -7.27 $/gun, medyan son     0 $ | 1000 $: biten 51 + 39, -26.81 / -32.07 $/gun | 1-10 Ara 200 $ ->    0 $ (2 sepet, BITTI)
+     uyum4 hedefe kadar tut | sepet/gun  0.2, kazanan % 99.5, en buyuk acik zarar medyan  -32 / %99  -3494 / en kotu  -92029 $, tutma %99  1241 dk | 200 $ hesap: biten 69/69 + 43/43,  -9.09 /  -9.09 $/gun, medyan son     0 $ | 1000 $: biten 54 + 40, -17.82 / -28.36 $/gun | 1-10 Ara 200 $ ->    0 $ (2 sepet, BITTI)
+     son15   gun sonu kapat | sepet/gun 10.2, kazanan % 94.0, en buyuk acik zarar medyan  -39 / %99  -1192 / en kotu  -13482 $, tutma %99    15 dk | 200 $ hesap: biten 68/69 + 42/43,  -7.50 /  -6.62 $/gun, medyan son     0 $ | 1000 $: biten 56 + 38, -33.35 / -29.86 $/gun | 1-10 Ara 200 $ ->    0 $ (10 sepet, BITTI)
+     son15 hedefe kadar tut | sepet/gun  0.3, kazanan % 99.7, en buyuk acik zarar medyan  -34 / %99  -1455 / en kotu  -91868 $, tutma %99   237 dk | 200 $ hesap: biten 66/69 + 43/43,  -3.29 /  -9.09 $/gun, medyan son     0 $ | 1000 $: biten 51 + 42, -10.06 / -38.10 $/gun | 1-10 Ara 200 $ ->    0 $ (10 sepet, BITTI)
+      son5   gun sonu kapat | sepet/gun 10.1, kazanan % 94.0, en buyuk acik zarar medyan  -39 / %99  -1175 / en kotu  -13482 $, tutma %99    15 dk | 200 $ hesap: biten 68/69 + 43/43,  -8.64 /  -9.09 $/gun, medyan son     0 $ | 1000 $: biten 53 + 36, -34.81 / -25.97 $/gun | 1-10 Ara 200 $ ->    0 $ (10 sepet, BITTI)
+      son5 hedefe kadar tut | sepet/gun  0.2, kazanan % 99.6, en buyuk acik zarar medyan  -32 / %99  -3110 / en kotu  -92029 $, tutma %99  1104 dk | 200 $ hesap: biten 68/69 + 43/43,  -7.36 /  -9.09 $/gun, medyan son     0 $ | 1000 $: biten 57 + 42, -25.51 / -39.70 $/gun | 1-10 Ara 200 $ ->    0 $ (10 sepet, BITTI)
+  oylama_6   gun sonu kapat | sepet/gun 10.3, kazanan % 94.2, en buyuk acik zarar medyan  -39 / %99  -1138 / en kotu   -4912 $, tutma %99    15 dk | 200 $ hesap: biten 66/69 + 42/43,  -5.50 /  -4.96 $/gun, medyan son     0 $ | 1000 $: biten 59 + 40, -34.62 / -32.74 $/gun | 1-10 Ara 200 $ ->    0 $ (0 sepet, BITTI)
+  oylama_6 hedefe kadar tut | sepet/gun  0.3, kazanan % 99.8, en buyuk acik zarar medyan  -32 / %99  -1525 / en kotu  -91868 $, tutma %99   267 dk | 200 $ hesap: biten 68/69 + 42/43,  -6.65 /  -2.14 $/gun, medyan son     0 $ | 1000 $: biten 50 + 39,  -7.14 / -16.68 $/gun | 1-10 Ara 200 $ ->    0 $ (0 sepet, BITTI)
+supertrend   gun sonu kapat | sepet/gun 10.1, kazanan % 93.9, en buyuk acik zarar medyan  -39 / %99  -1214 / en kotu  -13482 $, tutma %99    15 dk | 200 $ hesap: biten 68/69 + 43/43,  -8.12 /  -9.09 $/gun, medyan son     0 $ | 1000 $: biten 53 + 41, -32.71 / -41.90 $/gun | 1-10 Ara 200 $ ->    0 $ (10 sepet, BITTI)
+supertrend hedefe kadar tut | sepet/gun  0.3, kazanan % 99.8, en buyuk acik zarar medyan  -30 / %99  -1487 / en kotu  -91868 $, tutma %99   260 dk | 200 $ hesap: biten 68/69 + 43/43,  -7.14 /  -9.09 $/gun, medyan son     0 $ | 1000 $: biten 54 + 41, -17.90 / -33.51 $/gun | 1-10 Ara 200 $ ->    0 $ (10 sepet, BITTI)
+  rastgele   gun sonu kapat | sepet/gun 10.1, kazanan % 93.9, en buyuk acik zarar medyan  -37 / %99  -1256 / en kotu  -12561 $, tutma %99    15 dk | 200 $ hesap: biten 69/69 + 43/43,  -9.09 /  -9.09 $/gun, medyan son     0 $ | 1000 $: biten 57 + 43, -37.90 / -45.45 $/gun | 1-10 Ara 200 $ ->    0 $ (0 sepet, BITTI)
+  rastgele hedefe kadar tut | sepet/gun  0.2, kazanan % 99.6, en buyuk acik zarar medyan  -34 / %99  -5506 / en kotu  -90605 $, tutma %99  1787 dk | 200 $ hesap: biten 67/69 + 43/43,  -5.27 /  -9.09 $/gun, medyan son     0 $ | 1000 $: biten 60 + 43, -27.66 / -45.45 $/gun | 1-10 Ara 200 $ ->    0 $ (0 sepet, BITTI)
+
+Hesabin bitmesine kadar gecen islem gunu (M1 uyum yonu; carry=1 hedefe kadar tut, carry=0 gun sonu kapat):
+carry=1 200 $: biten 112/112, bitene kadar islem gunu medyan 1, %25 1, %75 2; ilk gunde biten 81
+carry=1 1000 $: biten 94/112, bitene kadar islem gunu medyan 3, %25 1, %75 7; ilk gunde biten 26
+carry=0 200 $: biten 110/112, bitene kadar islem gunu medyan 1, %25 1, %75 2; ilk gunde biten 74
+carry=0 1000 $: biten 90/112, bitene kadar islem gunu medyan 6, %25 2, %75 10; ilk gunde biten 11

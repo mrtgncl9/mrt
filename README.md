@@ -206,6 +206,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 41 | `Experts/BTC_41_Altin_Sepet_Yon.mq5` | Istek uzerine ("yon konusunu gelistir, baya iyi yon bulsun"): surum 40 sepeti (0.03 lot x 10, toplam +20 $ kapat, gun -60 / +300 $) + YON MOTORU: her 1 dk mumda 8 gosterge (son 5 / 15 dk, 1 dk EMA, H1, H4, gunluk, VWAP, gun acilisi) panelde "Yon oyu AL x / SAT y" ve H1/H4/gunluk trend oklari; 13 yon yontemi secilebilir (oylama dahil), varsayilan son 5 dk (2022-24'te hala en iyisi), magic 20261380. Test: 15 yontem + oylama + LightGBM, hicbiri rastgele yonden iyi degil (sepet yarisi %67 / %57, rastgele %67 / %57, basabas %75; ML gormedigi 2025-26'da %49.8). Sonuc surum 40 ile ayni: -17.37 / -28.52 $/gun. Sadece demo |
 | 42 | `Experts/BTC_42_Altin_8_Birden.mq5` | Istek uzerine ("0.03 lot ayni anda 8 tane islem acmiyor"): surum 41 iskeleti, sepet bosken 8 x 0.03 lot AYNI ANDA acilir (reddedilen emir 60 sn icinde tamamlanir), 8 islemin toplam kari +20 $ olunca hepsi kapanir, yon gunun VWAP'i, gun -60 / +300 $, magic 20261390. Test: 45 ayarin 45'i 2022-24'te eksi; bu ayar gunde ~4 sepet, gunlerin %84-92'si -60 $, %8-14'u +300 $; -19.59 / -42.58 $/gun; 1-10 Aralik 2026 -337 $. Sadece demo |
 | 43 | `Experts/BTC_43_Altin_M1_Yon.mq5` | Istek uzerine ("M1'de calisiliyor, dakikalik analizle yurumeli"): surum 42 sepeti (8 x 0.03 lot ayni anda, toplam +20 $ kapat, gun -60 / +300 $) + SADECE M1 yon motoru: varsayilan son 5/15/30/60 dk hepsi ayni yondeyse o yon, degilse bekler; panelde 4 ok ve 8 M1 gosterge oyu; 16 M1 yontemi secilebilir, magic 20261400. Test: 18 M1 yontemi 2022-24'te 18'i eksi, yon yarisi %68.2-69.0 (rastgele %68.5); bu ayar -26.53 / -46.94 $/gun, 1-10 Aralik 2026 -664 $; surum 42 (VWAP) -19.59 / -42.58. Sadece demo |
+| 44 | `Experts/BTC_44_Altin_Stopsuz.mq5` | Istek uzerine ("stop koymadan ver surum"): surum 43 (8 x 0.03 lot ayni anda, toplam +20 $ kapat, M1 uyum yonu) ama islem stopu, sepet stopu ve gunluk zarar siniri YOK; gun sonunda acik sepet kapanmaz, gece / hafta sonu dahil +20 $ olana kadar tutulur, magic 20261410. Test: sepetlerin %99.5'i +20 $ ile kapaniyor ama kalan %0.5 hesabi bitiriyor; 200 $ hesap 112 pencerenin 112'sinde sifirlandi (medyan 1. gun), 1 000 $ 94/112. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2048,3 +2049,27 @@ simetrik +-1.5 $ yon dogrulugu %49.6-50.6, rastgele %49.9.
 - Surum 43 yillar: 2022 -32.99, 2023 -31.21, 2024 -15.97, 2025 -39.65, 2026 -54.91 $/gun; en kotu gun -327 $.
 - Spread %0.006'da -19.09 / -36.17 $. 200 $ -> 107/112 baslangicta kasa erir; 1 000 $ -> 59/112.
 - Surum 42 (gunun VWAP'i) -19.59 / -42.58 $, surum 36 +0.44 / +1.60 $. Sadece demo.
+
+## 44 - Altin Stopsuz (istek uzerine: "stop koymadan ver surum")
+
+`Experts/BTC_44_Altin_Stopsuz.mq5` — surum 43 aynen (sepet bosken 8 x 0.03 lot ayni anda, toplam +20 $ olunca hepsi
+kapanir, yon M1 uyum 5/15/30/60 dk, yeni sepet TR 08:00-23:45, HEDGE) ama hic stop yok: islem stopu 0, sepet stopu 0,
+gunluk zarar siniri 0. `InpCarryOpen` = true: gun sonunda acik sepet kapanmaz, gece ve hafta sonu dahil +20 $ olana kadar
+tutulur (o sirada yeni sepet yok). Sepet kontrolu gun bitmis olsa da her tikte calisir. Gunluk +300 $ hedefi aynen.
+
+### Test (`Tools/research/altin_stopsuz.py`, `altin_stopsuz.csv`, `altin_stopsuz.txt`)
+
+Bot her 22 islem gunluk pencerede (11 gunde bir, 112 pencere) yeni hesaba eklendi; varlik (bakiye + mum icindeki en kotu
+acik zarar) 0 olunca hesap biter (Exness stop out ~%0). 8 x 0.03 lot = 24 ons: fiyat ~8 $ ters giderse 200 $ biter.
+
+| yon, mod | sepet kazanan | 200 $ hesap sifirlanan | 1 000 $ sifirlanan | 1-10 Ara 200 $ |
+|---|---|---|---|---|
+| **M1 uyum, hedefe kadar tut (surum 44)** | %99.5 | 112/112 (medyan 1. gun) | 94/112 (medyan 3. gun) | 0 $ |
+| M1 uyum, gun sonu kapat | %94.2 | 110/112 (medyan 1. gun) | 90/112 (medyan 6. gun) | 0 $ |
+| son 15 dk, hedefe kadar tut | %99.7 | 109/112 | 93/112 | 0 $ |
+| oylama >= 6, hedefe kadar tut | %99.8 | 110/112 | 89/112 | 0 $ |
+| rastgele, hedefe kadar tut | %99.6 | 110/112 | 103/112 | 0 $ |
+
+- Sepetlerin %1'inde acik zarar -1 455 .. -5 506 $'i gecti; en kotu -92 029 $ (2024 sonunda acilan satis, altin yukselisinde hic donmedi).
+- 19 Mart 2026: gun sonu kapatmada tek sepet gun icinde -8 426 $ gordu (altin gun icinde -200 $).
+- Stopsuz hesap cogu zaman ilk gun sifirlaniyor. Surum 43 (gun -60 $) ve surum 36 (+0.44 / +1.60 $/gun) cok daha guvenli. Sadece demo.
