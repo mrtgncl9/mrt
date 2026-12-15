@@ -2289,3 +2289,10 @@ Test (`altin_piyasaya_gore.py` / `.txt` / `.csv`; 200 $, kilitte kar cekilir, 20
 
 - Surum 51'e gore zarar 2022-24'te ~4, 2025-26'da ~65 kat az; sakinde 8 islem, hareketlide 1-2 islem.
 - 5 dk geri donus / uyum4 / rastgele yonde piyasaya gore boy da eksi. 4 testteki 416 ayardan iki donemde de arti olan yok. Sadece demo.
+
+Bekleme (kullanici TR 11:34: "Bekliyoruz hala", panel `RSI 53 | 75 ustu SAT, 25 alti AL bekler`, 0 islem): surum 52 sadece RSI(14)
+75 ustu / 25 alti olunca sepet acar. `altin_rsi_esik.py` / `.txt`: gun icinde takilan bot ilk sinyali medyan 68 dk bekler (TR 11:00'de
+30 dk icinde %26, 1 saat %43, 2 saat %66, 3 saat %79); dakikalarin %13'unde o gun hic sinyal gelmez. Esik 70/30: medyan 27 dk ama
+-27.48 / -12.63 $/gun (75/25: -4.64 / -1.48); 65/35: 9 dk, -20.36 / -18.82; 60/40: 2 dk, -25.30 / -34.07. `altin_sinyal_bekleme.py` /
+`.txt`: RSI 3-21 periyot ve Bollinger geri donusunde de medyan bekleme 30 dk ve alti olan her sinyal 2022-24'te -17 .. -35 $/gun.
+Bekleme, surum 52'nin az kaybetme sebebi; daha hizli giris icin `InpRsiHigh` 70 / `InpRsiLow` 30 yapilabilir (daha cok zarar).
