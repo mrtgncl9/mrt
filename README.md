@@ -212,6 +212,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 47 | `Experts/BTC_47_Altin_Kasa_Devam.mq5` | Istek: "kar kilidi devreye girdi kapandi, bir daha kendi acilmiyor mu?": surum 46 + kilitten 1 dk sonra bot KENDI devam eder; kilitlenen kar KASAya girer, bir daha riske girmez; her tur en fazla 200 $ kaybedebilir, biterse bot durur (kasa korunur); islem sayisi turdaki riskli paraya gore, magic 20261440. Test: 200 ustu 31/112, 40'inda 200 $ gitti kasa kaldi, 41 sifir, ort son 131 $ (surum 46: 182 $). Sadece demo |
 | 48 | `Experts/BTC_48_Altin_RSI_Geri.mq5` | Istek: "gunluk en cok kazanmak icin ayarlari dene, yon konusunda gelistir": surum 47 (stopsuz, kar kilidi, kasa, kendi devam) + yeni varsayilan yon RSI ASIRI UC GERI DONUS (1 dk RSI14 75 ustu SAT, 25 alti AL; ayrica 5 dk sicrama / Bollinger / SMA240 geri donus), 100 $ / islem (200 $ = 2 islem), sepet +40 $, panelde RSI, magic 20261450. Test: 37 yon yontemi yarisinda sadece geri donus yontemleri rastgeleden iyi (RSI +1.2 / +1.5 puan, basabas yine yok); 2304 ayarin hicbiri iki donemde de arti degil; bu ayar -5.77 / -4.35 $/gun (surum 47 gibi -37.82 / -127.16), 1-10 Aralik 2026 -580 $. Sadece demo |
 | 49 | `Experts/BTC_49_Altin_Kademeli.mq5` | Kullanici surum 46'yi canli demoda calistirdi (14 Aralik: 14/14 sepet, +267.80 $; son SAT sepeti 3660.5'ten 7 islem birden acildi, altin 3669.6'ya cikti, ~-190 $, sonra karda kapandi) ve "islem girdi yere bak, bakiye yetmese hesap biterdi, cozum ne" dedi: surum 48 + KADEMELI GIRIS (sepet 1 islemle acilir, fiyat en kotu giristen her 6 $ ters gidince 1 islem eklenir, en fazla turdaki riskli para / 100 $), sepet +20 $, magic 20261460. Test: kademeli 6 $ hepsi birdenden 160 ayarin %91'inde iyi; bu ayar -3.21 / -2.14 $/gun, 22 gunde 200 $ giden 2.6 / 6.9 (surum 48: -5.77 / -4.35, 3.5 / 11.3), 1-10 Aralik 2026 +240 $. Iki donemde de arti degil. Sadece demo |
+| 50 | `Experts/BTC_50_Altin_Iki_Islem.mq5` | Istek: "son surum iyi hos ta tek islem aciyor": surum 49 + sepet 2 islemle AYNI ANDA acilir (InpFirstTrades 2; +20 $ icin ~3.3 $ yeterli), tur kari artinca ek islemler her 3 $ terste, magic 20261470. Test (252 ayar): ilk islem sayisi arttikca zarar artiyor (1: -4.08 / -11.46, 2: -6.73 / -14.22, hepsi: -17.78 / -43.40 $/gun ortalama); bu ayar -6.07 / -2.54 $/gun, 22 gunde 200 $ giden 3.2 / 7.7, gunde 7.7 islem, 1-10 Aralik 2026 -400 $ (surum 49: -3.21 / -2.14, 2.6 / 6.9, 4.9 islem, +240 $). Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2207,3 +2208,25 @@ Test (`Tools/research/altin_kademeli.py` / `.txt` / `.csv`; 160 ayar, 200 $, kil
 - Kademeli giris "hepsi birden"den 160 ayarin %72-97'sinde iyi (adim 10 $ %97, 6 $ %91). RSI'da adim 2-10 $ -2.4 .. -6.0 $/gun.
 - "Dipte satma" filtresi (uyum4 + RSI 30 / 70) cok az fark (-7.92 / -45.55 vs -8.06 / -52.43 $/gun). RSI yonu en iyi.
 - Iki donemde de arti ayar yok (0/160): zarar ve batma azaldi, ama ortalama hala hafif eksi. Sadece demo.
+
+## 50 - Altin Iki Islem (istek: son surum tek islem aciyor)
+
+Kullanici surum 49'u 15 Aralik 2026 sabahi calistirdi: TR 08:01'de 3704.6'dan 1 SAT (altin gece 3670'ten 3707'ye cikmisti, RSI 75 ustu),
+~30 dk sonra 3697.4'te +20 $ ile kapandi; sonra 3695.9'dan 1 AL acildi. "Iyi hos ta tek islem aciyor" dedi.
+
+`Experts/BTC_50_Altin_Iki_Islem.mq5` — surum 49 aynen + `InpFirstTrades` = 2 (sepet 2 islemle ayni anda acilir, +20 $ icin fiyatin
+~3.3 $ lehte gitmesi yeter), `InpAddStepUSD` = 3 (tur kari +100 $ olunca en fazla 3, +200 $'da 4 islem; ekler her 3 $ terste).
+Ayni ayar surum 49'da girdilerden de yapilabilir (InpFirstTrades = 2, InpAddStepUSD = 3).
+
+Test (`Tools/research/altin_kademeli_cok.py` / `.txt` / `.csv`; 252 ayar, RSI yonu, 200 $, kilitte kar cekilir):
+
+| sepet acilisi | $/gun (2022-24 / 2025-26) | 22 gunde 200 $ giden | gunde islem | 1-10 Ara 2026 |
+|---|---|---|---|---|
+| surum 49: 1 islem + 6 $'da ekle | -3.21 / -2.14 | 2.6 / 6.9 | 4.9 | +240 $ |
+| **surum 50: 2 islem + 3 $'da ekle** | **-6.07 / -2.54** | **3.2 / 7.7** | **7.7** | **-400 $** |
+| 2 islem + 4 $, en fazla 4 (50 $/islem), islem basi +10 $ | -6.54 / -7.32 | 5.8 / 11.9 | 13.3 | -945 $ |
+| surum 48: hepsi birden, +40 $ | -5.77 / -4.35 | 3.5 / 11.3 | 6.4 | -580 $ |
+
+- Ilk islem sayisi arttikca zarar ve batma artiyor (252 ayarin ortalamasi, $/gun): 1 islem -4.08 / -11.46, 2 islem -6.73 / -14.22,
+  3 islem -9.74 / -18.34, 4 islem -11.69 / -21.76, hepsi birden -17.78 / -43.40.
+- Iki donemde de arti ayar yok (0/252). Daha cok islem isteniyorsa en az zararli adim 2 islem. Sadece demo.
