@@ -217,6 +217,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 52 | `Experts/BTC_52_Altin_Piyasaya_Gore.mq5` | Istek: "ver daha iyi surum olarak": surum 51 + ISLEM SAYISI PIYASAYA GORE: sepet acilirken son 60 dk fiyat araligi olculur, islem = 40 / aralik $ (5 $ = 8, 10 $ = 4, 20 $ = 2, 40 $+ = 1), hepsi ayni anda; RSI yonu, +20 $, kar kilidi, kasa, kendi devam; magic 20261490. Test (panel spreadi 0.20 $): -4.64 / -1.48 $/gun (surum 51: -19.32 / -95.88), +20 $ medyan 11 dk, gunde ~23 islem, 22 gunde 200 $ 6.5 / 7.3 kez gidiyor (51: 10.6 / 23.1), 1-10 Aralik 2026 +200 $; test spreadinde -10.66 / -14.22. Sakin piyasa filtresi, her sepet kasaya ve spread testleri de burada. Iki donemde de arti degil. Sadece demo |
 | 53 | `Experts/BTC_53_Altin_Biraz_Hizli.mq5` | Istek (TR 11:34, surum 52 hala 0 islem): "biraz hizli olsun, bunu bu kadar mi bekleyecek": surum 52 + RSI esigi 72 / 28 (52: 75 / 25) ve islem = 30 / son 60 dk aralik $ (52: 40); magic 20261500. Test (panel spreadi 0.20 $): ilk sepet medyan 39 dk (52: 68), 1 saat icinde %60 (52: %40), -7.83 / +0.71 $/gun (52: -4.64 / -1.48), +20 $ medyan 17 dk, gunde ~19 islem, 1-10 Aralik 2026 +410 $; test spreadinde -14.72 / -3.07. Iki donemde de arti degil. Sadece demo |
 | 54 | `Experts/BTC_54_Altin_Kucuk_Emir.mq5` | Istek: "sinyal buldu diyelim, tek emir mi acacak? Bizim amac cok emir ama patlamamak": surum 53 + HER EMIR 0.01 LOT, en az `InpMinOrders` 3, en fazla 24 emir ayni anda (emir = 30 / son 60 dk aralik $; 10 $+ = 3, 5 $ = 6, 3 $ = 10); magic 20261510. Test: emir sayisi / lot ne olursa olsun her ~16 sepetten 1i 200 $i bitiriyor; bu ayar -1.71 / -1.10 $/gun (panel), -1.13 / -3.94 (test), 22 gunde 200 $ 1.8 / 6.1 kez (53: 6.5 / 8.0), +20 $ medyan 42 dk, 1-10 Aralik 2026 +350 $. Iki donemde de arti degil. Sadece demo |
+| 55 | `Experts/BTC_55_Altin_Bes_Emir.mq5` | Istek: "en dusuk 0.03 lot, gerekirse emir sayisi 5 olmali; maksat islem girdik mi uzun sure beklememek": surum 54 + her emir 0.03 lot, sinyalde HEP 5 emir ayni anda (0.15 lot), RSI 72/28; magic 20261520. Test: +20 $ medyan 4 dk (%55 5 dk icinde) ama her ~15 sepetten 1i 200 $i bitiriyor, gunde ~9 sepet: 22 gunde 200 $ 10.5 / 21.2 kez gidiyor; -14.69 / -39.01 $/gun (panel), -30.09 / -74.61 (test), 1-10 Aralik 2026 -55 $. Iki donemde de arti degil. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2346,3 +2347,25 @@ lota bagli degil (+20 hedef / 200 $ risk orani). Lot buyudukce sepet hizlaniyor:
 
 - Surum 54 test edilen ayarlarin en az kaybedeni ve en az patlayani, ama +20 $ daha yavas. `InpMinOrders` 5: 19 dk, daha cok patlama.
 - Iki donemde de arti ayar yok; 200 $ 22 gunde 2-6 kez gidiyor. Sadece demo.
+
+## 55 - Altin Bes Emir (istek: en dusuk 0.03 lot, 5 emir, girince uzun beklemesin)
+
+Kullanici (surum 54'ten sonra: 3 x 0.01 lot, +20 $ medyan 42 dk): "En dusuk 0.03 lot; gerekirse emir sayisi 5 olmali. Maksat islem
+girdik mi uzun sure beklememek."
+
+`Experts/BTC_55_Altin_Bes_Emir.mq5` — surum 54 aynen (RSI 72/28, stop yok, hepsi ayni anda, +20 $, kar kilidi, kasa, kendi devam) +
+`InpLot` 0.03, `InpMinOrders` = `InpMaxOpen` = 5, `InpRangeUSDPerTrade` 0: sinyalde hep 5 x 0.03 lot (0.15 lot), +20 $ icin ~1.5 $
+hareket. Piyasaya gore 5..8 icin `InpMaxOpen` 8 + `InpRangeUSDPerTrade` 40. Magic 20261520.
+
+Test (`Tools/research/altin_bes_emir.py` / `.txt` / `.csv`; 44 ayar; $/gun 2022-24 / 2025-26):
+
+| ayar | +20 $ medyan | 5 dk icinde | $/gun panel 0.20 $ | $/gun test %0.01 | 200 $ gitmesi / 22 gun | 1-10 Ara 2026 |
+|---|---|---|---|---|---|---|
+| **surum 55: 72/28, 5 x 0.03** | **4 dk** | **%55** | **-14.69 / -39.01** | **-30.09 / -74.61** | **10.5 / 21.2** | **-55 $** |
+| 75/25, 5 x 0.03 | 4 dk | %57 | -12.03 / -36.86 | -19.14 / -61.17 | 7.6 / 15.4 | -1 520 $ |
+| 72/28, 3 x 0.03 | 8 dk | %42 | -6.20 / -7.64 | -10.24 / -20.95 | 6.0 / 14.7 | -5 $ |
+| surum 54: 72/28, 3+ x 0.01 | 42 dk | %16 | -1.71 / -1.10 | -1.13 / -3.94 | 1.8 / 6.1 | +350 $ |
+| surum 51: 75/25, 8 x 0.03 | 2 dk | %70 | -19.32 / -95.88 | -33.56 / -138.64 | 10.6 / 23.1 | -1 040 $ |
+
+- Her ~15 sepetten 1'i +20 $'a varmadan 200 $'i bitiriyor (emir sayisindan bagimsiz). 5 x 0.03 ile gunde ~9 sepet: 2025-26 kosulunda
+  200 $ hemen her gun bir kez gidiyor. Hiz = risk. Iki donemde de arti ayar yok. Sadece demo.
