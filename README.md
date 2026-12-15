@@ -216,6 +216,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 51 | `Experts/BTC_51_Altin_Hizli_Sepet.mq5` | Istek: "amac bir mumda hemen 20 dolar kar toplamak, dakikalarca degil; her mum asagi dik inmez": surum 50 + sepet InpMaxOpen (8) x 0.03 lot AYNI ANDA acilir (HEPSI, paraya bakmadan), +20 $ icin ~1.2 $ hareket yeter; RSI yonu, kar kilidi, kasa, kendi devam; magic 20261480. Test: 8 islemde +20 $ medyan 2 dk, %67'si 5 dk icinde, %90.7 kazanan ama her ~11 sepette 200 $ gidiyor; -33.56 / -138.64 $/gun, 1-10 Aralik 2026 -1 775 $ (4 islem: 6 dk, -14.64 / -45.13; 2 islem: 16 dk, -7.22 / -3.65). Sadece demo |
 | 52 | `Experts/BTC_52_Altin_Piyasaya_Gore.mq5` | Istek: "ver daha iyi surum olarak": surum 51 + ISLEM SAYISI PIYASAYA GORE: sepet acilirken son 60 dk fiyat araligi olculur, islem = 40 / aralik $ (5 $ = 8, 10 $ = 4, 20 $ = 2, 40 $+ = 1), hepsi ayni anda; RSI yonu, +20 $, kar kilidi, kasa, kendi devam; magic 20261490. Test (panel spreadi 0.20 $): -4.64 / -1.48 $/gun (surum 51: -19.32 / -95.88), +20 $ medyan 11 dk, gunde ~23 islem, 22 gunde 200 $ 6.5 / 7.3 kez gidiyor (51: 10.6 / 23.1), 1-10 Aralik 2026 +200 $; test spreadinde -10.66 / -14.22. Sakin piyasa filtresi, her sepet kasaya ve spread testleri de burada. Iki donemde de arti degil. Sadece demo |
 | 53 | `Experts/BTC_53_Altin_Biraz_Hizli.mq5` | Istek (TR 11:34, surum 52 hala 0 islem): "biraz hizli olsun, bunu bu kadar mi bekleyecek": surum 52 + RSI esigi 72 / 28 (52: 75 / 25) ve islem = 30 / son 60 dk aralik $ (52: 40); magic 20261500. Test (panel spreadi 0.20 $): ilk sepet medyan 39 dk (52: 68), 1 saat icinde %60 (52: %40), -7.83 / +0.71 $/gun (52: -4.64 / -1.48), +20 $ medyan 17 dk, gunde ~19 islem, 1-10 Aralik 2026 +410 $; test spreadinde -14.72 / -3.07. Iki donemde de arti degil. Sadece demo |
+| 54 | `Experts/BTC_54_Altin_Kucuk_Emir.mq5` | Istek: "sinyal buldu diyelim, tek emir mi acacak? Bizim amac cok emir ama patlamamak": surum 53 + HER EMIR 0.01 LOT, en az `InpMinOrders` 3, en fazla 24 emir ayni anda (emir = 30 / son 60 dk aralik $; 10 $+ = 3, 5 $ = 6, 3 $ = 10); magic 20261510. Test: emir sayisi / lot ne olursa olsun her ~16 sepetten 1i 200 $i bitiriyor; bu ayar -1.71 / -1.10 $/gun (panel), -1.13 / -3.94 (test), 22 gunde 200 $ 1.8 / 6.1 kez (53: 6.5 / 8.0), +20 $ medyan 42 dk, 1-10 Aralik 2026 +350 $. Iki donemde de arti degil. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2320,3 +2321,28 @@ Test (`Tools/research/altin_biraz_hizli.py` / `.txt` / `.csv`; sabit esik 75..70
 | surum 53 | test %0.01 | 39 dk | %60 | -14.72 / -3.07 | 19 dk | 18 | +440 $ |
 
 - "Ilk W dk 75/25, sonra gevset" sabit esikten iyi degil. Yakin ayarlar arasi fark gurultulu (birkac $/gun). Iki donemde de arti ayar yok. Sadece demo.
+
+## 54 - Altin Kucuk Emir (istek: cok emir ama patlamamak)
+
+Kullanici: "Sinyal buldu diyelim, tek emir mi acacak? Bizim amac cok emir ama patlamamak." (Surum 53 1-10 Aralik 2026'da sepetlerin
+%81'ini 1 x 0.03 lot acardi.)
+
+Hesabi bitiren emir SAYISI degil TOPLAM LOT: 8 x 0.01 = 0.08 lot, 2.7 x 0.03 kadar risk. `altin_kucuk_emir.py` / `.txt` / `.csv`
+(36 ayar): stopsuz +20 $ sepetinde her ayarda her 12.5-17 sepetten 1'i +20 $'a varmadan 200 $'i bitiriyor; bu oran emir sayisina ve
+lota bagli degil (+20 hedef / 200 $ risk orani). Lot buyudukce sepet hizlaniyor: gunde daha cok sepet, daha cok patlama ve spread.
+
+`Experts/BTC_54_Altin_Kucuk_Emir.mq5` — surum 53 aynen (RSI 72/28, stop yok, hepsi ayni anda, +20 $, kar kilidi, kasa, kendi devam) +
+`InpLot` 0.01 (her emir), `InpMinOrders` 3, `InpMaxOpen` 24: emir = 30 / son 60 dk aralik $, en az 3. Aralik 10 $ ve ustu = 3 emir
+(0.03 lot, surum 53'un tek emri kadar risk), 6 $ = 5, 5 $ = 6, 3 $ = 10, 1.25 $ ve alti = 24. Tek emir hic yok. Magic 20261510.
+
+| ayar (RSI 72/28) | $/gun panel 0.20 $ | $/gun test %0.01 | 200 $ gitmesi / 22 gun | +20 $ medyan | emir / sepet (1-10 Ara) | 1-10 Ara 2026 |
+|---|---|---|---|---|---|---|
+| surum 53: 0.03 x (30 / aralik, 1..8) | -7.83 / +0.71 | -14.72 / -3.07 | 6.5 / 8.0 | 17 dk | 3.8 (1.3) | +410 $ |
+| **surum 54: 0.01 x (30 / aralik, 3..24)** | **-1.71 / -1.10** | **-1.13 / -3.94** | **1.8 / 6.1** | **42 dk** | **4.0 (3.0)** | **+350 $** |
+| 0.01 x (30 / aralik, 5..24) | -5.37 / +2.69 | -7.27 / -6.26 | 3.3 / 9.3 | 19 dk | 5.7 (5.0) | +820 $ |
+| 0.01 x (60 / aralik, 3..24) | -10.42 / +2.06 | -13.70 / -5.21 | 5.1 / 7.2 | 25 dk | 8.2 (3.5) | +425 $ |
+| 0.01 x hep 8 | -11.60 / -0.50 | -14.99 / -22.36 | 5.5 / 13.3 | 9 dk | 8 | +55 $ |
+| 0.01 x hep 12 | -11.94 / -25.32 | -19.21 / -42.50 | 8.3 / 18.4 | 6 dk | 12 | -140 $ |
+
+- Surum 54 test edilen ayarlarin en az kaybedeni ve en az patlayani, ama +20 $ daha yavas. `InpMinOrders` 5: 19 dk, daha cok patlama.
+- Iki donemde de arti ayar yok; 200 $ 22 gunde 2-6 kez gidiyor. Sadece demo.
