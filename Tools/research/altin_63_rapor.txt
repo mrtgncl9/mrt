@@ -99,3 +99,15 @@ kaldirac       risk_sonrasi   ay01   ay02   ay03   ay04   ay05   ay06   ay07   a
    1:200 ertesi gun kasadan 360.00 797.50 487.50 552.50 587.50 792.50 452.50 327.50 722.50 657.50 320.00   NaN
   1:2000              durur  71.09  71.09  71.09  71.09  71.09  71.09  71.09  71.09  71.09  71.09  71.09   NaN
   1:2000 ertesi gun kasadan   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   NaN
+
+EK: "GENE AYNI SONUC" (altin_63_yillik.py; her yil 1 Ocak'ta 200 $, yil sonu bakiye, rb = tur riski kac kez bitti)
+  Not: 1:2000'de %9 = 1:200'de %90 (ayni lot, AYNI sonuc). 1:200'de %9 = her zaman 5 x 0.01 (en kucuk lot).
+                       2022     2023     2024     2025     2026     (spread %0.0054)
+  5x0.01, durur          90      438       82      261      195     her yil 1 rb
+  5x0.01, ertesi gun      0      835        0        0     1378
+  1:200 %90, durur        0        0      158      240      360     her yil 1 rb
+  1:200 %90, ertesi gun   0        0        0        0      360
+  1:2000 %90, durur      71        0        0        0       71
+  1:2000 %90, ertesi gun  0        0        0        0        0
+  Her yilda, her lot ayarinda 200 $ tur riski en az bir kez biter; "durur" ayarinda bot o gunden sonra islem acmaz.
+  Ertesi gun devam 5 yilin 3-5'inde sifir. 2026'daki 1378 $ tek yil: 2022, 2024, 2025 ayni ayarla 0 $.
