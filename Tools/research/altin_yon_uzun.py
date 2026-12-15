@@ -114,12 +114,12 @@ if __name__ == '__main__':
                 tr['a4'][0] += al4.sum(); tr['a4'][1] += (w & al4).sum(); tr['t4'][0] += (~al4).sum(); tr['t4'][1] += (w & ~al4).sum()
                 tr['a24'][0] += al24.sum(); tr['a24'][1] += (w & al24).sum(); tr['t24'][0] += (~al24).sum(); tr['t24'][1] += (w & ~al24).sum()
             acc /= len(sigs)
-            ylist.append(dict(spread=sp, yon=name, yil=y, gun=len(dd), net=acc[0], gun_ort=acc[0] / len(dd), sepet=acc[1], kazanan=acc[2] / max(acc[1], 1),
+            ylist.append(dict(spread=('panel 0.20 $' if sp < 0.00006 else 'zor 0.37 $'), yon=name, yil=y, gun=len(dd), net=acc[0], gun_ort=acc[0] / len(dd), sepet=acc[1], kazanan=acc[2] / max(acc[1], 1),
                               batma=acc[3], kurtarma=acc[4]))
             tot['net'] += acc[0]; tot['gun'] += len(dd); tot['sep'] += acc[1]; tot['kaz'] += acc[2]; tot['batma'] += acc[3]; tot['kur'] += acc[4]
         yrows += ylist
         yd = pd.DataFrame(ylist)
-        rows.append(dict(spread=sp, yon=name, net=tot['net'], gun_ort=tot['net'] / tot['gun'], arti_yil=int((yd.net > 0).sum()), yil=len(years),
+        rows.append(dict(spread=('panel 0.20 $' if sp < 0.00006 else 'zor 0.37 $'), yon=name, net=tot['net'], gun_ort=tot['net'] / tot['gun'], arti_yil=int((yd.net > 0).sum()), yil=len(years),
                          sepet_gun=tot['sep'] / tot['gun'], kazanan=tot['kaz'] / max(tot['sep'], 1), batma=tot['batma'],
                          sepet_basi_batma=tot['sep'] / max(tot['batma'], 1),
                          trend4_ayni_batma=tr['a4'][1] / max(tr['a4'][0], 1), trend4_ters_batma=tr['t4'][1] / max(tr['t4'][0], 1),
@@ -171,7 +171,7 @@ if __name__ == '__main__':
                     fin.append(b); stp.append(st); g300.append((np.diff(db) >= 299.5).mean())
                 fin = np.array(fin); stp = np.array(stp); g300 = np.array(g300)
                 b, st, nb, db = run17(o, h, l, c, sig, T.win, T.dstart, A.D0[dv[0]], A.D1[dv[-1]], 5, sp, 300.0, 0.75, kf, 200.0, km, 200.0, False, 200.0)
-                r = dict(spread=sp, yon=nm, lot=lab)
+                r = dict(spread=('panel 0.20 $' if sp < 0.00006 else 'zor 0.37 $'), yon=nm, lot=lab)
                 for key, m in (('a', wa), ('b', ~wa)):
                     r[f'gun_{key}'] = (fin[m].mean() - 200) / 22; r[f'bitti_{key}'] = (fin[m] < 20).mean()
                     r[f'durdu_{key}'] = stp[m].mean(); r[f'gun300_{key}'] = g300[m].mean()

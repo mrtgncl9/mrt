@@ -224,6 +224,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 59 | `Experts/BTC_59_Altin_Gun_300.mq5` | Kullanici surum 58'i testte gordu: "niye 60 dolar kar olunca duruyor, 300 olunca duracakti", "gunluk 300 kazanmak en az": surum 58 aynen + gunluk hedef +300 $ (58: +60); magic 20261560. Test (altin_gunluk_300.py): +300 olan gun %0 / %0.3 (bir gunde 15 kayipsiz sepet gerekir), 200 $ giden gun %30 / %34 (58: %18 / %17), -14.97 / -14.17 $/gun (58: -7.04 / -2.20), 1-10 Aralik 2026 +575 $ (58: +315). Lot buyutmek +300 gununu %1-5'e cikarir ama 200 $ giden gun %62-72. Sadece demo |
 | 60 | `Experts/BTC_60_Altin_Bakiye_Lot.mq5` | Kullanici surum 58 Strategy Tester raporunu gonderdi (1-14 Ara 2026, gercek tik: +841.47 $, 9 gun; +344.76 $ tek Fed dakikasi sepetinden) ve "gunluk bunu 300 kazanacak ayar yapmaliyiz" dedi: surum 59 + LOT BAKIYEYE GORE (her 200 $ = 0.03 lot, en fazla 0.15; sepet hedefi, kurtarma, kilit ve tur riski de ayni kat); magic 20261570. Test (altin_gun_300_lot.py, 200 $ hesap, dis para yok): 1-10 Aralik +1502 $ (8 gunun 3'unde +300; surum 59 +575), ama 4 yilda 22 gunluk pencerelerin %64 / %53'unde hesap 20 $ altinda (59: %48 / %35), +300 gun %1.8 / %2.0. Ortalama gunde 300 yapan ayar yok. Sadece demo |
 | 61 | `Experts/BTC_61_Altin_Trend_Yonu.mq5` | Kullanici: "yon fark yiyor, uzun test yap gorursun". 5 yillik yon testi (altin_yon_uzun.py, 2022 - 10 Ara 2026, giris ani hep RSI 72/28, sadece yon degisir): trendi takip etmek (momentum, 4 / 24 saat trend yonu) rastgeleden kotu (-55 ile -65 $/gun), surum 58-60 -14.0 $/gun; RSI geri donusu SADECE son 2 saat trendinin yonunde (%0.1 ustu yukari = sadece AL, asagi = sadece SAT, yatayda yok) 5 yilin 5'inde arti: +2.2 $/gun, 200 $ kaybi 45 kez (58-60: 451). Surum 60 + bu filtre (`InpTrendDirMin` 120, `InpTrendDirPct` 0.10), 60 dk koruma kapali; magic 20261580. Bedeli gunde ~1 sepet; 1-10 Ara 2026 +140 $ (surum 60: +1502). Gun hedefi +300 aynen. Sadece demo |
+| 62 | `Experts/BTC_62_Altin_Dusuk_Spread.mq5` | Kullanici: "zarar ediyor, test devam et" (surum 61). altin_61_zarar.py: surum 61 5 yilda +2.1 $/gun ama 59 ayin 21'i eksi (Ekim -215, Kasim 2026 -172 $); 288 ayarlik taramada 2022-24'te iyi olan ayar 2025-26'da iyi degil (sira korelasyonu -0.18 / 0.23), ayarlar aynen kaldi. En buyuk etken spread: 0.20 $ +2.1, 0.37 $ -0.1, 0.55 $ -1.4, 0.74 $ -3.4 $/gun. Surum 61 + `InpMaxSpreadUSD` 0.30 (spread 0.30 $ ustundeyse yeni emir yok; etkisi sabit spreadli testte olculemiyor); magic 20261590. Gun hedefi +300 aynen. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2529,3 +2530,28 @@ Hesap testi (200 $ ile baslar, dis para yok, risk bitince durur; 22 islem gunluk
 
 - Yon cok fark ediyor: sadece trend yonundeki geri donus uzun vadede kaybi kesiyor. Bedeli: gunde ~1 sepet, bazen saatlerce bekler;
   Aralik'ta surum 60'tan cok daha az kar. Ortalama gunde 300 $ yapan ayar yine yok. Sadece demo.
+
+## 62 - Altin Dusuk Spread (istek: zarar ediyor, test devam et)
+
+Test (`Tools/research/altin_61_zarar.py` / `.txt` / `.csv` / `_ay.csv` / `_spread.csv`; surum 61 sepeti, Subat 2022 - 10 Aralik 2026,
+200 $ biterse yeniden 200 $):
+
+- Ay ay (panel spreadi): 59 ayin 21'i eksi (%36), en kotu ay -477.5 $, en fazla 2 ay ust uste eksi, ortalama +2.1 $/gun. 2026: Oca +470,
+  Sub +435, Mar +30, Nis +68, May -165, Haz +115, Tem +72, Agu +22, Eyl +385, Eki -215, Kas -172, Ara (1-10) +140.
+- 288 ayar (RSI 72/28 - 75/25, 2 / 4 saat trend, esik, sepet hedefi 20-60 $, kurtarma, 3 / 5 emir, risk 100 / 200 $) iki spreadde:
+  2022-24'te iyi olan ayar 2025-26'da iyi degil (sira korelasyonu -0.18 panel, 0.23 zor). Ayar degistirmek guvenilir degil.
+- Spread en buyuk etken:
+
+| spread | $/gun | 200 $ gitti (5 yil) | eksi ay |
+|---|---|---|---|
+| yok | +4.03 | 38 | %36 |
+| 0.11 $ | +2.92 | 42 | %34 |
+| **0.20 $ (panel)** | **+2.06** | **45** | **%36** |
+| 0.37 $ (zor test) | -0.05 | 54 | %46 |
+| 0.55 $ | -1.39 | 60 | %53 |
+| 0.74 $ | -3.40 | 70 | %56 |
+
+`Experts/BTC_62_Altin_Dusuk_Spread.mq5` — surum 61 aynen + `InpMaxSpreadUSD` 0.30: alis-satis farki 0.30 $ ustundeyse yeni emir yok,
+spread dusunce ayni sinyalle girer. Panel "Spread / limit" `0.20 $ / 0.30 $`, durum `Spread 0.45 $ > 0.30 $, bekleniyor`. Test sabit
+spreadle yapildigi icin sinirin etkisi olculemiyor. Panel hep 0.30 $ ustu gosteriyorsa 0.40 yapin (0 = surum 61). Gun hedefi +300
+aynen. Magic 20261590. Sadece demo.
