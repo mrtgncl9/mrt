@@ -1,0 +1,27 @@
+GUNDE 300 ICIN LOT (altin_gun_300_lot.py): kullanicinin surum 58 Strategy Tester raporu (1-14 Ara 2026, gercek tik, 1:200, 200 $, gun
+hedefi 500): +841.47 $, 9 islem gunu, 50 sepet (42 kazanan, 8 kaybeden: -123.57 -79.72 -50.49 -48.70 -30.25 -25.04 -7.80 -1.73), gunler
++122 +58 +139 +29 +21 +52 +390 -97 +128. +344.76 $ tek sepetten (9 Ara 19:00 sunucu, Fed karari dakikasi: SAT sepeti, fiyat 1 dk'da 25 $
+dustu); o olmadan ~+55 $ / gun. Hesap testi: 200 $ ile baslar, dis para yok, risk bitince bot durur; sepet surum 58 (5 emir ayni anda,
+RSI 72/28, trend koruma), gun +300 (ilk iki satir ayni: gun +500'e hic ulasilmadi). Lot k katinda hedef / kurtarma / kilit / risk de k kati.
+Payi: 2022-24 / 2025-26, 22 islem gunluk 112 pencere; panel spreadi. 1-10 Ara 2026 gun gun (8 gun; bu veride 11 Ara yok).
+
+                                                          ayar 22 gun sonu medyan $ < 20 $ biten risk biten pencere    +300 gun         $/gun  Ara son $                            Ara gunler
+                            surum 59: 0.03 lot (k 1), gun +300              75 / 98    %48 / %35        %100 / %100 %0.0 / %0.1 -3.41 / -0.94      775.0      +160 +40 +92 +60 +75 +80 +55 +12
+                            k 1, gun +500 (kullanicinin testi)              75 / 98    %48 / %35        %100 / %100 %0.0 / %0.1 -3.41 / -0.94      775.0      +160 +40 +92 +60 +75 +80 +55 +12
+                                 0.06 lot (k 2), tur riski 400                0 / 0    %78 / %63        %100 / %100 %0.3 / %1.1 -5.16 / -1.04     1350.0 +320 +80 +185 +120 +150 +160 +110 +25
+                              0.10 lot (k 3.33), tur riski 667                0 / 0    %87 / %74        %100 / %100 %2.4 / %3.1 -5.36 / -3.41        0.0             -200 +0 +0 +0 +0 +0 +0 +0
+                              0.10 lot (k 3.33), tur riski 200                0 / 0    %77 / %65        %100 / %100 %1.9 / %2.2 -3.30 / -1.83        0.0             -200 +0 +0 +0 +0 +0 +0 +0
+                                0.15 lot (k 5), tur riski 1000                0 / 0    %86 / %84        %100 / %100 %5.5 / %4.4 -2.61 / -6.17        0.0             -200 +0 +0 +0 +0 +0 +0 +0
+  BAKIYEYE GORE: her 200 $ = 0.03, en fazla 0.15, risk 200 x k                0 / 0    %64 / %53        %100 / %100 %1.8 / %2.0 -4.01 / -4.44     1702.0  +160 +50 +320 +40 +300 +300 +265 +68
+  BAKIYEYE GORE: her 200 $ = 0.03, en fazla 0.15, risk 100 x k            100 / 133      %0 / %0        %100 / %100 %0.3 / %1.8  -2.44 / 2.04      270.0            +160 -90 +0 +0 +0 +0 +0 +0
+BAKIYEYE GORE: her 200 $ = 0.03, en fazla 0.15, risk sabit 200              75 / 98    %48 / %35        %100 / %100 %0.6 / %0.9 -3.05 / -0.84      270.0            +160 -90 +0 +0 +0 +0 +0 +0
+  BAKIYEYE GORE: her 200 $ = 0.03, en fazla 0.30, risk 200 x k                0 / 0    %68 / %58        %100 / %100 %1.9 / %2.1 -6.94 / -4.40     1570.0 +160 +50 +320 +40 +300 +320 +330 -150
+  BAKIYEYE GORE: her 300 $ = 0.03, en fazla 0.15, risk 200 x k              75 / 98    %48 / %35        %100 / %100 %0.0 / %1.3 -4.40 / -0.91      831.0    +160 +40 +92 +60 +95 +160 +120 -96
+  BAKIYEYE GORE: her 400 $ = 0.03, en fazla 0.15, risk 200 x k              75 / 98    %48 / %35        %100 / %100 %0.0 / %0.1 -3.41 / -1.34      775.0      +160 +40 +92 +60 +75 +80 +55 +12
+
+OZET:
+- 0.03 lotla (surum 58-59) Aralik'ta gunde ~70-95 $; gunde 300 icin lot 3-5 kat olmali.
+- Sabit buyuk lot (0.10 / 0.15) 1 Aralik'ta ilk ters sepette turun riskini bitiriyor; 4 yilda hesaplarin %74-87'si 20 $ altinda.
+- BAKIYEYE GORE (her 200 $ = 0.03, en fazla 0.15, risk 200 x k) Aralik'ta +1502 $ (8 gunun 3'unde +300) ama 4 yilda pencerelerin
+  %64 / %53'unde hesap 20 $ altinda bitiyor; +300 gun %1.8 / %2.0. Riski yarim (100 x k) tutunca hesap bitmiyor ama Aralik 2. gun duruyor.
+- Hicbir ayarda 22 gunluk pencere gunde ortalama 300 $ yapmiyor (0/112). Her pencerede risk en az bir kez bitiyor. Sadece demo.

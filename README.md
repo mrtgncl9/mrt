@@ -222,6 +222,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 57 | `Experts/BTC_57_Altin_Yeni_Tur.mq5` | Kullanici surum 56'yi Strategy Tester'da 1-14 Ara 2026 denedi: "RISK BITTI, kasa +370.20 $ korundu", bakiye 355.17 $, "yeni gunde islem acmiyor": surum 56 aynen + risk bitince hesaba en az 50 $ YATIRILINCA (hesap gecmisindeki yatirim kaydi) yeni tur kendi baslar, riske sadece yatan para girer, eski bakiye korunur; istege bagli `InpRestartNewDay` (varsayilan kapali) ertesi gun kasadan 200 $ ile devam; magic 20261540. Test (200 $ hesap, dis para yok, 22 gun): risk bitince dur = medyan 117 / 46 $; ertesi gun kasadan devam = hesaplarin %93 / %95'i 20 $ altinda biter. Kasayi koruyan durmak. Sadece demo |
 | 58 | `Experts/BTC_58_Altin_Koruma.mq5` | Istek: "bot zarar etmeye basladi, guzel cozum bul": surum 57 + TREND KORUMA (son 60 dk fiyat %0.25'ten fazla yukari = SAT yok, asagi = AL yok) + GUNLUK HEDEF +60 $ (sonra o gun yeni sepet yok; 57: 300) + KURTARMA (sepet -150 $ gorurse hedef -50 $) + en gec 15 dk zorla giris KAPALI; magic 20261550. Test (altin_zarar_cozum.py, 360 ayar): -7.04 / -2.20 $/gun (panel; 56: -16.51 / -72.74), 200 $ gitmesi 4.3 / 4.3 kez / 22 gun (56: 14.7 / 28.4), 1-10 Aralik 2026 +315 $; bedeli: ilk sepet medyan 60 dk, gunde ~3 sepet. Iki donemde de arti degil. Sadece demo |
 | 59 | `Experts/BTC_59_Altin_Gun_300.mq5` | Kullanici surum 58'i testte gordu: "niye 60 dolar kar olunca duruyor, 300 olunca duracakti", "gunluk 300 kazanmak en az": surum 58 aynen + gunluk hedef +300 $ (58: +60); magic 20261560. Test (altin_gunluk_300.py): +300 olan gun %0 / %0.3 (bir gunde 15 kayipsiz sepet gerekir), 200 $ giden gun %30 / %34 (58: %18 / %17), -14.97 / -14.17 $/gun (58: -7.04 / -2.20), 1-10 Aralik 2026 +575 $ (58: +315). Lot buyutmek +300 gununu %1-5'e cikarir ama 200 $ giden gun %62-72. Sadece demo |
+| 60 | `Experts/BTC_60_Altin_Bakiye_Lot.mq5` | Kullanici surum 58 Strategy Tester raporunu gonderdi (1-14 Ara 2026, gercek tik: +841.47 $, 9 gun; +344.76 $ tek Fed dakikasi sepetinden) ve "gunluk bunu 300 kazanacak ayar yapmaliyiz" dedi: surum 59 + LOT BAKIYEYE GORE (her 200 $ = 0.03 lot, en fazla 0.15; sepet hedefi, kurtarma, kilit ve tur riski de ayni kat); magic 20261570. Test (altin_gun_300_lot.py, 200 $ hesap, dis para yok): 1-10 Aralik +1502 $ (8 gunun 3'unde +300; surum 59 +575), ama 4 yilda 22 gunluk pencerelerin %64 / %53'unde hesap 20 $ altinda (59: %48 / %35), +300 gun %1.8 / %2.0. Ortalama gunde 300 yapan ayar yok. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2467,3 +2468,26 @@ Test (`Tools/research/altin_gunluk_300.py` / `.txt` / `.csv`; her gunun kapanan 
 
 - +300 $ = bir gunde 15 kayipsiz +20 $ sepet; 200 $ riskle neredeyse hic olmuyor (1-10 Aralik'ta hicbir ayarda 0/8 gun). Lot buyutmek
   +300 gununu biraz artiriyor ama gunlerin %60-70'inde 200 $ gidiyor. Hicbir ayar ortalamada arti degil. Sadece demo.
+
+## 60 - Altin Bakiye Lot (istek: gunluk bunu 300 kazanacak ayar)
+
+Kullanici surum 58'in Strategy Tester raporunu gonderdi (`XAUUSDm` M1, 1-14 Ara 2026, gercek tik, 1:200, 200 $, gun hedefi 500):
++841.47 $, 9 islem gunu, 50 sepet (42 kazanan); gunler +122 +58 +139 +29 +21 +52 +390 -97 +128. +344.76 $ tek sepetten: 9 Ara 19:00
+sunucu (Fed karari dakikasi) acilan SAT sepeti fiyat 1 dk'da 25 $ dusunce. O olmadan gunde ~+55 $; 0.03 lotla 300 icin 3-6 kat lot gerekir.
+
+`Experts/BTC_60_Altin_Bakiye_Lot.mq5` — surum 59 aynen (gun +300) + `InpLotPerBalanceUSD` 200 / `InpMaxLot` 0.15: her 200 $ bakiye icin
+emir basi 0.03 lot (200 $ = 0.03, 400 $ = 0.06, 1000 $+ = 0.15). Lot k katina cikinca sepet hedefi (+20 $ x k), kurtarma, kar kilidi ve
+turun riski (200 $ x k) de k kati: kasa korumasi zayiflar. Panel "Toplam lot" satiri `0.00 lot | sonraki 0.09`. Strategy Tester'da kaldirac
+1:2000 olmali (1:200'de buyuk lota teminat yetmez). `InpLotPerBalanceUSD` 0 = surum 59. Magic 20261570.
+
+Test (`Tools/research/altin_gun_300_lot.py` / `.txt` / `.csv`; hesap 200 $ ile baslar, dis para yok, risk bitince bot durur; 2022-24 / 2025-26):
+
+| ayar | 1-10 Ara 2026 gunler | Ara toplam | 22 gun sonu < 20 $ | +300 olan gun | $/gun |
+|---|---|---|---|---|---|
+| surum 59 (hep 0.03) | +160 +40 +92 +60 +75 +80 +55 +12 | +575 $ | %48 / %35 | %0 / %0.1 | -3.41 / -0.94 |
+| hep 0.06, risk 400 | +320 +80 +185 +120 +150 +160 +110 +25 | +1150 $ | %78 / %63 | %0.3 / %1.1 | -5.16 / -1.04 |
+| hep 0.10, risk 667 | -200 (risk bitti, durdu) | -200 $ | %87 / %74 | %2.4 / %3.1 | -5.36 / -3.41 |
+| **surum 60 (bakiyeye gore, en fazla 0.15)** | **+160 +50 +320 +40 +300 +300 +265 +68** | **+1502 $** | **%64 / %53** | **%1.8 / %2.0** | **-4.01 / -4.44** |
+
+- Aralik'ta bakiye buyudukce gunde ~300'e cikiyor; 4 yillik testte her 22 gunluk pencerede risk en az bir kez bitiyor ve hesaplarin
+  yarisindan fazlasi 20 $ altinda kaliyor. Ortalama gunde 300 $ yapan ayar yok (0/112 pencere). Sadece demo.
