@@ -1,0 +1,42 @@
+EMIR SAYISI VE HIZ (altin_emir_sayisi_hiz.py), 15 Aralik 2026. Fikir: "Emir sayisini cogaltsak, rastgele de olsa o 2 dk mumda kar
+hedefi dusuk oldugu icin hizli kar almis oluruz."
+YON YARISI: N x 0.03 sepet (3N ons, stop yok): fiyat ONCE +20 $ (spread dahil) mi, ONCE -200 $ mi? Subat 2022 - 10 Aralik 2026,
+panel spreadi (bugun 3700 $'da 0.20 $ / ons). Basa bas: %90.9.
+
+Bugunku fiyatla (3700 $, spread 0.20 $):
+ emir  lot   spread/sepet  +20 icin fiyat  -200 icin fiyat | RASTGELE: kazanma  kazanan dk  kaybeden dk  kayip her  sepet basi
+   2   0.06      1.2 $          3.53 $         33.1 $      |            %89.9      71          970          9.9 sepette   -2.30 $
+   5   0.15      3.0 $          1.53 $         13.1 $      |            %89.7      14          154          9.7           -2.76 $
+  10   0.30      6.0 $          0.87 $          6.5 $      |            %88.0       5           37          8.4           -6.34 $
+  20   0.60     12.0 $          0.53 $          3.1 $      |            %84.8       2            9          6.6          -13.38 $
+  30   0.90     18.0 $          0.42 $          2.0 $      |            %81.1       1            4          5.3          -21.56 $
+Surum 61-62 yonuyle: 2 emir +2.28 $, 5 emir +1.16 $, 8 emir -1.39 $, 10 emir -6.98 $, 20 emir -14.80 $, 30 emir -25.34 $ sepet basi.
+
+- Haklisiniz: 20-30 emirle +20 $ 1-2 dakikada geliyor. Ama ayni lot -200 $'a da 3 $ / 2 $ ters hareketle gidiyor (4-9 dk);
+  emir arttikca hedef ve kayip birlikte yaklasiyor, oran ayni kaliyor ama spread buyuyor (30 emirde 18 $: hedefin neredeyse tamami).
+  Sonuc: emir arttikca daha SIK kayip (her 5-7 sepette bir -200 $) ve daha cok zarar.
+- Gunde 30 sepet x 20 emir: ~4.5 sepet -200 $, ~25.5 sepet +20 $: gunde ~-400 $.
+- Eski test ayni: surum 51 (8 emir ayni anda, +20 medyan 2 dk): -33.56 / -138.64 $/gun (altin_hizli_sepet.py).
+- Strategy Tester 1:200 kaldiracta 0.03 lot emir basina ~55 $ teminat ister (3700 $): 200 $ ile ancak 3 emir acilir. Hesap 1:2000.
+
+TAM CIKTI (spread_sepet / hedef_hareket / kayip_hareket sutunlari 5 yilin medyan fiyati 2388 $ ile):
+medyan fiyat 2388.2
+             yon  emir  lot  sepet  kazanma  sepet_basi  spread_sepet  hedef_hareket  kayip_hareket  basabas  kazanan_dk  kaybeden_dk  kayip_her_kac_sepet
+    rastgele yon     1 0.03  78843    0.895      -3.193         0.387          6.796         66.538    0.909       238.0       3788.0                9.485
+    rastgele yon     2 0.06  78848    0.899      -2.299         0.774          3.462         33.204    0.909        71.0        970.0                9.866
+    rastgele yon     3 0.09  78848    0.899      -2.260         1.161          2.351         22.093    0.909        34.0        402.0                9.883
+    rastgele yon     5 0.15  78848    0.897      -2.762         1.934          1.462         13.204    0.909        14.0        154.0                9.665
+    rastgele yon     8 0.24  78848    0.886      -5.075         3.095          0.962          8.204    0.909         6.0         59.0                8.774
+    rastgele yon    10 0.30  78848    0.880      -6.339         3.869          0.796          6.538    0.909         5.0         37.0                8.353
+    rastgele yon    15 0.45  78848    0.865      -9.796         5.803          0.573          4.315    0.909         3.0         16.0                7.383
+    rastgele yon    20 0.60  78848    0.848     -13.379         7.738          0.462          3.204    0.909         2.0          9.0                6.591
+    rastgele yon    30 0.90  78848    0.811     -21.557        11.607          0.351          2.093    0.909         1.0          4.0                5.294
+surum 61-62 yonu     1 0.03   1378    0.906      -0.755         0.387          6.796         66.538    0.909       172.0       3999.0               10.600
+surum 61-62 yonu     2 0.06   1378    0.919       2.279         0.774          3.462         33.204    0.909        49.0       1136.0               12.414
+surum 61-62 yonu     3 0.09   1378    0.917       1.640         1.161          2.351         22.093    0.909        20.0        437.0               11.983
+surum 61-62 yonu     5 0.15   1378    0.914       1.161         1.934          1.462         13.204    0.909         8.0        149.5               11.678
+surum 61-62 yonu     8 0.24   1378    0.903      -1.393         3.095          0.962          8.204    0.909         3.0         63.0               10.284
+surum 61-62 yonu    10 0.30   1378    0.877      -6.981         3.869          0.796          6.538    0.909         3.0         27.0                8.154
+surum 61-62 yonu    15 0.45   1378    0.860     -10.813         5.803          0.573          4.315    0.909         2.0          9.0                7.140
+surum 61-62 yonu    20 0.60   1378    0.842     -14.804         7.738          0.462          3.204    0.909         1.0          4.0                6.321
+surum 61-62 yonu    30 0.90   1378    0.794     -25.341        11.607          0.351          2.093    0.909         1.0          2.0                4.852
