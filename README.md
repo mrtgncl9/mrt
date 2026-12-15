@@ -225,6 +225,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 60 | `Experts/BTC_60_Altin_Bakiye_Lot.mq5` | Kullanici surum 58 Strategy Tester raporunu gonderdi (1-14 Ara 2026, gercek tik: +841.47 $, 9 gun; +344.76 $ tek Fed dakikasi sepetinden) ve "gunluk bunu 300 kazanacak ayar yapmaliyiz" dedi: surum 59 + LOT BAKIYEYE GORE (her 200 $ = 0.03 lot, en fazla 0.15; sepet hedefi, kurtarma, kilit ve tur riski de ayni kat); magic 20261570. Test (altin_gun_300_lot.py, 200 $ hesap, dis para yok): 1-10 Aralik +1502 $ (8 gunun 3'unde +300; surum 59 +575), ama 4 yilda 22 gunluk pencerelerin %64 / %53'unde hesap 20 $ altinda (59: %48 / %35), +300 gun %1.8 / %2.0. Ortalama gunde 300 yapan ayar yok. Sadece demo |
 | 61 | `Experts/BTC_61_Altin_Trend_Yonu.mq5` | Kullanici: "yon fark yiyor, uzun test yap gorursun". 5 yillik yon testi (altin_yon_uzun.py, 2022 - 10 Ara 2026, giris ani hep RSI 72/28, sadece yon degisir): trendi takip etmek (momentum, 4 / 24 saat trend yonu) rastgeleden kotu (-55 ile -65 $/gun), surum 58-60 -14.0 $/gun; RSI geri donusu SADECE son 2 saat trendinin yonunde (%0.1 ustu yukari = sadece AL, asagi = sadece SAT, yatayda yok) 5 yilin 5'inde arti: +2.2 $/gun, 200 $ kaybi 45 kez (58-60: 451). Surum 60 + bu filtre (`InpTrendDirMin` 120, `InpTrendDirPct` 0.10), 60 dk koruma kapali; magic 20261580. Bedeli gunde ~1 sepet; 1-10 Ara 2026 +140 $ (surum 60: +1502). Gun hedefi +300 aynen. Sadece demo |
 | 62 | `Experts/BTC_62_Altin_Dusuk_Spread.mq5` | Kullanici: "zarar ediyor, test devam et" (surum 61). altin_61_zarar.py: surum 61 5 yilda +2.1 $/gun ama 59 ayin 21'i eksi (Ekim -215, Kasim 2026 -172 $); 288 ayarlik taramada 2022-24'te iyi olan ayar 2025-26'da iyi degil (sira korelasyonu -0.18 / 0.23), ayarlar aynen kaldi. En buyuk etken spread: 0.20 $ +2.1, 0.37 $ -0.1, 0.55 $ -1.4, 0.74 $ -3.4 $/gun. Surum 61 + `InpMaxSpreadUSD` 0.30 (spread 0.30 $ ustundeyse yeni emir yok; etkisi sabit spreadli testte olculemiyor); magic 20261590. Gun hedefi +300 aynen. Sadece demo |
+| 63 | `Experts/BTC_63_Altin_En_Yuksek_Lot.mq5` | Kullanici: "dosya ver, lotu en yuksege cek, dene". Surum 62 + `InpMaxLotByMargin`: her sepette bos teminatin %90'i 5 emre bolunur (200 $, 1:2000: 5 x 0.19 = 0.95 lot). Sepet +20 $, kurtarma, kilit, tur riski 200 $, gun +300 degismedi. altin_en_yuksek_lot.py (200 $, 22 islem gunu): EN YUKSEK -8.0 / -8.6 $/gun, pencerelerin %72 / %86'si 20 $ altinda biter (ortanca 5. / 3. gun); surum 62 (0.15 lot) +0.95 / +2.68. 1 Ara 2026: 5 hizli +20 $, sonra -200 $, bot 71 $'da durdu. Hicbir lotta gunde +300 yok. Testerda 1:2000 secin. Magic 20261600. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2555,3 +2556,29 @@ Test (`Tools/research/altin_61_zarar.py` / `.txt` / `.csv` / `_ay.csv` / `_sprea
 spread dusunce ayni sinyalle girer. Panel "Spread / limit" `0.20 $ / 0.30 $`, durum `Spread 0.45 $ > 0.30 $, bekleniyor`. Test sabit
 spreadle yapildigi icin sinirin etkisi olculemiyor. Panel hep 0.30 $ ustu gosteriyorsa 0.40 yapin (0 = surum 61). Gun hedefi +300
 aynen. Magic 20261590. Sadece demo.
+
+## 63 - Altin En Yuksek Lot (istek: dosya ver, lotu en yuksege cek, dene)
+
+Test (`Tools/research/altin_en_yuksek_lot.py` / `.txt` / `.csv`): 200 $ ile baslar, dis para yok, 200 $ tur riski biterse bot durur;
+22 islem gunluk pencereler (Subat 2022 - Kasim 2026; 2022-24 / 2025-26), panel spreadi 0.20 $, sepet +20 $, kurtarma -150 -> -50,
+kilit 100 $ / %75, gun +300. 1 dk mum icinde fiyat once ters ucu, sonra lehte ucu gezer.
+
+| lot (5 emir toplam) | $/gun | 22 gun sonu < 20 $ | ortanca bitis gunu | 1-10 Ara 2026 |
+|---|---|---|---|---|
+| **0.15 (surum 62)** | **+0.95 / +2.68** | **%33 / %28** | - | **200 -> 340** |
+| 0.30 | -2.36 / -3.11 | %42 / %40 | - | 200 -> 165 |
+| 0.50 | -3.92 / -5.33 | %49 / %51 | - / 13. gun | 200 -> 158 |
+| 1.00 | -5.43 / -8.67 | %59 / %91 | 8. / 3. gun | 200 -> 75 |
+| EN YUKSEK (surum 63) | -7.97 / -8.64 | %72 / %86 | 5. / 3. gun | 200 -> 71 (1. gun) |
+
+- Surum 58 yonuyle de ayni: EN YUKSEK %72 / %65 biter, ortanca 1. gun; 1 Aralik -200 $.
+- Hicbir lotta gunde +300 $ olan gun yok.
+- 1 Aralik 2026 EN YUKSEK: 5 sepet ayni dakikalarda +20 $ (0.95 -> 1.35 lot, sepet basina spread 19-27 $), sonra 1.45 lot SATIS:
+  spread yuzunden kilit hemen -29 $ ile kapatti, sonra 1.3 lot SATIS -200 $: bakiye 71 $, bot durdu.
+- Neden: 1 lotta +20 $ hedef sadece 0.20 $ fiyat hareketi, spread ile ayni boyda. Kazanc hizlanir ama her ters sepet 200 $ goturur.
+
+`Experts/BTC_63_Altin_En_Yuksek_Lot.mq5` — surum 62 aynen + `InpMaxLotByMargin` (true), `InpMarginUsePct` 90, `InpMarginMaxLot` 50:
+sepet acilirken emir basi lot = bos teminat x %90 / (1 lot teminati x emir sayisi). Panel "Toplam lot" satiri `0.00 lot | sonraki 5 x 0.19`,
+durum `5/5 ALIS acildi (RSI 27), 0.19 lot, hedef +20 $`. Sepet hedefi, kurtarma, kilit, tur riski ve gun +300 lotla buyumez.
+`InpMaxLotByMargin` false = surum 62. Strategy Tester'da kaldirac 1:2000 secin (1:200'de 200 $ ile 5 x 0.01). Broker stop out tur
+riskinden once kapatabilir. Magic 20261600. Sadece demo.
