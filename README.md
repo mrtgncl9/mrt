@@ -213,6 +213,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 48 | `Experts/BTC_48_Altin_RSI_Geri.mq5` | Istek: "gunluk en cok kazanmak icin ayarlari dene, yon konusunda gelistir": surum 47 (stopsuz, kar kilidi, kasa, kendi devam) + yeni varsayilan yon RSI ASIRI UC GERI DONUS (1 dk RSI14 75 ustu SAT, 25 alti AL; ayrica 5 dk sicrama / Bollinger / SMA240 geri donus), 100 $ / islem (200 $ = 2 islem), sepet +40 $, panelde RSI, magic 20261450. Test: 37 yon yontemi yarisinda sadece geri donus yontemleri rastgeleden iyi (RSI +1.2 / +1.5 puan, basabas yine yok); 2304 ayarin hicbiri iki donemde de arti degil; bu ayar -5.77 / -4.35 $/gun (surum 47 gibi -37.82 / -127.16), 1-10 Aralik 2026 -580 $. Sadece demo |
 | 49 | `Experts/BTC_49_Altin_Kademeli.mq5` | Kullanici surum 46'yi canli demoda calistirdi (14 Aralik: 14/14 sepet, +267.80 $; son SAT sepeti 3660.5'ten 7 islem birden acildi, altin 3669.6'ya cikti, ~-190 $, sonra karda kapandi) ve "islem girdi yere bak, bakiye yetmese hesap biterdi, cozum ne" dedi: surum 48 + KADEMELI GIRIS (sepet 1 islemle acilir, fiyat en kotu giristen her 6 $ ters gidince 1 islem eklenir, en fazla turdaki riskli para / 100 $), sepet +20 $, magic 20261460. Test: kademeli 6 $ hepsi birdenden 160 ayarin %91'inde iyi; bu ayar -3.21 / -2.14 $/gun, 22 gunde 200 $ giden 2.6 / 6.9 (surum 48: -5.77 / -4.35, 3.5 / 11.3), 1-10 Aralik 2026 +240 $. Iki donemde de arti degil. Sadece demo |
 | 50 | `Experts/BTC_50_Altin_Iki_Islem.mq5` | Istek: "son surum iyi hos ta tek islem aciyor": surum 49 + sepet 2 islemle AYNI ANDA acilir (InpFirstTrades 2; +20 $ icin ~3.3 $ yeterli), tur kari artinca ek islemler her 3 $ terste, magic 20261470. Test (252 ayar): ilk islem sayisi arttikca zarar artiyor (1: -4.08 / -11.46, 2: -6.73 / -14.22, hepsi: -17.78 / -43.40 $/gun ortalama); bu ayar -6.07 / -2.54 $/gun, 22 gunde 200 $ giden 3.2 / 7.7, gunde 7.7 islem, 1-10 Aralik 2026 -400 $ (surum 49: -3.21 / -2.14, 2.6 / 6.9, 4.9 islem, +240 $). Sadece demo |
+| 51 | `Experts/BTC_51_Altin_Hizli_Sepet.mq5` | Istek: "amac bir mumda hemen 20 dolar kar toplamak, dakikalarca degil; her mum asagi dik inmez": surum 50 + sepet InpMaxOpen (8) x 0.03 lot AYNI ANDA acilir (HEPSI, paraya bakmadan), +20 $ icin ~1.2 $ hareket yeter; RSI yonu, kar kilidi, kasa, kendi devam; magic 20261480. Test: 8 islemde +20 $ medyan 2 dk, %67'si 5 dk icinde, %90.7 kazanan ama her ~11 sepette 200 $ gidiyor; -33.56 / -138.64 $/gun, 1-10 Aralik 2026 -1 775 $ (4 islem: 6 dk, -14.64 / -45.13; 2 islem: 16 dk, -7.22 / -3.65). Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2230,3 +2231,25 @@ Test (`Tools/research/altin_kademeli_cok.py` / `.txt` / `.csv`; 252 ayar, RSI yo
 - Ilk islem sayisi arttikca zarar ve batma artiyor (252 ayarin ortalamasi, $/gun): 1 islem -4.08 / -11.46, 2 islem -6.73 / -14.22,
   3 islem -9.74 / -18.34, 4 islem -11.69 / -21.76, hepsi birden -17.78 / -43.40.
 - Iki donemde de arti ayar yok (0/252). Daha cok islem isteniyorsa en az zararli adim 2 islem. Sadece demo.
+
+## 51 - Altin Hizli Sepet (istek: bir mumda hemen +20 $, dakikalarca degil)
+
+Kullanici: "Amac zaten bir mumda hemen 20 dolar kar toplamak, boyle dakikalarca degil; her mum asagi dik de inmez."
+
+`Experts/BTC_51_Altin_Hizli_Sepet.mq5` — surum 50 aynen (stop yok, RSI asiri uc geri donus yonu, kar kilidi %75 / 100 $, kasa, kendi
+devam, gece tasima) + `InpOpenMode` = HEPSI, `InpBalancePerTrade` = 0: sepet her zaman `InpMaxOpen` (8) x 0.03 lot ayni anda acilir;
++20 $ icin fiyatin ~1.2 $ (spread dahil) lehte gitmesi yeter. Ayni anda kac islem: `InpMaxOpen`.
+
+Test (`Tools/research/altin_hizli_sepet.py` / `.txt` / `.csv`; 200 $, kilitte kar cekilir, 200 $ biterse yeniden 200 $; RSI yonu):
+
+| ayni anda | +20 $ medyan | 5 dk icinde | kazanan sepet | 200 $ gitmesi | $/gun (2022-24 / 2025-26) | 1-10 Ara 2026 |
+|---|---|---|---|---|---|---|
+| **8 islem** | **2 dk** | **%67** | **%90.7** | **her ~11 sepette** | **-33.56 / -138.64** | **-1 775 $** |
+| 6 islem | 3 dk | %59 | %91.7 | her ~12 sepette | -23.37 / -84.43 | -1 690 $ |
+| 4 islem | 6 dk | %48 | %92.6 | her ~13 sepette | -14.64 / -45.13 | -1 210 $ |
+| 2 islem | 16 dk | %33 | %93.7 | her ~16 sepette | -7.22 / -3.65 | -365 $ |
+| 1 islem | 44 dk | %16 | %93.7 | her ~16 sepette | -1.61 / -4.27 | -40 $ |
+
+- "Her mum dik inmez" dogru: 8 islemde 100 sepetin ~91'i dakikalar icinde +20 $. Ama ~9'u 200 $'i (ve kilitlenmemis tur karini)
+  goturuyor; toplam eksi. 8 islem: gunde ~7.7 sepet / 68 islem, 22 gunde 200 $ 11.7 / 26.5 kez gitti.
+- Ayni tablo uyum4 / 5 dk geri donus / rastgele yonde daha kotu (`altin_hizli_sepet.txt`). Islem sayisi azaldikca zarar azaliyor. Sadece demo.

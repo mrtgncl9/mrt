@@ -1,0 +1,46 @@
+HIZLI SEPET (altin_hizli_sepet.py): sepet ayni anda kac islemle acilirsa +20 $ kac dakikada gelir, 200 $ ne siklikla gider.
+200 $, 0.03 lot, hedef toplam +20 $, kilit %75 / 100 $ (kilitte kar cekilir), 200 $ biterse yeniden 200 $; 22 islem gunluk 112 pencere.
+gun_a / gun_b: gun basina net $ (2022-24 / 2025-26). batma_*: 22 gunde 200 $ giden. kazanan: hedefle / kilitle kapanan sepet payi.
+sure_medyan: kazanan sepetin medyan dakikasi; dk5_ici: 5 dk icinde kapanan pay; batma_sonrasi_sepet: kac sepette bir 200 $ gidiyor.
+aralik: 1-10 Ara 2026 net $ (aralik_batma: 200 $ giden sayisi).
+
+--- rsi_asiri_geri
+              acilis  sure_medyan  dk5_ici  kazanan  batma_sonrasi_sepet   gun_a    gun_b  batma_a  batma_b  sepet_gun  islem_gun    aralik  aralik_batma
+             1 islem         44.0    0.159    0.937               15.845  -1.608   -4.270    1.203    4.954      1.783      1.903   -40.000             2
+             2 islem         16.0    0.326    0.937               15.806  -7.220   -3.645    3.246    7.651      3.323      7.095  -365.000             5
+             4 islem          6.0    0.479    0.926               13.435 -14.635  -45.130    6.710   14.558      5.496     23.752 -1210.000            10
+             6 islem          3.0    0.585    0.917               12.056 -23.374  -84.433    9.377   20.302      6.820     44.623 -1690.000            13
+             8 islem          2.0    0.669    0.907               10.770 -33.562 -138.636   11.681   26.465      7.708     67.974 -1775.000            14
+4 + her 3 $ 8e kadar          7.0    0.456    0.924               13.068 -11.350  -58.422    7.913   17.349      6.328     32.600 -1587.413            12
+4 + her 6 $ 8e kadar          7.0    0.459    0.929               14.122  -9.280  -39.410    7.116   14.721      5.986     27.917  -847.053             9
+
+--- geri_don_5dk_2$
+              acilis  sure_medyan  dk5_ici  kazanan  batma_sonrasi_sepet   gun_a    gun_b  batma_a  batma_b  sepet_gun  islem_gun    aralik  aralik_batma
+             1 islem         33.0    0.166    0.934               15.030  -3.853  -10.091    1.464    8.326      2.614      2.800  -639.977             6
+             2 islem         13.0    0.308    0.932               14.652  -5.415  -41.232    4.000   19.140      6.089     13.070 -1300.000            13
+             4 islem          6.0    0.459    0.926               13.584 -12.634 -105.280   11.044   30.791     10.653     46.000    30.146             8
+             6 islem          4.0    0.584    0.916               11.889 -44.898 -173.560   17.841   38.698     12.793     83.810  -705.000            11
+             8 islem          3.0    0.671    0.909               10.951 -71.035 -226.446   23.029   44.721     14.183    124.867 -2510.000            20
+4 + her 3 $ 8e kadar          7.0    0.434    0.925               13.309 -31.291 -111.616   16.319   32.744     12.659     64.591  -475.000            10
+4 + her 6 $ 8e kadar          7.0    0.441    0.927               13.742 -17.947 -104.783   13.435   31.488     11.796     54.849   485.000             6
+
+--- uyum4
+              acilis  sure_medyan  dk5_ici  kazanan  batma_sonrasi_sepet    gun_a    gun_b  batma_a  batma_b  sepet_gun  islem_gun  aralik  aralik_batma
+             1 islem         30.0    0.218    0.940               16.638   -0.425   -4.065    1.290    7.628      2.646      2.816   195.0             4
+             2 islem         11.0    0.364    0.936               15.578    0.447  -33.010    3.580   18.093      6.064     12.961 -1225.0            12
+             4 islem          6.0    0.478    0.924               13.188  -31.041  -96.010   13.275   29.954     10.902     47.185    40.0             8
+             6 islem          5.0    0.540    0.918               12.146  -62.434 -153.787   21.971   36.628     13.982     91.422  -415.0            10
+             8 islem          4.0    0.590    0.910               11.119 -108.409 -190.030   29.638   40.907     15.621    137.321 -2195.0            18
+4 + her 3 $ 8e kadar          8.0    0.415    0.924               13.178  -40.848 -120.405   19.580   33.535     13.804     70.613   255.0             7
+4 + her 6 $ 8e kadar          7.0    0.442    0.924               13.239  -34.868 -108.762   16.652   32.233     12.592     58.797   455.0             6
+
+--- rastgele
+              acilis  sure_medyan  dk5_ici  kazanan  batma_sonrasi_sepet    gun_a    gun_b  batma_a  batma_b  sepet_gun  islem_gun  aralik  aralik_batma
+             1 islem         32.0    0.183    0.932               14.726   -4.140  -11.416    1.536    8.419      2.607      2.797   440.0             3
+             2 islem         13.0    0.325    0.930               14.221   -9.548  -42.183    4.333   19.558      6.117     13.159     0.0             8
+             4 islem          7.0    0.442    0.926               13.588  -25.878  -88.958   13.116   29.419     11.086     47.865   685.0             5
+             6 islem          5.0    0.506    0.920               12.428  -54.730 -150.037   21.899   36.628     14.313     93.394 -1340.0            14
+             8 islem          4.0    0.563    0.909               11.015 -108.714 -203.867   30.580   42.395     15.986    140.656 -2130.0            18
+4 + her 3 $ 8e kadar          9.0    0.380    0.922               12.801  -45.917 -136.151   20.333   35.046     13.937     71.561 -1750.0            16
+4 + her 6 $ 8e kadar          8.0    0.407    0.922               12.876  -43.048 -114.890   17.435   32.674     12.570     58.901    95.0             7
+
