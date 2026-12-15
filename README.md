@@ -220,6 +220,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 55 | `Experts/BTC_55_Altin_Bes_Emir.mq5` | Istek: "en dusuk 0.03 lot, gerekirse emir sayisi 5 olmali; maksat islem girdik mi uzun sure beklememek": surum 54 + her emir 0.03 lot, sinyalde HEP 5 emir ayni anda (0.15 lot), RSI 72/28; magic 20261520. Test: +20 $ medyan 4 dk (%55 5 dk icinde) ama her ~15 sepetten 1i 200 $i bitiriyor, gunde ~9 sepet: 22 gunde 200 $ 10.5 / 21.2 kez gidiyor; -14.69 / -39.01 $/gun (panel), -30.09 / -74.61 (test), 1-10 Aralik 2026 -55 $. Iki donemde de arti degil. Sadece demo |
 | 56 | `Experts/BTC_56_Altin_En_Gec_15.mq5` | Kullanici TR 15:25: surum 55 yine 0 islem (RSI 64), "bekliyoruz hala": surum 55 + EN GEC 15 DK: RSI 72/28 15 dk icinde gelmezse RSI tarafina gore girer (50 ustu SAT, alti AL); sayac bot eklenince / sepet kapaninca / gun basinda baslar; magic 20261530. Test: bekleme en fazla 15 dk, +20 $ medyan 6 dk, gunde ~12.5 sepet; -16.51 / -72.74 $/gun (panel), 22 gunde 200 $ 14.7 / 28.4 kez (55: 10.5 / 21.2), 1-10 Aralik 2026 -1170 $. Iki donemde de arti degil. Sadece demo |
 | 57 | `Experts/BTC_57_Altin_Yeni_Tur.mq5` | Kullanici surum 56'yi Strategy Tester'da 1-14 Ara 2026 denedi: "RISK BITTI, kasa +370.20 $ korundu", bakiye 355.17 $, "yeni gunde islem acmiyor": surum 56 aynen + risk bitince hesaba en az 50 $ YATIRILINCA (hesap gecmisindeki yatirim kaydi) yeni tur kendi baslar, riske sadece yatan para girer, eski bakiye korunur; istege bagli `InpRestartNewDay` (varsayilan kapali) ertesi gun kasadan 200 $ ile devam; magic 20261540. Test (200 $ hesap, dis para yok, 22 gun): risk bitince dur = medyan 117 / 46 $; ertesi gun kasadan devam = hesaplarin %93 / %95'i 20 $ altinda biter. Kasayi koruyan durmak. Sadece demo |
+| 58 | `Experts/BTC_58_Altin_Koruma.mq5` | Istek: "bot zarar etmeye basladi, guzel cozum bul": surum 57 + TREND KORUMA (son 60 dk fiyat %0.25'ten fazla yukari = SAT yok, asagi = AL yok) + GUNLUK HEDEF +60 $ (sonra o gun yeni sepet yok; 57: 300) + KURTARMA (sepet -150 $ gorurse hedef -50 $) + en gec 15 dk zorla giris KAPALI; magic 20261550. Test (altin_zarar_cozum.py, 360 ayar): -7.04 / -2.20 $/gun (panel; 56: -16.51 / -72.74), 200 $ gitmesi 4.3 / 4.3 kez / 22 gun (56: 14.7 / 28.4), 1-10 Aralik 2026 +315 $; bedeli: ilk sepet medyan 60 dk, gunde ~3 sepet. Iki donemde de arti degil. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2417,3 +2418,30 @@ Test (`Tools/research/altin_yeni_gun.py` / `.txt` / `.csv`; 200 $ ile baslayan h
 - Kasayi koruyan sey durmak; kasadan devam edince hesaplarin ~%94'u 22 gunde sifirlaniyor. 1-10 Aralik "dur" sonucu 363 $, kullanicinin
   1-14 Aralik tester sonucu 355.17 $ ile uyumlu. Para yatirip devam kasayi korur ama surum 56 sepeti 2025-26 kosulunda gunde ~1.3 kez 200 $
   kaybediyor (-72.74 $/gun). Sadece demo.
+
+## 58 - Altin Koruma (istek: bot zarar etmeye basladi, guzel cozum bul)
+
+Neden zarar: stopsuz +20 $ / 200 $ risk sepetinde her ~15 sepetten 1'i 200 $'i bitiriyor; gunde ne kadar cok sepet, o kadar cok 200 $ kaybi.
+Surum 56-57'nin en gec 15 dk kurali yukselen piyasada SAT, dusen piyasada AL acarak bunu artiriyordu.
+
+`Experts/BTC_58_Altin_Koruma.mq5` — surum 57 aynen (5 x 0.03 ayni anda, stop yok, +20 $, RSI 72/28, kar kilidi, kasa, para yatinca devam) +
+- TREND KORUMA (`InpTrendGuardMin` 60, `InpTrendGuardPct` 0.25): son 60 dk fiyat %0.25'ten (3700 $'da ~9 $) fazla yukari gittiyse SAT,
+  asagi gittiyse AL acmaz. Panel: `RSI 76, trend +0.31%: SAT yok`; "RSI / 60 dk trend" satiri `RSI 64 | +0.12%`.
+- GUNLUK HEDEF `InpDailyTarget` 60 (57: 300): gun +60 $ olunca o gun yeni sepet yok, ertesi gun TR 08:00.
+- KURTARMA (`InpRescueAtUSD` 150, `InpRescueTargetUSD` -50): sepet -150 $ gorurse hedef -50 $ olur, fiyat biraz donunce kucuk zararla cikar.
+  Panel: `-120.00 $ / -50.00 $ kurtarma`.
+- `InpMaxWaitMin` 0: en gec 15 dk zorla giris kapali (15 = surum 57 gibi).
+Magic 20261550.
+
+Test (`Tools/research/altin_zarar_cozum.py` / `.txt` / `.csv`; 5 x 0.03; $/gun 2022-24 / 2025-26):
+
+| ayar | $/gun panel 0.20 $ | $/gun test %0.01 | 200 $ gitmesi / 22 gun | sepet / gun | 1-10 Ara 2026 |
+|---|---|---|---|---|---|
+| surum 56-57 (en gec 15 dk, gun +300) | -16.51 / -72.74 | -47.64 / -125.81 | 14.7 / 28.4 | 12.5 | -1170 $ |
+| surum 56 + sadece gun +40 | -2.81 / -13.98 | | 3.2 / 4.4 | 2.2 | +30 $ |
+| surum 55 + sadece trend koruma | -21.13 / -13.43 | | 8.5 / 10.2 | 5.6 | +415 $ |
+| surum 56 + sadece kurtarma -150 -> -50 | -18.22 / -83.59 | | 14.5 / 30.1 | 14.5 | -828 $ |
+| **surum 58 (hepsi, zorla giris yok, gun +60)** | **-7.04 / -2.20** | **-13.44 / -10.44** | **4.3 / 4.3** | **3.3** | **+315 $ (0 kez)** |
+
+- En buyuk etki gunluk hedef (az sepet = az 200 $ kaybi); trend koruma 2025-26'da yardim ediyor, 2022-24'te etmiyor; kurtarma tek basina
+  etkisiz. 720 satirin hicbiri iki donemde de arti degil. Bedeli: ilk sepet medyan 60 dk (%44'u 1 saat icinde), gunde ~3 sepet. Sadece demo.
