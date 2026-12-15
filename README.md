@@ -218,6 +218,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 53 | `Experts/BTC_53_Altin_Biraz_Hizli.mq5` | Istek (TR 11:34, surum 52 hala 0 islem): "biraz hizli olsun, bunu bu kadar mi bekleyecek": surum 52 + RSI esigi 72 / 28 (52: 75 / 25) ve islem = 30 / son 60 dk aralik $ (52: 40); magic 20261500. Test (panel spreadi 0.20 $): ilk sepet medyan 39 dk (52: 68), 1 saat icinde %60 (52: %40), -7.83 / +0.71 $/gun (52: -4.64 / -1.48), +20 $ medyan 17 dk, gunde ~19 islem, 1-10 Aralik 2026 +410 $; test spreadinde -14.72 / -3.07. Iki donemde de arti degil. Sadece demo |
 | 54 | `Experts/BTC_54_Altin_Kucuk_Emir.mq5` | Istek: "sinyal buldu diyelim, tek emir mi acacak? Bizim amac cok emir ama patlamamak": surum 53 + HER EMIR 0.01 LOT, en az `InpMinOrders` 3, en fazla 24 emir ayni anda (emir = 30 / son 60 dk aralik $; 10 $+ = 3, 5 $ = 6, 3 $ = 10); magic 20261510. Test: emir sayisi / lot ne olursa olsun her ~16 sepetten 1i 200 $i bitiriyor; bu ayar -1.71 / -1.10 $/gun (panel), -1.13 / -3.94 (test), 22 gunde 200 $ 1.8 / 6.1 kez (53: 6.5 / 8.0), +20 $ medyan 42 dk, 1-10 Aralik 2026 +350 $. Iki donemde de arti degil. Sadece demo |
 | 55 | `Experts/BTC_55_Altin_Bes_Emir.mq5` | Istek: "en dusuk 0.03 lot, gerekirse emir sayisi 5 olmali; maksat islem girdik mi uzun sure beklememek": surum 54 + her emir 0.03 lot, sinyalde HEP 5 emir ayni anda (0.15 lot), RSI 72/28; magic 20261520. Test: +20 $ medyan 4 dk (%55 5 dk icinde) ama her ~15 sepetten 1i 200 $i bitiriyor, gunde ~9 sepet: 22 gunde 200 $ 10.5 / 21.2 kez gidiyor; -14.69 / -39.01 $/gun (panel), -30.09 / -74.61 (test), 1-10 Aralik 2026 -55 $. Iki donemde de arti degil. Sadece demo |
+| 56 | `Experts/BTC_56_Altin_En_Gec_15.mq5` | Kullanici TR 15:25: surum 55 yine 0 islem (RSI 64), "bekliyoruz hala": surum 55 + EN GEC 15 DK: RSI 72/28 15 dk icinde gelmezse RSI tarafina gore girer (50 ustu SAT, alti AL); sayac bot eklenince / sepet kapaninca / gun basinda baslar; magic 20261530. Test: bekleme en fazla 15 dk, +20 $ medyan 6 dk, gunde ~12.5 sepet; -16.51 / -72.74 $/gun (panel), 22 gunde 200 $ 14.7 / 28.4 kez (55: 10.5 / 21.2), 1-10 Aralik 2026 -1170 $. Iki donemde de arti degil. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2369,3 +2370,24 @@ Test (`Tools/research/altin_bes_emir.py` / `.txt` / `.csv`; 44 ayar; $/gun 2022-
 
 - Her ~15 sepetten 1'i +20 $'a varmadan 200 $'i bitiriyor (emir sayisindan bagimsiz). 5 x 0.03 ile gunde ~9 sepet: 2025-26 kosulunda
   200 $ hemen her gun bir kez gidiyor. Hiz = risk. Iki donemde de arti ayar yok. Sadece demo.
+
+## 56 - Altin En Gec 15 (istek: yine bekliyoruz)
+
+Kullanici TR 15:25'te surum 55'i 0 islemle gosterdi (RSI 64, fiyat 40 dk yavas yukseldi, 72'ye ulasmadi): "Bekliyoruz hala".
+
+`Experts/BTC_56_Altin_En_Gec_15.mq5` — surum 55 aynen (5 x 0.03 lot ayni anda, RSI 72/28, stop yok, +20 $, kar kilidi, kasa, kendi devam) +
+`InpMaxWaitMin` 15: sepet yokken RSI 72 ustu / 28 alti 15 dk icinde gelmezse RSI tarafina gore girer (RSI 50 ve ustu SAT, alti AL).
+Sayac bot eklenince, sepet kapaninca ve gun basinda (TR 08:00) baslar. Panel: `RSI 64 | 72/28 bekler, en gec TR 15:40'ta girer`;
+acilista `5/5 SATIS acildi (RSI 64, 15 dk doldu)`. `InpMaxWaitMin` 0 = surum 55. Magic 20261530.
+
+Test (`Tools/research/altin_hemen_gir.py` / `.txt` / `.csv`; 72 ayar; $/gun 2022-24 / 2025-26):
+
+| ayar | ilk sepet | +20 $ medyan | $/gun panel 0.20 $ | $/gun test %0.01 | 200 $ gitmesi / 22 gun | 1-10 Ara 2026 |
+|---|---|---|---|---|---|---|
+| **surum 56: 5 x 0.03, en gec 15 dk** | **en fazla 15 dk** | **6 dk** | **-16.51 / -72.74** | **-47.64 / -125.81** | **14.7 / 28.4** | **-1 170 $** |
+| surum 55: 5 x 0.03, sadece 72/28 | medyan 39 dk | 4 dk | -14.69 / -39.01 | -30.09 / -74.61 | 10.5 / 21.2 | -55 $ |
+| 3 x 0.03, en gec 15 dk | en fazla 15 dk | 9 dk | -12.46 / -21.56 | -11.50 / -56.47 | 7.7 / 20.5 | -90 $ |
+| 5 x 0.03, hep RSI tarafi | hemen | 6 dk | -29.85 / -100.32 | -42.15 / -137.71 | 17.2 / 31.5 | -165 $ |
+
+- Bekleme kisaldikca gunde daha cok sepet; her 12-17 sepetten 1'i 200 $'i bitiriyor: 5 x 0.03 + en gec 15 dk ile 2025-26 kosulunda
+  gunde 1'den fazla. Iki donemde de arti ayar yok. Sadece demo.
