@@ -1,0 +1,43 @@
+YON NE KADAR ONEMLI, NE LAZIM (altin_yon_ne_lazim.py), 15 Aralik 2026. Soru: "Bizim sorunu cozmemiz icin gerekli ne var, tek dert yon
+gibi geliyor bana."
+YON YARISI: 5 x 0.03 sepet (15 ons, stop yok) acildiktan sonra fiyat ONCE +20 $ (spread dahil) mi olur, ONCE -200 $ mi? Subat 2022 -
+10 Aralik 2026, panel spreadi 0.20 $. Basa bas icin gereken kazanma orani: 200 / 220 = %90.9.
+
+                                          kazanma orani   sepet basi $   2022-24 / 2025-26
+rastgele zaman, rastgele yon              %89.6           -2.76          %89.9 / %89.3
+RSI 72/28 geri donus (surum 55)           %90.0           -2.07          %90.3 / %89.4
+  ayni anlarda TERS yon                   %89.3           -3.47
+SURUM 61-62 (2 saat trend yonunde)        %91.4           +1.16          %90.4 / %92.6
+  ayni anlarda TERS yon                   %88.4           -5.54
+
+- Yon gercekten tek dert: cikis kurallari (stop, kurtarma, hedef) kaybi sadece yer degistiriyor; kar sadece yonun rastgeleden iyi
+  olmasindan gelir. Rastgele yon %89.6; aradaki 1.3 puan (basa bas %90.9) tam olarak spread (0.20 $ x 15 ons = 3 $ / sepet).
+- En iyi bulunan yon (surum 61-62) rastgeleden 1.8 puan iyi: sepet basi +1.16 $, gunde ~1 sepet. 5 yilda ~20 grafik kurali ve
+  LightGBM denendi (altin_yon.py, altin_m1_yon.py, altin_en_iyi_yon.py, altin_10dk.py, altin_yon_uzun.py); hicbiri bundan iyi degil.
+- Gunde 300 $ icin gereken kazanma orani (sepet +20 / -200): gunde 15 sepet %100, 20 sepet %97.7, 30 sepet %95.5. 10 veya daha az
+  sepetle imkansiz. Bulunan en iyi %91.4 (gunde ~1 sepet); sik sepet acan kurallar rastgeleye (%89.6) iner.
+- Bu yonle gunde 300 $ icin lot ~140 kat (emir basi ~4 lot, sepet ~21 lot) olmali: bir kayip ~28 000 $.
+
+TAM CIKTI:
+                             giris         yon   donem  sepet  kazanma  sepet_basi  kazanan_dk_medyan
+      rastgele zaman, rastgele yon secilen yon   hepsi  78848   0.8965     -2.7623               14.0
+      rastgele zaman, rastgele yon secilen yon 2022-24  47375   0.8990     -2.2206               27.0
+      rastgele zaman, rastgele yon secilen yon 2025-26  31473   0.8928     -3.5777                5.0
+   RSI 72/28 geri donus (surum 55) secilen yon   hepsi  22526   0.8997     -2.0723               10.0
+   RSI 72/28 geri donus (surum 55) secilen yon 2022-24  13545   0.9034     -1.2447               20.0
+   RSI 72/28 geri donus (surum 55) secilen yon 2025-26   8981   0.8940     -3.3203                3.0
+   RSI 72/28 geri donus (surum 55)    TERS yon   hepsi  22526   0.8933     -3.4689               11.0
+   RSI 72/28 geri donus (surum 55)    TERS yon 2022-24  13545   0.8995     -2.1056               21.0
+   RSI 72/28 geri donus (surum 55)    TERS yon 2025-26   8981   0.8840     -5.5250                4.0
+surum 61-62 (2 saat trend yonunde) secilen yon   hepsi   1378   0.9144      1.1611                8.0
+surum 61-62 (2 saat trend yonunde) secilen yon 2022-24    732   0.9044     -1.0383               18.0
+surum 61-62 (2 saat trend yonunde) secilen yon 2025-26    646   0.9257      3.6533                3.0
+surum 61-62 (2 saat trend yonunde)    TERS yon   hepsi   1378   0.8839     -5.5443                9.0
+surum 61-62 (2 saat trend yonunde)    TERS yon 2022-24    732   0.8825     -5.8470               20.0
+surum 61-62 (2 saat trend yonunde)    TERS yon 2025-26    646   0.8854     -5.2012                3.0
+basa bas kazanma orani: 90.91%
+gunde 5 sepetle 300 $: imkansiz (%100 bile yetmez)
+gunde 10 sepetle 300 $: imkansiz (%100 bile yetmez)
+gunde 15 sepetle 300 $ icin gereken kazanma orani: %100.0
+gunde 20 sepetle 300 $ icin gereken kazanma orani: %97.7
+gunde 30 sepetle 300 $ icin gereken kazanma orani: %95.5
