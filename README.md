@@ -215,6 +215,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 50 | `Experts/BTC_50_Altin_Iki_Islem.mq5` | Istek: "son surum iyi hos ta tek islem aciyor": surum 49 + sepet 2 islemle AYNI ANDA acilir (InpFirstTrades 2; +20 $ icin ~3.3 $ yeterli), tur kari artinca ek islemler her 3 $ terste, magic 20261470. Test (252 ayar): ilk islem sayisi arttikca zarar artiyor (1: -4.08 / -11.46, 2: -6.73 / -14.22, hepsi: -17.78 / -43.40 $/gun ortalama); bu ayar -6.07 / -2.54 $/gun, 22 gunde 200 $ giden 3.2 / 7.7, gunde 7.7 islem, 1-10 Aralik 2026 -400 $ (surum 49: -3.21 / -2.14, 2.6 / 6.9, 4.9 islem, +240 $). Sadece demo |
 | 51 | `Experts/BTC_51_Altin_Hizli_Sepet.mq5` | Istek: "amac bir mumda hemen 20 dolar kar toplamak, dakikalarca degil; her mum asagi dik inmez": surum 50 + sepet InpMaxOpen (8) x 0.03 lot AYNI ANDA acilir (HEPSI, paraya bakmadan), +20 $ icin ~1.2 $ hareket yeter; RSI yonu, kar kilidi, kasa, kendi devam; magic 20261480. Test: 8 islemde +20 $ medyan 2 dk, %67'si 5 dk icinde, %90.7 kazanan ama her ~11 sepette 200 $ gidiyor; -33.56 / -138.64 $/gun, 1-10 Aralik 2026 -1 775 $ (4 islem: 6 dk, -14.64 / -45.13; 2 islem: 16 dk, -7.22 / -3.65). Sadece demo |
 | 52 | `Experts/BTC_52_Altin_Piyasaya_Gore.mq5` | Istek: "ver daha iyi surum olarak": surum 51 + ISLEM SAYISI PIYASAYA GORE: sepet acilirken son 60 dk fiyat araligi olculur, islem = 40 / aralik $ (5 $ = 8, 10 $ = 4, 20 $ = 2, 40 $+ = 1), hepsi ayni anda; RSI yonu, +20 $, kar kilidi, kasa, kendi devam; magic 20261490. Test (panel spreadi 0.20 $): -4.64 / -1.48 $/gun (surum 51: -19.32 / -95.88), +20 $ medyan 11 dk, gunde ~23 islem, 22 gunde 200 $ 6.5 / 7.3 kez gidiyor (51: 10.6 / 23.1), 1-10 Aralik 2026 +200 $; test spreadinde -10.66 / -14.22. Sakin piyasa filtresi, her sepet kasaya ve spread testleri de burada. Iki donemde de arti degil. Sadece demo |
+| 53 | `Experts/BTC_53_Altin_Biraz_Hizli.mq5` | Istek (TR 11:34, surum 52 hala 0 islem): "biraz hizli olsun, bunu bu kadar mi bekleyecek": surum 52 + RSI esigi 72 / 28 (52: 75 / 25) ve islem = 30 / son 60 dk aralik $ (52: 40); magic 20261500. Test (panel spreadi 0.20 $): ilk sepet medyan 39 dk (52: 68), 1 saat icinde %60 (52: %40), -7.83 / +0.71 $/gun (52: -4.64 / -1.48), +20 $ medyan 17 dk, gunde ~19 islem, 1-10 Aralik 2026 +410 $; test spreadinde -14.72 / -3.07. Iki donemde de arti degil. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2296,3 +2297,26 @@ Bekleme (kullanici TR 11:34: "Bekliyoruz hala", panel `RSI 53 | 75 ustu SAT, 25 
 -27.48 / -12.63 $/gun (75/25: -4.64 / -1.48); 65/35: 9 dk, -20.36 / -18.82; 60/40: 2 dk, -25.30 / -34.07. `altin_sinyal_bekleme.py` /
 `.txt`: RSI 3-21 periyot ve Bollinger geri donusunde de medyan bekleme 30 dk ve alti olan her sinyal 2022-24'te -17 .. -35 $/gun.
 Bekleme, surum 52'nin az kaybetme sebebi; daha hizli giris icin `InpRsiHigh` 70 / `InpRsiLow` 30 yapilabilir (daha cok zarar).
+
+## 53 - Altin Biraz Hizli (istek: biraz hizli olsun, bu kadar beklemesin)
+
+Kullanici surum 52'yi TR 11:34'te 0 islemle gosterdi ("Bekliyoruz hala"), sonra: "Biraz hizli olsun, bunu bu kadar mi bekleyecek."
+
+`Experts/BTC_53_Altin_Biraz_Hizli.mq5` — surum 52 aynen (stop yok, hepsi ayni anda, sepet +20 $, kar kilidi, kasa, kendi devam) +
+RSI esigi `InpRsiHigh` 72 / `InpRsiLow` 28 (52: 75 / 25) ve `InpRangeUSDPerTrade` 30 (52: 40): islem = 30 / son 60 dk aralik $
+(3.5 $ = 8, 6 $ = 5, 10 $ = 3, 15 $ = 2, 30 $+ = 1). Esik gevseyince daha cok sepet acildigi icin sepet basina islem azaltildi. Magic 20261500.
+
+Test (`Tools/research/altin_biraz_hizli.py` / `.txt` / `.csv`; sabit esik 75..70, gevseyen esik, X 40 / 30 / 20; 108 ayar):
+
+| ayar | spread | ilk sepet medyan | 1 saat icinde | $/gun (2022-24 / 2025-26) | +20 $ medyan | islem / gun | 1-10 Ara 2026 |
+|---|---|---|---|---|---|---|---|
+| surum 52 (75/25, 40) | panel 0.20 $ | 68 dk | %40 | -4.64 / -1.48 | 11 dk | 23 | +200 $ |
+| 74/26, 40 | panel 0.20 $ | 57 dk | %46 | -3.33 / -4.30 | 11 dk | 26 | +380 $ |
+| 73/27, 30 | panel 0.20 $ | 47 dk | %53 | -4.60 / -1.95 | 17 dk | 17 | +45 $ |
+| **surum 53 (72/28, 30)** | **panel 0.20 $** | **39 dk** | **%60** | **-7.83 / +0.71** | **17 dk** | **19** | **+410 $** |
+| 72/28, 40 | panel 0.20 $ | 39 dk | %60 | -12.95 / -4.99 | 11 dk | 33 | -674 $ |
+| 70/30, 30 | panel 0.20 $ | 27 dk | %73 | -12.17 / -5.38 | 16 dk | 22 | +85 $ |
+| surum 52 | test %0.01 | 68 dk | %40 | -10.66 / -14.22 | 12 dk | 22 | -15 $ |
+| surum 53 | test %0.01 | 39 dk | %60 | -14.72 / -3.07 | 19 dk | 18 | +440 $ |
+
+- "Ilk W dk 75/25, sonra gevset" sabit esikten iyi degil. Yakin ayarlar arasi fark gurultulu (birkac $/gun). Iki donemde de arti ayar yok. Sadece demo.
