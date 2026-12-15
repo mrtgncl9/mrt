@@ -1,0 +1,96 @@
+PROFESYONEL ARASTIRMA OZETI (15 Aralik 2026) -> SURUM 64 "ALTIN UC KENAR"
+Istek: "Gunluk kara ulasacak ultra hizli bot yapmaliyiz; analiz konusunda cok profesyonel calis, test et, en iyi sonucu bulana kadar
+buyuk kaynaklardan yararlan, durma."
+
+VERI VE KURAL
+- Altin (XAUUSD) 1 dk mum, 1 Ara 2021 - 10 Ara 2026, UTC (Exness sunucu saati). Fiyatlar Exness test cizelgesiyle tutuyor
+  (6 Oca 2026 07:57: 4458.5, tester 4459.18).
+- SECIM sadece 2022-24 (A) ile yapildi; 2025 (B) dogrulama, 2026 (C, 10 Araliga kadar) son test. A'da secilen ayar B ve C'de
+  degistirilmedi. Ayar secimi tek en iyiye degil, komsu ayarlarin ortalamasina gore (asiri uyum olmasin).
+- Maliyet: spread her islemde bir kez. Panel = fiyatin %0.0054 (3 700 $'da 0.20 $), ZOR = %0.01 (4 000 $'da 0.40 $). Asagidaki
+  sonuclar aksi yazmadikca ZOR.
+- 1 dk mum icinde yol: yukselen mum acilis -> dip -> tepe -> kapanis, dusen mum acilis -> tepe -> dip -> kapanis; stop ve hedef ayni
+  mumdaysa once stop. Giris sinyalden sonraki mumun acilisi (ileriye bakma yok). Bir kenar, kendi islemi kapanmadan yeni islem acmaz.
+- Rastgele yon karsilastirmasi: ayni giris / cikis, yon yazi-tura. Kenar rastgeleden iyi degilse kabul edilmedi.
+
+DIS KAYNAKLAR (ne dedikleri ve burada ne cikti)
+- Gao, Han, Li, Zhou 2018 "Market intraday momentum" (ilk yarim saat son yarim saati tahmin eder):
+  https://www3.nd.edu/~zda/intramom.pdf , ozet: https://alphaarchitect.com/2014/08/attention-prop-traders-the-first-half-hour-of-trading-predicts-the-last-half-hour/
+- Ma, Bouri, Xu, Zhou (altin vadeli gun ici momentum ve gece etkisi): https://acfr.aut.ac.nz/__data/assets/pdf_file/0008/686816/4a-Z-Ivy-Zhou.pdf ,
+  https://ideas.repec.org/a/wly/jfutmk/v40y2020i4p632-650.html
+- Donati, Jung "Gold price dynamics around the clock" (Asya saatlerinde yukselis, Bati saatlerinde dusus):
+  https://research.cbs.dk/en/studentProjects/gold-price-dynamics-around-the-clock/ ,
+  https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
+- Altin acilis araligi kirilimi (ORB) testi: https://forextester.com/gold-orb-research/
+- MQL5 altin EA yazilari (uygulama ornekleri): https://www.mql5.com/en/blogs/post/777540 , https://www.mql5.com/en/blogs/post/777404
+- London PM fiks etrafinda fiyat davranisi: https://www.lbma.org.uk/alchemist/issue-73/has-there-been-a-decade-of-london-pm-gold-fixing-manipulation
+- Altin icin makine ogrenmesi ile kisa vadeli tahmin: https://arxiv.org/html/2511.08571v1
+
+1) STRATEJI AILELERI (altin_pro_aileler.py / .csv, 966 ayar x 2 spread)
+  aile                         ayar   A+   A+ ve B+   A+, B+ ve C+
+  F1 saat etkisi                288   22       18            9
+  F2 gun ici momentum           384  117       79           44
+  F3 acilis araligi kirilimi    120   15       12            8
+  F4 volatilite kirilimi          6    2        2            2
+  F5 RSI dakika scalp            96   10        0            0
+  F6 Donchian kirilimi           72    3        0            0
+  (A+ = 2022-24 artida; ZOR spread.) Dakika olcegindeki hizli islemler (F5, F6) 2025'te hepsi eksi.
+  2022, 2023 ve 2024'un HER BIRINDE arti olan 37 ayar: 29'u 2025'te de arti, 18'i 2026'da da arti.
+
+2) MAKINE OGRENMESI (altin_pro_ml.py / .csv): LightGBM, her yil once yalniz gecmis yillarla egitilir (walk-forward), 15/30/60 dk
+  sonraki yon. Esik 2024'te secildi (0.12). Kazanma orani ~%50. ZOR spreadde islem gunu basina baz puan:
+  ufuk   2025    2026
+  15 dk  -1.03   -1.14
+  30 dk  +1.47   -1.04
+  60 dk  +1.97   -2.37
+  Sonuc: hizli (15-60 dk) yon tahmininde maliyetten sonra kalan bir kenar yok.
+
+3) SAGLAMLIK (altin_pro_saglamlik.py / .csv, 1 980 satir): secilen kenarlarin komsu ayarlari ve rastgele yon.
+  - London momentum komsulugu (379 ayar): A / B / C ortalama +0.38 / +4.36 / +2.69 bp/gun; 215'i uc donemde de arti.
+    Ayni giris-cikis, rastgele yon: +0.08 / +1.92 / +1.79 (altinin 2025-26 yukselisi rastgeleye de yariyor; kenar onun ustunde).
+  - Volatilite kirilimi k 0.3 stop 1.0: +1.56 / +1.60 / +18.40; rastgele yon -2.07 / -0.43 / +8.62.
+
+4) SECILEN UC KENAR (hepsi 2022-24 komsu ortalamasiyla)
+  K1 LONDON MOMENTUM: NY 03:00 (London 08:00) acilisi -> 04:30 kapanisi %0.05'ten fazla ise o yonde, NY 16:00'da kapanir, stop %0.4.
+     bp/gun A / B / C: 3.76 / 7.62 / 1.06. 917 islem, kazanan %39, ortalama +0.163 R, ortanca sure 523 dk.
+  K2 VOLATILITE KIRILIMI: islem gunu acilisi (NY 17:00) +- 0.25 x dunku aralik; ilk kirilan yonde, stop 0.5 x dunku aralik,
+     gun sonu kapanir. 2.01 / 0.59 / 15.88. 1 294 islem, kazanan %39.6, +0.047 R, ortanca 700 dk.
+  K3 ASYA ALISI: NY 18:30 al, 180 dk tut, stop %0.3. 1.48 / 3.43 / 1.17. 1 276 islem, kazanan %49.9, +0.07 R, 240 dk.
+  Gunluk K/Z korelasyonu kenarlar arasi -0.02 .. 0.15 (birbirinden bagimsiz). Gunde ~2.4 islem.
+  K3 elle (pandas, simulatorsuz) yeniden hesaplandi: 2022 -18.5, 2023 133.5, 2024 219.4, 2026 343.8 bp (simulatorle ayni;
+  2025 534.4 / 542.0, tek ust uste binme farki) -> ileriye bakma hatasi yok.
+
+  0.01 lot (1 ons) sabit, yil toplam $:
+           2022   2023   2024   2025   2026
+  K1       +252   +201   +306   +828   +109
+  K2        +78   +119   +207    +40  +1844
+  K3         -7   +108   +182   +334   +173
+  TOPLAM   +323   +428   +695  +1202  +2126
+
+5) HESAP TESTI (altin_pro_portfoy.py / .csv): 200 $, islem basina risk % (stop mesafesine gore lot, en az 0.01; 0.01 riski
+  bakiyenin %25'inden fazlaysa o islem acilmaz), gun hedefi +300 $, 1:2000.
+  risk   2022-24 son (en buyuk dusus)   2025 - 10 Ara 2026 son (dusus)
+   %1        1 683 $ (%44)                   3 133 $ (%45)
+   %2        2 099 $ (%53)                   3 132 $ (%48)
+   %5        3 211 $ (%83)                   3 458 $ (%72)
+   %10+      hesap biter                     hesap biter
+  +300 $ gun: 2025-26 risk %5 ile gunlerin %11'i, ama ancak bakiye binlerce dolar olduktan sonra (ilk kez Ekim 2025).
+  6 aylik 19 baslangic (risk %2): 15'i 200 $ ustunde, ortanca 479 $; 2'si 50 $ altina dustu (2025-07 -> 35 $, 2026-04 -> 46 $).
+
+6) EA TEKRARI (altin_64_ea_tekrar.py / .txt / altin_64_ea_izgara.csv): EA'nin kurallari dakika dakika (K2 seviyeye dokundugu
+  fiyattan girer). 0.01 sabit yil toplam: +320 / +387 / +594 / +1 028 / +2 262 $ (arastirmayla yakin).
+  Izgara: risk %1/%2/%3 x en kucuk lot siniri %10/%15/%25/%40 x kenar secimi, 200 $, 54 ay basi baslangic, 6 ay. Secim donemi
+  (2022-01..2024-06 baslangiclari): risk %1 ve uc kenar birlikte en iyi; sinir %10-40 ayirt edilemedi (ortanca 409-418 $).
+  "Patlamamak" icin %10 secildi (kontrol donemi de onu destekliyor, ama bu tek secim kontrol gorulduktan sonra yapildi).
+  Varsayilan (risk %1, sinir %10), 200 $:
+    2022-24: 1 362 $ (dusus %44); 2025 - 10 Ara 2026: 2 838 $ (dusus %43, 4 gun +300 $).
+    1 Oca 2026 baslangic: Ocak 9 islem -69 $, sonra altin ~5 000 $ iken 0.01 riski bakiyenin %10'unu asar, bot neredeyse hic
+    islem acmaz: 10 Ara'da 107 $. 1-10 Ara 2026: 211 $.
+  Baslangic parasi (2024-07..2026-06 baslangiclari, 6 ay): 200 $ -> %67 kazancli, ortanca 598 $, %12 yarisinin altinda;
+    500 $ -> 24/24 kazancli, ortanca 1 140 $, is gunu basina +5.4 $; 2 000 $ -> 24/24, ortanca 2 642 $, +5.4 $/gun.
+
+SONUC
+- Gunde +300 $ 200 $'dan dogrudan mumkun degil. Hicbir hizli (dakika) strateji maliyetten sonra arti kalmadi.
+- Tutan sey saatlik, stoplu, birbirinden bagimsiz 3 kenar: yilda 0.01 lotla +323 .. +2 126 $. Risk %1 ile hesap yavas buyur,
+  dususler %40-50. 200 $ altin icin kucuk: 0.01 lot bile islem basina %5-10 risk. 500 $ ve ustunde sonuc cok daha saglam.
+  300 $/gun ancak hesap birkac bin dolar olunca bazi gunler gelir.

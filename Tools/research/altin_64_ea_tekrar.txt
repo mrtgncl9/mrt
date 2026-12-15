@@ -1,0 +1,62 @@
+SURUM 64 EA KURALLARININ DAKIKA DAKIKA TEKRARI (15 Aralik 2026).
+Spread: zor = fiyatin %0.01 (4 000 $ altinda 0.40 $). Varsayilan (surum 64): risk %1, en kucuk lot riski en fazla %10, gun +300 $.
+
+A) Sabit 0.01 lot, yil toplam $ (arastirma altin_pro_portfoy: 323 / 428 / 695 / 1202 / 2126):
+  2022: toplam      320 $  K1    252  K2     86  K3    -18  islem 660
+  2023: toplam      387 $  K1    193  K2    133  K3     61  islem 668
+  2024: toplam      594 $  K1    294  K2    137  K3    162  islem 696
+  2025: toplam     1028 $  K1    785  K2    -31  K3    274  islem 741
+  2026: toplam     2262 $  K1    144  K2   1940  K3    178  islem 692
+
+B) Izgara (--izgara; altin_64_ea_izgara.csv): 200 $, 6 aylik pencereler, ay basi baslangic. Secim 2022-01..2024-06 (30), kontrol 2024-07..2026-06 (24).
+  ayar (risk, en kucuk lot riski, kenarlar)  | secim: ortanca son, >200 orani, <100 orani | kontrol: ayni
+  r1 mm25 K123    |    418 1.00 0.00 |    510 0.67 0.33
+  r1 mm40 K123    |    418 1.00 0.00 |    677 0.75 0.25
+  r1 mm15 K123    |    418 0.90 0.00 |    475 0.67 0.33
+  r1 mm10 K123    |    409 0.90 0.00 |    598 0.67 0.12
+  r2 mm15 K123    |    395 0.90 0.00 |    462 0.67 0.33
+  r2 mm25 K123    |    391 0.97 0.00 |    484 0.67 0.33
+  r2 mm40 K123    |    391 0.97 0.00 |    642 0.75 0.25
+  r2 mm10 K123    |    385 0.90 0.03 |    587 0.67 0.12
+  r1 mm40 K12     |    368 0.97 0.00 |    567 0.79 0.21
+  r1 mm25 K12     |    368 0.93 0.00 |    480 0.79 0.21
+  r3 mm25 K123    |    363 0.90 0.00 |    544 0.71 0.29
+  r3 mm40 K123    |    363 0.90 0.03 |    608 0.75 0.25
+  Secim donemi: risk %1 > %2 > %3 ve uc kenar birlikte (K123) acik ara iyi. En kucuk lot siniri %10 / %15 / %25 / %40 secimde
+  ayirt edilemedi (ortanca 409 / 418 / 418 / 418 $, hicbiri 100 $ altinda bitmedi). Siniri "patlamamak" icin en sikisi %10 sectim;
+  kontrol donemi de onu destekliyor (100 $ alti %12, %25 ile %33) ama bu secim kontrol donemini gordukten sonra yapildi,
+  o yuzden bu tek ayar icin kontrol temiz bir dis-ornek testi degildir. Varsayilan: r1 mm10 K123.
+
+C) Varsayilan ayarla tam donemler (200 $):
+  2022-24              risk %1, sinir %10: 200 ->    1362 $  en buyuk dusus % 44  islem  2017  +300 gun  0  kazanan gun %40.6
+  2022-24              risk %2, sinir %25: 200 ->    1231 $  en buyuk dusus % 46  islem  2024  +300 gun  1  kazanan gun %40.9
+  2025 - 10 Ara 2026   risk %1, sinir %10: 200 ->    2838 $  en buyuk dusus % 43  islem  1415  +300 gun  4  kazanan gun %46.2
+  2025 - 10 Ara 2026   risk %2, sinir %25: 200 ->    2477 $  en buyuk dusus % 52  islem  1430  +300 gun  7  kazanan gun %45.2
+  1 Oca - 10 Ara 2026  risk %1, sinir %10: 200 ->     107 $  en buyuk dusus % 52  islem    15  +300 gun  0  kazanan gun %25.0
+  1 Oca - 10 Ara 2026  risk %2, sinir %25: 200 ->      33 $  en buyuk dusus % 88  islem    55  +300 gun  0  kazanan gun %36.0
+  1 Tem - 10 Ara 2026  risk %1, sinir %10: 200 ->     484 $  en buyuk dusus % 60  islem   254  +300 gun  0  kazanan gun %43.2
+  1 Tem - 10 Ara 2026  risk %2, sinir %25: 200 ->     820 $  en buyuk dusus % 43  islem   329  +300 gun  1  kazanan gun %44.9
+  1-10 Ara 2026        risk %1, sinir %10: 200 ->     211 $  en buyuk dusus % 39  islem    15  +300 gun  0  kazanan gun %22.2
+  1-10 Ara 2026        risk %2, sinir %25: 200 ->     126 $  en buyuk dusus % 58  islem    17  +300 gun  0  kazanan gun %11.1
+
+D) Baslangic parasi (varsayilan ayar, 6 aylik pencereler):
+    200 $ 2022-01..2024-06: ortanca son    409 $  kazancli % 90  yarisindan azi %  0  is gunu basina +1.51 $  dusus ort % 44  +300 gun / 6 ay 0.0
+    200 $ 2024-07..2026-06: ortanca son    598 $  kazancli % 67  yarisindan azi % 12  is gunu basina +2.70 $  dusus ort % 54  +300 gun / 6 ay 0.2
+    500 $ 2022-01..2024-06: ortanca son    697 $  kazancli % 97  yarisindan azi %  0  is gunu basina +1.52 $  dusus ort % 24  +300 gun / 6 ay 0.0
+    500 $ 2024-07..2026-06: ortanca son   1140 $  kazancli %100  yarisindan azi %  0  is gunu basina +5.42 $  dusus ort % 37  +300 gun / 6 ay 0.8
+   1000 $ 2022-01..2024-06: ortanca son   1147 $  kazancli % 87  yarisindan azi %  0  is gunu basina +1.30 $  dusus ort % 17  +300 gun / 6 ay 0.0
+   1000 $ 2024-07..2026-06: ortanca son   1586 $  kazancli %100  yarisindan azi %  0  is gunu basina +5.50 $  dusus ort % 25  +300 gun / 6 ay 0.9
+   2000 $ 2022-01..2024-06: ortanca son   2301 $  kazancli % 77  yarisindan azi %  0  is gunu basina +2.33 $  dusus ort % 18  +300 gun / 6 ay 0.0
+   2000 $ 2024-07..2026-06: ortanca son   2642 $  kazancli %100  yarisindan azi %  0  is gunu basina +5.36 $  dusus ort % 17  +300 gun / 6 ay 1.2
+
+E) 1 Oca 2026 baslangic, varsayilan, ay ay:
+  2026-01:    -68.6 $  bakiye    131.4 $  islem 9
+  2026-06:    -15.7 $  bakiye    115.6 $  islem 2
+  2026-11:     -8.9 $  bakiye    106.7 $  islem 4
+
+F) K2 giris: dokundugu fiyat (EA) yerine bir sonraki mum acilisi (arastirma), 0.01 sabit, yil toplam K2 $:
+  2022: EA (dokunus)      86 $   sonraki acilis      45 $
+  2023: EA (dokunus)     133 $   sonraki acilis      76 $
+  2024: EA (dokunus)     137 $   sonraki acilis     143 $
+  2025: EA (dokunus)     -31 $   sonraki acilis      58 $
+  2026: EA (dokunus)    1940 $   sonraki acilis    1791 $

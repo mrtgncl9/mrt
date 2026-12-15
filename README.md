@@ -226,6 +226,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 61 | `Experts/BTC_61_Altin_Trend_Yonu.mq5` | Kullanici: "yon fark yiyor, uzun test yap gorursun". 5 yillik yon testi (altin_yon_uzun.py, 2022 - 10 Ara 2026, giris ani hep RSI 72/28, sadece yon degisir): trendi takip etmek (momentum, 4 / 24 saat trend yonu) rastgeleden kotu (-55 ile -65 $/gun), surum 58-60 -14.0 $/gun; RSI geri donusu SADECE son 2 saat trendinin yonunde (%0.1 ustu yukari = sadece AL, asagi = sadece SAT, yatayda yok) 5 yilin 5'inde arti: +2.2 $/gun, 200 $ kaybi 45 kez (58-60: 451). Surum 60 + bu filtre (`InpTrendDirMin` 120, `InpTrendDirPct` 0.10), 60 dk koruma kapali; magic 20261580. Bedeli gunde ~1 sepet; 1-10 Ara 2026 +140 $ (surum 60: +1502). Gun hedefi +300 aynen. Sadece demo |
 | 62 | `Experts/BTC_62_Altin_Dusuk_Spread.mq5` | Kullanici: "zarar ediyor, test devam et" (surum 61). altin_61_zarar.py: surum 61 5 yilda +2.1 $/gun ama 59 ayin 21'i eksi (Ekim -215, Kasim 2026 -172 $); 288 ayarlik taramada 2022-24'te iyi olan ayar 2025-26'da iyi degil (sira korelasyonu -0.18 / 0.23), ayarlar aynen kaldi. En buyuk etken spread: 0.20 $ +2.1, 0.37 $ -0.1, 0.55 $ -1.4, 0.74 $ -3.4 $/gun. Surum 61 + `InpMaxSpreadUSD` 0.30 (spread 0.30 $ ustundeyse yeni emir yok; etkisi sabit spreadli testte olculemiyor); magic 20261590. Gun hedefi +300 aynen. Sadece demo |
 | 63 | `Experts/BTC_63_Altin_En_Yuksek_Lot.mq5` | Kullanici: "dosya ver, lotu en yuksege cek, dene". Surum 62 + `InpMaxLotByMargin`: her sepette bos teminatin %90'i 5 emre bolunur (200 $, 1:2000: 5 x 0.19 = 0.95 lot). Sepet +20 $, kurtarma, kilit, tur riski 200 $, gun +300 degismedi. altin_en_yuksek_lot.py (200 $, 22 islem gunu): EN YUKSEK -8.0 / -8.6 $/gun, pencerelerin %72 / %86'si 20 $ altinda biter (ortanca 5. / 3. gun); surum 62 (0.15 lot) +0.95 / +2.68. 1 Ara 2026: 5 hizli +20 $, sonra -200 $, bot 71 $'da durdu. Hicbir lotta gunde +300 yok. Testerda 1:2000 secin. Magic 20261600. Sadece demo |
+| 64 | `Experts/BTC_64_Altin_Uc_Kenar.mq5` | Kullanici: "gunluk kara ulasacak ultra hizli bot; cok profesyonel analiz, test et, en iyi sonucu bulana kadar durma". Yeni bot (sepet yok): 3 saatlik kenar, her islem stoplu, lot = bakiye x %1 / stop. K1 London momentum (NY 03:00-04:30 %0.05+ hareket yonunde, stop %0.4, NY 16:00 kapanir), K2 volatilite kirilimi (gun acilisi +- 0.25 x dunku aralik, stop 0.5 x aralik, NY 16:55), K3 Asya alisi (NY 18:30 al, stop %0.3, 3 saat). altin_pro_*.py: 966 ayar + LightGBM; dakika olcegindeki hizli stratejilerin hepsi 2025-26 eksi. 0.01 lot yil: +323 / +428 / +695 / +1202 / +2126 $. EA tekrari 200 $: 2022-24 -> 1362 $, 2025-26 -> 2838 $ (dusus %43-44); 1 Oca 2026 baslangic -> 107 $ (0.01 riski %10 sinirini asar, bot bekler); 500 $ ile 2024-07 sonrasi 24/24 kazancli. Gunde +300 $ yok (gun hedefi +300 aynen). Magic 20261611-13. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2582,3 +2583,44 @@ sepet acilirken emir basi lot = bos teminat x %90 / (1 lot teminati x emir sayis
 durum `5/5 ALIS acildi (RSI 27), 0.19 lot, hedef +20 $`. Sepet hedefi, kurtarma, kilit, tur riski ve gun +300 lotla buyumez.
 `InpMaxLotByMargin` false = surum 62. Strategy Tester'da kaldirac 1:2000 secin (1:200'de 200 $ ile 5 x 0.01). Broker stop out tur
 riskinden once kapatabilir. Magic 20261600. Sadece demo.
+
+## 64 - Altin Uc Kenar (istek: gunluk kara ulasacak ultra hizli bot, cok profesyonel analiz, en iyi sonucu bulana kadar durma)
+
+Arastirma (`Tools/research/altin_pro_ozet.txt`, `pro_lib.py`, `altin_pro_aileler.py`, `altin_pro_saglamlik.py`, `altin_pro_ml.py`,
+`altin_pro_portfoy.py`, `altin_64_ea_tekrar.py`): altin 1 dk Ara 2021 - 10 Ara 2026, secim sadece 2022-24, 2025 dogrulama, 2026 son test,
+spread fiyatin %0.01'i (4 000 $'da 0.40 $), rastgele yon karsilastirmasi. Dis kaynaklar: gun ici momentum (Gao-Han-Li-Zhou 2018),
+altin vadeli gece etkisi (Ma-Bouri-Xu-Zhou), altin saat etkisi (Donati-Jung tezi), ORB ve volatilite kirilimi.
+
+| aile | ayar | 2022-24 arti | + 2025 arti | + 2026 arti |
+|---|---|---|---|---|
+| saat etkisi | 288 | 22 | 18 | 9 |
+| gun ici momentum | 384 | 117 | 79 | 44 |
+| acilis araligi kirilimi | 120 | 15 | 12 | 8 |
+| volatilite kirilimi | 6 | 2 | 2 | 2 |
+| RSI dakika scalp | 96 | 10 | 0 | 0 |
+| Donchian kirilimi | 72 | 3 | 0 | 0 |
+
+- LightGBM 15/30/60 dk yon tahmini: kazanma ~%50, 2026'da hepsi eksi. Hizli (dakika) bir kenar bulunamadi.
+- Secilen 3 kenar (0.01 lot, yil $): K1 London +252 / +201 / +306 / +828 / +109, K2 kirilim +78 / +119 / +207 / +40 / +1844,
+  K3 Asya -7 / +108 / +182 / +334 / +173; toplam +323 / +428 / +695 / +1202 / +2126 (2022 ... 2026). Gunde ~2.4 islem, islem 4-12 saat.
+- EA tekrari (EA kurallari dakika dakika), 200 $, risk %1, en kucuk lot riski en fazla %10:
+
+| baslangic | son | en buyuk dusus | +300 $ gun |
+|---|---|---|---|
+| 1 Oca 2022 -> 31 Ara 2024 | 1 362 $ | %44 | 0 |
+| 1 Oca 2025 -> 10 Ara 2026 | 2 838 $ | %43 | 4 |
+| 1 Oca 2026 -> 10 Ara 2026 | 107 $ | %52 | 0 |
+| 1 Tem 2026 -> 10 Ara 2026 | 484 $ | %60 | 0 |
+| 1 Ara 2026 -> 10 Ara 2026 | 211 $ | %39 | 0 |
+
+- 6 aylik pencereler (2024-07 .. 2026-06 baslangic): 200 $ %67 kazancli (ortanca 598 $), 500 $ 24/24 kazancli (ortanca 1 140 $,
+  is gunu basina +5.4 $), 2 000 $ 24/24 (ortanca 2 642 $). 200 $ altin icin kucuk: 0.01 lot bile islem basina 11-20 $ risk.
+- Risk %2-3 ve en kucuk lot siniri %25-40 2022-24'te daha iyi degildi; 2024-07 sonrasi baslangiclarin 1/4-1/3'u 100 $ altina dustu.
+
+`Experts/BTC_64_Altin_Uc_Kenar.mq5` — yeni bot, sepet / kurtarma / kilit yok. Her kenar gunde en fazla 1 islem, stop emirle birlikte gider.
+Lot = bakiye x `InpRiskPct` (1) % / (stop mesafesi x 1 lotun degeri); 0.01 riski bakiyenin `InpMaxMinLotRiskPct` (10) %'sinden fazlaysa
+o islem acilmaz. Gun hedefi `InpDailyTarget` +300 $ (islem gunu NY 17:00 - 17:00). Spread `InpMaxSpreadUSD` 0.80 $ ustundeyse 15 dk bekler.
+Saatler New York saatiyle (ABD yaz saati otomatik): kis saatinde K1 karari TR 12:31, K1 kapanis TR 00:01, K2 seviyeleri TR 01:00'dan,
+kapanis TR 00:55, K3 alis TR 02:30, kapanis TR 05:30 (yaz saatinde bir saat erken). Panel: bakiye, bugun kapanan, her kenarin durumu
+(`AL > 3712.40 | SAT < 3690.10`, `AL acik +4.20 $`, `en kucuk lot riski 14.80 $ cok`), siradaki olay, NY / sunucu / TR saati.
+Magic 20261611 (K1), 20261612 (K2), 20261613 (K3). Sunucu saati UTC olmali (Exness). Sadece demo.
