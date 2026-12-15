@@ -1,0 +1,154 @@
+UZUN YON TESTI (altin_yon_uzun.py), 15 Aralik 2026. Istek: "Yon fark yiyor, uzun test yap gorursun".
+Sepet surum 58-60 gibi: 5 x 0.03 ayni anda, stop yok, +20 $, kurtarma -150 -> -50, kilit 100 $ / %75, gun +300, 200 $ biterse
+yeniden 200 $ (batma sayilir). Ocak 2022 - 10 Aralik 2026 (5 yil, 1255 islem gunu), her yil ayri. Giris ANI hep ayni: M1 RSI(14)
+72 ustu / 28 alti, sepet yokken. Sadece YON degisir. Panel spreadi 0.20 $ (0.000054) ve zor test spreadi 0.37 $ (0.0001).
+
+$/GUN, PANEL SPREADI                                   2022    2023    2024    2025    2026   5 yil  200 $ gitti  sepet/gun
+RSI geri donus (surum 55)                              -8.4   -17.3   -13.2   -35.6   -68.2   -28.4     813        11.0
+RSI geri donus + 60 dk trend koruma (surum 58-60)      -9.6   -15.1   -17.3   -21.7    -5.4   -14.0     451         6.2
+RSI ters (momentum: 72 ustu AL)                       -28.5   -12.5   -26.6   -86.1  -172.1   -64.6    1241        15.1
+RSI aninda 4 saat trend yonu                          -34.2   -18.5   -35.0   -59.8  -132.9   -55.6    1149        14.3
+RSI aninda 24 saat trend yonu                         -20.1   -15.8   -33.1   -58.5  -162.3   -57.4    1129        13.8
+24 saat trend yonu + 60 dk koruma                     -23.7   -17.5   -27.9   -58.2  -145.4   -54.0    1057        12.9
+rastgele yon (5 tohum ort.)                           -21.5    -6.7   -27.1   -47.9  -112.1   -42.7    1005        12.9
+sadece 24 saat trend yonunde geri donus               -10.5    -5.0    -7.8    -2.6   -19.5    -8.9     331         4.7
+sadece 4 saat trend yonunde geri donus                 -4.1    +3.3    -4.1    -3.0    +1.3    -1.3     199         3.1
+sadece 4 saat trend (%0.1 ustu) yonunde geri donus     -0.9    +4.0    +2.5    +0.5    +5.5    +2.4     122         2.2
+SURUM 61: sadece 2 saat trend (%0.1 ustu) yonunde      +2.5    +1.1    +0.8    +1.6    +4.9    +2.2      45         1.0
+
+$/GUN, ZOR TEST SPREADI 0.37 $                          2022    2023    2024    2025    2026   5 yil
+RSI geri donus + 60 dk trend koruma (surum 58-60)     -15.8   -20.3   -25.1   -38.6   -20.4   -24.2
+sadece 4 saat trend (%0.1 ustu) yonunde geri donus     -7.3    +2.8    -1.4    -4.7    -5.7    -3.2
+SURUM 61: sadece 2 saat trend (%0.1 ustu) yonunde      -0.9    +1.1    -3.3    -1.0    +3.4    -0.2
+
+TREND ILE BATMA (surum 55 sepetleri): 24 saat trendine ters sepetlerin %6.3'u 200 $ kaybediyor, trendle ayni olanlarin %5.3'u;
+surum 55 sepetlerinin %61.5'i 24 saat trendine ters. Sadece trend yonundeki geri donus batmayi sepet basina %3-5'e indiriyor.
+
+IZGARA (altin_yon_uzun_izgara.csv; RSI 70/30, 72/28, 75/25 x trend 2 / 4 / 8 / 24 saat x esik %0 / 0.1 / 0.2 x 60 dk koruma var /
+yok x gun hedefi 300 / 60 = 144 ayar, panel spreadi): 60'i arti. RSI 72/28 ile 5 yilin 5'inde arti olan tek ayar 2 saat %0.1
+(+2.15 $/gun, en kotu yil +0.79). 4 saat %0.1: +2.36 $/gun, gunde 2.2 sepet, 1-10 Ara +327.5 $; ama 2022 -0.88 ve zor testte -3.2.
+Ayar izgaradan secildi: gercek avantaj kucuk ve gelecekte de arti olacagi kesin degil.
+
+HESAP TESTI (altin_yon_uzun_hesap.csv; 200 $ ile baslar, dis para yok, risk bitince bot durur, gun +300; 22 islem gunluk 112 pencere,
+2022-24 / 2025-26; panel spreadi):
+                                     $/gun           22 gun sonu < 20 $   risk bitti (durdu)   1-10 Ara 2026 gunler
+surum 60 (60 dk koruma, bakiye lot)  -4.01 / -4.44   %64 / %53            %100 / %100          +160 +50 +320 +40 +300 +300 +265 +68 = +1502
+4 saat %0.1, bakiye lot              -0.46 / +1.95   %57 / %40            %88 / %98            +60 +95 -5 +20 +40 +0 -410 +0 = -200
+SURUM 61 (2 saat %0.1, bakiye lot)   +1.20 / +5.51   %36 / %37            %51 / %65            +100 +35 +20 +0 +20 +0 -35 +0 = +140
+surum 61, hep 0.03                   +0.95 / +1.74   %33 / %28            %49 / %65            ayni (+140)
+Zor test spreadinde surum 61 (bakiye lot): -0.09 / -0.37 $/gun; surum 60: -6.02 / -7.22.
+
+OZET:
+- Yon cok fark ediyor. Trendi takip etmek (momentum, o anki 4 / 24 saat trend yonu) rastgele yonden bile kotu: gunde -55 ile -65 $.
+- RSI geri donusu ama SADECE trendin yonunde (yukselen piyasada dusus sonrasi AL, dusen piyasada yukselis sonrasi SAT, yatayda yok)
+  5 yilin 5'inde arti: +2.2 $/gun (surum 58-60: -14.0). 200 $ kaybi 5 yilda 45 kez (surum 58-60: 451).
+- Bedeli: gunde ~1 sepet (surum 58-60: 6). 1-10 Aralik 2026'da +140 $ (surum 60: +1502).
+- Ortalama gunde 300 $ yapan ayar yine yok. Sadece demo.
+
+TAM CIKTI:
+ spread                                                           yon         net  gun_ort  arti_yil  yil  sepet_gun  kazanan  batma  sepet_basi_batma  trend4_ayni_batma  trend4_ters_batma  trend24_ayni_batma  trend24_ters_batma  trend24_ters_pay
+    0.0                                     RSI geri donus (surum 55)  -35673.196  -28.425         0    5     10.978    0.800  813.0            16.947              0.051              0.062               0.053               0.063             0.615
+    0.0             RSI geri donus + trend koruma 60 dk (surum 58-60)  -17559.469  -13.992         0    5      6.175    0.800  451.0            17.182              0.052              0.061               0.054               0.062             0.554
+    0.0                               RSI ters (momentum: 72 ustu AL)  -81054.042  -64.585         0    5     15.077    0.792 1241.0            15.247              0.066              0.063               0.066               0.065             0.342
+    0.0                                  RSI aninda 4 saat trend yonu  -69748.609  -55.577         0    5     14.334    0.793 1149.0            15.656              0.064              0.000               0.063               0.066             0.293
+    0.0                                 RSI aninda 24 saat trend yonu  -72098.735  -57.449         0    5     13.822    0.794 1129.0            15.364              0.063              0.071               0.065               0.000             0.000
+    0.0                        sadece 4 saat trend yonunde geri donus   -1625.420   -1.295         2    5      3.140    0.813  199.0            19.804              0.050              0.000               0.049               0.053             0.397
+    0.0                       sadece 24 saat trend yonunde geri donus  -11216.176   -8.937         0    5      4.691    0.803  331.0            17.785              0.051              0.060               0.056               0.000             0.000
+    0.0                       24 saat trend yonu + trend koruma 60 dk  -67825.624  -54.044         0    5     12.882    0.793 1057.0            15.295              0.064              0.071               0.065               0.000             0.000
+    0.0            sadece 4 saat trend (%0.1 ustu) yonunde geri donus    2958.286    2.357         4    5      2.151    0.817  122.0            22.123              0.045              0.000               0.045               0.045             0.348
+    0.0 sadece 2 saat trend (%0.1 ustu) yonunde geri donus (SURUM 61)    2698.850    2.150         5    5      0.951    0.812   45.0            26.533              0.033              0.051               0.041               0.033             0.408
+    0.0                                   rastgele yon (5 tohum ort.)  -53544.459  -42.665         0    5     12.866    0.797 1005.0            16.066              0.062              0.062               0.062               0.063             0.497
+    0.0                                     RSI geri donus (surum 55)  -64121.069  -51.092         0    5     10.476    0.788  890.0            14.772              0.059              0.070               0.065               0.069             0.612
+    0.0             RSI geri donus + trend koruma 60 dk (surum 58-60)  -30386.965  -24.213         0    5      5.998    0.791  490.0            15.363              0.062              0.067               0.064               0.066             0.555
+    0.0                               RSI ters (momentum: 72 ustu AL) -125364.605  -99.892         0    5     14.539    0.779 1382.0            13.203              0.076              0.072               0.074               0.079             0.343
+    0.0                                  RSI aninda 4 saat trend yonu -108692.681  -86.608         0    5     13.878    0.782 1272.0            13.693              0.073              0.000               0.072               0.075             0.292
+    0.0                                 RSI aninda 24 saat trend yonu -103049.674  -82.111         0    5     13.282    0.781 1221.0            13.652              0.071              0.081               0.073               0.000             0.000
+    0.0                        sadece 4 saat trend yonunde geri donus   -8763.155   -6.983         0    5      3.045    0.803  219.0            17.452              0.057              0.000               0.057               0.057             0.398
+    0.0                       sadece 24 saat trend yonunde geri donus  -24558.739  -19.569         0    5      4.551    0.790  376.0            15.191              0.058              0.071               0.066               0.000             0.000
+    0.0                       24 saat trend yonu + trend koruma 60 dk -103682.003  -82.615         0    5     12.346    0.779 1165.0            13.300              0.074              0.080               0.075               0.000             0.000
+    0.0            sadece 4 saat trend (%0.1 ustu) yonunde geri donus   -3999.591   -3.187         1    5      2.096    0.804  145.0            18.138              0.055              0.000               0.058               0.049             0.347
+    0.0 sadece 2 saat trend (%0.1 ustu) yonunde geri donus (SURUM 61)    -194.043   -0.155         2    5      0.934    0.802   55.0            21.309              0.039              0.069               0.055               0.035             0.410
+    0.0                                   rastgele yon (5 tohum ort.)  -89002.762  -70.919         0    5     12.395    0.784 1113.6            13.969              0.073              0.071               0.072               0.071             0.496
+yil                                                                      2022   2023   2024    2025    2026
+spread   yon                                                                                               
+0.000054 24 saat trend yonu + trend koruma 60 dk                       -23.68 -17.50 -27.87  -58.20 -145.44
+         RSI aninda 24 saat trend yonu                                 -20.08 -15.83 -33.10  -58.51 -162.31
+         RSI aninda 4 saat trend yonu                                  -34.22 -18.46 -34.97  -59.75 -132.87
+         RSI geri donus (surum 55)                                      -8.35 -17.30 -13.20  -35.58  -68.24
+         RSI geri donus + trend koruma 60 dk (surum 58-60)              -9.59 -15.06 -17.33  -21.70   -5.45
+         RSI ters (momentum: 72 ustu AL)                               -28.48 -12.52 -26.59  -86.05 -172.12
+         rastgele yon (5 tohum ort.)                                   -21.53  -6.68 -27.09  -47.92 -112.06
+         sadece 2 saat trend (%0.1 ustu) yonunde geri donus (SURUM 61)   2.47   1.15   0.79    1.65    4.88
+         sadece 24 saat trend yonunde geri donus                       -10.52  -4.99  -7.78   -2.61  -19.49
+         sadece 4 saat trend (%0.1 ustu) yonunde geri donus             -0.88   4.04   2.53    0.52    5.49
+         sadece 4 saat trend yonunde geri donus                         -4.10   3.30  -4.06   -3.00    1.32
+0.000100 24 saat trend yonu + trend koruma 60 dk                       -39.53 -20.30 -46.21 -109.05 -200.81
+         RSI aninda 24 saat trend yonu                                 -29.45 -20.05 -44.45 -110.55 -208.54
+         RSI aninda 4 saat trend yonu                                  -44.45 -13.71 -61.04 -112.91 -203.67
+         RSI geri donus (surum 55)                                     -18.40 -32.96 -41.65  -60.70 -101.80
+         RSI geri donus + trend koruma 60 dk (surum 58-60)             -15.84 -20.25 -25.06  -38.62  -20.39
+         RSI ters (momentum: 72 ustu AL)                               -41.84 -22.18 -57.21 -127.33 -254.41
+         rastgele yon (5 tohum ort.)                                   -27.87 -22.39 -42.92  -93.31 -169.88
+         sadece 2 saat trend (%0.1 ustu) yonunde geri donus (SURUM 61)  -0.88   1.09  -3.29   -0.98    3.44
+         sadece 24 saat trend yonunde geri donus                       -11.47 -11.11 -16.99  -24.53  -33.84
+         sadece 4 saat trend (%0.1 ustu) yonunde geri donus             -7.33   2.81  -1.43   -4.70   -5.74
+         sadece 4 saat trend yonunde geri donus                         -6.90  -1.84  -9.15  -12.48   -4.37
+yil                                                                      2022   2023   2024   2025   2026
+spread   yon                                                                                             
+0.000054 24 saat trend yonu + trend koruma 60 dk                        119.0  115.0  171.0  268.0  384.0
+         RSI aninda 24 saat trend yonu                                  121.0  116.0  180.0  284.0  428.0
+         RSI aninda 4 saat trend yonu                                   138.0  128.0  186.0  285.0  412.0
+         RSI geri donus (surum 55)                                       98.0   98.0  128.0  202.0  287.0
+         RSI geri donus + trend koruma 60 dk (surum 58-60)               72.0   79.0   96.0  116.0   88.0
+         RSI ters (momentum: 72 ustu AL)                                137.0  127.0  189.0  328.0  460.0
+         rastgele yon (5 tohum ort.)                                    119.6  104.4  162.6  249.8  368.6
+         sadece 2 saat trend (%0.1 ustu) yonunde geri donus (SURUM 61)    7.0    7.0    8.0   11.0   12.0
+         sadece 24 saat trend yonunde geri donus                         55.0   42.0   56.0   74.0  104.0
+         sadece 4 saat trend (%0.1 ustu) yonunde geri donus              24.0   15.0   19.0   31.0   33.0
+         sadece 4 saat trend yonunde geri donus                          37.0   24.0   38.0   49.0   51.0
+0.000100 24 saat trend yonu + trend koruma 60 dk                        130.0  112.0  180.0  311.0  432.0
+         RSI aninda 24 saat trend yonu                                  127.0  114.0  185.0  329.0  466.0
+         RSI aninda 4 saat trend yonu                                   148.0  118.0  203.0  330.0  473.0
+         RSI geri donus (surum 55)                                      105.0  110.0  148.0  216.0  311.0
+         RSI geri donus + trend koruma 60 dk (surum 58-60)               78.0   82.0  101.0  129.0  100.0
+         RSI ters (momentum: 72 ustu AL)                                148.0  130.0  207.0  357.0  540.0
+         rastgele yon (5 tohum ort.)                                    121.4  113.0  170.6  289.2  419.4
+         sadece 2 saat trend (%0.1 ustu) yonunde geri donus (SURUM 61)   10.0    7.0   12.0   13.0   13.0
+         sadece 24 saat trend yonunde geri donus                         54.0   49.0   64.0   95.0  114.0
+         sadece 4 saat trend (%0.1 ustu) yonunde geri donus              30.0   15.0   22.0   35.0   43.0
+         sadece 4 saat trend yonunde geri donus                          38.0   29.0   41.0   58.0   53.0
+  rsi  trend_dk  esik_pct  koruma60  gun_hedef  gun_ort  arti_yil  en_kotu_yil  2022  2023  2024  2025  2026  sepet_gun  sepet_basi_batma  aralik_net  aralik_batma
+75/25       480       0.2     False       60.0     2.58         3        -1.52 -1.09  3.71 -1.52  3.63  8.19       1.24             25.48       135.0             0
+70/30       120       0.1      True       60.0     2.49         4        -2.45  1.96  0.39 -2.45  6.23  6.53       1.29             25.65       145.0             0
+75/25       480       0.1     False       60.0     2.36         5         0.55  0.55  1.97  0.94  1.49  6.97       1.63             23.48       130.0             0
+72/28       240       0.1     False      300.0     2.36         4        -0.88 -0.88  4.04  2.53  0.52  5.49       2.15             22.12       327.5             0
+75/25       240       0.0     False      300.0     2.35         5         0.47  1.82  2.89  4.26  0.47  2.25       1.65             22.81       175.0             0
+72/28       240       0.1      True       60.0     2.28         4        -2.57  3.71  6.50  0.70 -2.57  3.25       1.55             23.39       115.0             0
+75/25       240       0.0     False       60.0     2.24         4        -0.31  1.30  3.67  4.03 -0.31  2.44       1.57             22.97       160.0             0
+75/25       480       0.2     False      300.0     2.18         3        -1.00 -0.71  3.76 -1.00  0.72  8.24       1.32             24.04       135.0             0
+72/28       120       0.1     False      300.0     2.15         5         0.79  2.47  1.15  0.79  1.65  4.88       0.95             26.53       140.0             0
+72/28       240       0.1      True      300.0     2.11         4        -2.72  3.25  6.67  0.47 -2.72  3.07       1.59             22.93       115.0             0
+70/30       120       0.1      True      300.0     2.03         3        -2.34  2.47 -1.51 -2.34  6.76  4.95       1.34             24.65        40.0             1
+70/30       120       0.2     False       60.0     1.94         3        -0.97  3.31 -0.86 -0.97  4.14  4.32       0.76             26.33       145.0             0
+75/25       480       0.1     False      300.0     1.90         5         0.08  0.08  1.00  1.95  0.76  5.76       1.74             22.27       130.0             0
+72/28       120       0.1     False       60.0     1.88         5         0.79  2.18  1.01  0.79  1.43  4.14       0.92             26.20       105.0             0
+72/28       240       0.2      True      300.0     1.74         4        -0.17 -0.17  0.37  4.07  2.35  1.94       0.99             24.25        75.0             0
+izgara arti: 60 / 144
+ spread                        yon                         lot  gun_a  bitti_a  durdu_a  gun300_a  gun_b  bitti_b  durdu_b  gun300_b  aralik_net                        aralik_gunler
+    0.0 surum 58-60 (60 dk koruma)                    hep 0.03 -3.407    0.478    1.000     0.000 -0.944    0.349    1.000     0.001       575.0     +160 +40 +92 +60 +75 +80 +55 +12
+    0.0 surum 58-60 (60 dk koruma) bakiyeye gore (surum 60-61) -4.010    0.638    1.000     0.018 -4.444    0.535    1.000     0.020      1502.5 +160 +50 +320 +40 +300 +300 +265 +68
+    0.0                4 saat %0.1                    hep 0.03 -1.716    0.435    0.855     0.000  1.985    0.186    0.953     0.000       327.5        +60 +95 -5 +20 +40 +0 +70 +48
+    0.0                4 saat %0.1 bakiyeye gore (surum 60-61) -0.456    0.565    0.884     0.004  1.946    0.395    0.977     0.024      -200.0        +60 +95 -5 +20 +40 +0 -410 +0
+    0.0 4 saat %0.1 + 60 dk koruma                    hep 0.03 -0.925    0.377    0.826     0.000  0.742    0.326    0.860     0.000       115.0        +60 +55 +20 +20 +0 +0 +10 -50
+    0.0 4 saat %0.1 + 60 dk koruma bakiyeye gore (surum 60-61)  1.023    0.493    0.812     0.002  4.905    0.581    0.837     0.010       115.0        +60 +55 +20 +20 +0 +0 +10 -50
+    0.0     2 saat %0.1 (SURUM 61)                    hep 0.03  0.948    0.333    0.493     0.000  1.738    0.279    0.651     0.000       140.0        +100 +35 +20 +0 +20 +0 -35 +0
+    0.0     2 saat %0.1 (SURUM 61) bakiyeye gore (surum 60-61)  1.202    0.362    0.507     0.000  5.510    0.372    0.651     0.005       140.0        +100 +35 +20 +0 +20 +0 -35 +0
+    0.0 surum 58-60 (60 dk koruma)                    hep 0.03 -3.919    0.507    1.000     0.000 -1.953    0.372    1.000     0.001       560.0     +110 +80 +88 +60 +75 +80 +55 +12
+    0.0 surum 58-60 (60 dk koruma) bakiyeye gore (surum 60-61) -6.022    0.652    1.000     0.009 -7.221    0.605    1.000     0.011      1487.5 +110 +70 +280 +95 +300 +300 +265 +68
+    0.0                4 saat %0.1                    hep 0.03 -2.654    0.435    0.884     0.000 -0.253    0.326    0.953     0.000       327.5        +60 +95 -5 +20 +40 +0 +70 +48
+    0.0                4 saat %0.1 bakiyeye gore (surum 60-61) -2.993    0.551    0.913     0.002 -4.175    0.442    1.000     0.012      -200.0        +60 +95 -5 +20 +40 +0 -410 +0
+    0.0 4 saat %0.1 + 60 dk koruma                    hep 0.03 -2.086    0.406    0.841     0.000 -2.485    0.442    0.930     0.000       115.0        +60 +55 +20 +20 +0 +0 +10 -50
+    0.0 4 saat %0.1 + 60 dk koruma bakiyeye gore (surum 60-61) -3.785    0.565    0.870     0.000 -0.140    0.558    0.907     0.006       115.0        +60 +55 +20 +20 +0 +0 +10 -50
+    0.0     2 saat %0.1 (SURUM 61)                    hep 0.03  0.118    0.362    0.522     0.000 -0.772    0.395    0.744     0.000       140.0        +100 +35 +20 +0 +20 +0 -35 +0
+    0.0     2 saat %0.1 (SURUM 61) bakiyeye gore (surum 60-61) -0.095    0.391    0.551     0.000 -0.373    0.442    0.767     0.001       140.0        +100 +35 +20 +0 +20 +0 -35 +0
+4 sn

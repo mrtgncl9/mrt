@@ -223,6 +223,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 58 | `Experts/BTC_58_Altin_Koruma.mq5` | Istek: "bot zarar etmeye basladi, guzel cozum bul": surum 57 + TREND KORUMA (son 60 dk fiyat %0.25'ten fazla yukari = SAT yok, asagi = AL yok) + GUNLUK HEDEF +60 $ (sonra o gun yeni sepet yok; 57: 300) + KURTARMA (sepet -150 $ gorurse hedef -50 $) + en gec 15 dk zorla giris KAPALI; magic 20261550. Test (altin_zarar_cozum.py, 360 ayar): -7.04 / -2.20 $/gun (panel; 56: -16.51 / -72.74), 200 $ gitmesi 4.3 / 4.3 kez / 22 gun (56: 14.7 / 28.4), 1-10 Aralik 2026 +315 $; bedeli: ilk sepet medyan 60 dk, gunde ~3 sepet. Iki donemde de arti degil. Sadece demo |
 | 59 | `Experts/BTC_59_Altin_Gun_300.mq5` | Kullanici surum 58'i testte gordu: "niye 60 dolar kar olunca duruyor, 300 olunca duracakti", "gunluk 300 kazanmak en az": surum 58 aynen + gunluk hedef +300 $ (58: +60); magic 20261560. Test (altin_gunluk_300.py): +300 olan gun %0 / %0.3 (bir gunde 15 kayipsiz sepet gerekir), 200 $ giden gun %30 / %34 (58: %18 / %17), -14.97 / -14.17 $/gun (58: -7.04 / -2.20), 1-10 Aralik 2026 +575 $ (58: +315). Lot buyutmek +300 gununu %1-5'e cikarir ama 200 $ giden gun %62-72. Sadece demo |
 | 60 | `Experts/BTC_60_Altin_Bakiye_Lot.mq5` | Kullanici surum 58 Strategy Tester raporunu gonderdi (1-14 Ara 2026, gercek tik: +841.47 $, 9 gun; +344.76 $ tek Fed dakikasi sepetinden) ve "gunluk bunu 300 kazanacak ayar yapmaliyiz" dedi: surum 59 + LOT BAKIYEYE GORE (her 200 $ = 0.03 lot, en fazla 0.15; sepet hedefi, kurtarma, kilit ve tur riski de ayni kat); magic 20261570. Test (altin_gun_300_lot.py, 200 $ hesap, dis para yok): 1-10 Aralik +1502 $ (8 gunun 3'unde +300; surum 59 +575), ama 4 yilda 22 gunluk pencerelerin %64 / %53'unde hesap 20 $ altinda (59: %48 / %35), +300 gun %1.8 / %2.0. Ortalama gunde 300 yapan ayar yok. Sadece demo |
+| 61 | `Experts/BTC_61_Altin_Trend_Yonu.mq5` | Kullanici: "yon fark yiyor, uzun test yap gorursun". 5 yillik yon testi (altin_yon_uzun.py, 2022 - 10 Ara 2026, giris ani hep RSI 72/28, sadece yon degisir): trendi takip etmek (momentum, 4 / 24 saat trend yonu) rastgeleden kotu (-55 ile -65 $/gun), surum 58-60 -14.0 $/gun; RSI geri donusu SADECE son 2 saat trendinin yonunde (%0.1 ustu yukari = sadece AL, asagi = sadece SAT, yatayda yok) 5 yilin 5'inde arti: +2.2 $/gun, 200 $ kaybi 45 kez (58-60: 451). Surum 60 + bu filtre (`InpTrendDirMin` 120, `InpTrendDirPct` 0.10), 60 dk koruma kapali; magic 20261580. Bedeli gunde ~1 sepet; 1-10 Ara 2026 +140 $ (surum 60: +1502). Gun hedefi +300 aynen. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2491,3 +2492,40 @@ Test (`Tools/research/altin_gun_300_lot.py` / `.txt` / `.csv`; hesap 200 $ ile b
 
 - Aralik'ta bakiye buyudukce gunde ~300'e cikiyor; 4 yillik testte her 22 gunluk pencerede risk en az bir kez bitiyor ve hesaplarin
   yarisindan fazlasi 20 $ altinda kaliyor. Ortalama gunde 300 $ yapan ayar yok (0/112 pencere). Sadece demo.
+
+## 61 - Altin Trend Yonu (istek: yon fark yiyor, uzun test yap gorursun)
+
+Uzun yon testi (`Tools/research/altin_yon_uzun.py` / `.txt` / `.csv` / `_yil.csv` / `_izgara.csv` / `_hesap.csv`): surum 58-60 sepeti
+(5 x 0.03 ayni anda, stop yok, +20 $, kurtarma, kilit, gun +300, 200 $ biterse yeniden 200 $), Ocak 2022 - 10 Aralik 2026, 1255 islem
+gunu. Giris ani hep M1 RSI 72/28; sadece yon degisir. $/gun, panel spreadi 0.20 $:
+
+| yon | 2022 | 2023 | 2024 | 2025 | 2026 | 5 yil $/gun | 200 $ gitti | sepet/gun |
+|---|---|---|---|---|---|---|---|---|
+| RSI geri donus (surum 55) | -8.4 | -17.3 | -13.2 | -35.6 | -68.2 | -28.4 | 813 | 11.0 |
+| + 60 dk trend koruma (surum 58-60) | -9.6 | -15.1 | -17.3 | -21.7 | -5.4 | -14.0 | 451 | 6.2 |
+| RSI ters (momentum) | -28.5 | -12.5 | -26.6 | -86.1 | -172.1 | -64.6 | 1241 | 15.1 |
+| o anki 4 saat trend yonu | -34.2 | -18.5 | -35.0 | -59.8 | -132.9 | -55.6 | 1149 | 14.3 |
+| rastgele yon | -21.5 | -6.7 | -27.1 | -47.9 | -112.1 | -42.7 | 1005 | 12.9 |
+| sadece 4 saat trend (%0.1 ustu) yonunde geri donus | -0.9 | +4.0 | +2.5 | +0.5 | +5.5 | +2.4 | 122 | 2.2 |
+| **surum 61: sadece 2 saat trend (%0.1 ustu) yonunde geri donus** | **+2.5** | **+1.1** | **+0.8** | **+1.6** | **+4.9** | **+2.2** | **45** | **1.0** |
+
+Zor test spreadinde (0.37 $) surum 61 -0.2 $/gun (yillar -0.9 +1.1 -3.3 -1.0 +3.4), surum 58-60 -24.2. Ayar 144 ayarlik izgaradan
+secildi (60'i arti): avantaj kucuk, gelecekte de arti olacagi kesin degil.
+
+`Experts/BTC_61_Altin_Trend_Yonu.mq5` — surum 60 aynen (5 emir ayni anda, stop yok, RSI 72/28, kurtarma, kasa, gun +300, lot bakiyeye
+gore) + TREND YONU: her 1 dk mum kapanisinda son `InpTrendDirMin` (120) dk fiyat degisimi `InpTrendDirPct` (%0.10, ~3.7 $) ustu yukari
+ise sadece AL (RSI 28 alti), asagi ise sadece SAT (RSI 72 ustu), arada sepet yok. 60 dk trend koruma kapali (`InpTrendGuardPct` 0).
+Panel "RSI / 2 saat trend" satiri `RSI 64 | +0.15% AL`; durum satiri `2 saat yukari: RSI 28 alti AL bekler` / `2 saat yatay: sepet yok,
+bekler` / `RSI 75 ama 2 saat yukari: SAT yok`. `InpTrendDirMin` 0 = surum 60; 240 = 4 saat (gunde ~2 sepet, zor testte -3.2 $/gun).
+Magic 20261580.
+
+Hesap testi (200 $ ile baslar, dis para yok, risk bitince durur; 22 islem gunluk pencereler 2022-24 / 2025-26; panel spreadi):
+
+| ayar | $/gun | 22 gun sonu < 20 $ | risk bitti (durdu) | 1-10 Ara 2026 gunler |
+|---|---|---|---|---|
+| surum 60 | -4.01 / -4.44 | %64 / %53 | %100 / %100 | +160 +50 +320 +40 +300 +300 +265 +68 = +1502 |
+| **surum 61 (lot bakiyeye gore)** | **+1.20 / +5.51** | **%36 / %37** | **%51 / %65** | **+100 +35 +20 +0 +20 +0 -35 +0 = +140** |
+| surum 61, hep 0.03 | +0.95 / +1.74 | %33 / %28 | %49 / %65 | ayni (+140) |
+
+- Yon cok fark ediyor: sadece trend yonundeki geri donus uzun vadede kaybi kesiyor. Bedeli: gunde ~1 sepet, bazen saatlerce bekler;
+  Aralik'ta surum 60'tan cok daha az kar. Ortalama gunde 300 $ yapan ayar yine yok. Sadece demo.
