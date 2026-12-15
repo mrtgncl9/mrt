@@ -214,6 +214,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 49 | `Experts/BTC_49_Altin_Kademeli.mq5` | Kullanici surum 46'yi canli demoda calistirdi (14 Aralik: 14/14 sepet, +267.80 $; son SAT sepeti 3660.5'ten 7 islem birden acildi, altin 3669.6'ya cikti, ~-190 $, sonra karda kapandi) ve "islem girdi yere bak, bakiye yetmese hesap biterdi, cozum ne" dedi: surum 48 + KADEMELI GIRIS (sepet 1 islemle acilir, fiyat en kotu giristen her 6 $ ters gidince 1 islem eklenir, en fazla turdaki riskli para / 100 $), sepet +20 $, magic 20261460. Test: kademeli 6 $ hepsi birdenden 160 ayarin %91'inde iyi; bu ayar -3.21 / -2.14 $/gun, 22 gunde 200 $ giden 2.6 / 6.9 (surum 48: -5.77 / -4.35, 3.5 / 11.3), 1-10 Aralik 2026 +240 $. Iki donemde de arti degil. Sadece demo |
 | 50 | `Experts/BTC_50_Altin_Iki_Islem.mq5` | Istek: "son surum iyi hos ta tek islem aciyor": surum 49 + sepet 2 islemle AYNI ANDA acilir (InpFirstTrades 2; +20 $ icin ~3.3 $ yeterli), tur kari artinca ek islemler her 3 $ terste, magic 20261470. Test (252 ayar): ilk islem sayisi arttikca zarar artiyor (1: -4.08 / -11.46, 2: -6.73 / -14.22, hepsi: -17.78 / -43.40 $/gun ortalama); bu ayar -6.07 / -2.54 $/gun, 22 gunde 200 $ giden 3.2 / 7.7, gunde 7.7 islem, 1-10 Aralik 2026 -400 $ (surum 49: -3.21 / -2.14, 2.6 / 6.9, 4.9 islem, +240 $). Sadece demo |
 | 51 | `Experts/BTC_51_Altin_Hizli_Sepet.mq5` | Istek: "amac bir mumda hemen 20 dolar kar toplamak, dakikalarca degil; her mum asagi dik inmez": surum 50 + sepet InpMaxOpen (8) x 0.03 lot AYNI ANDA acilir (HEPSI, paraya bakmadan), +20 $ icin ~1.2 $ hareket yeter; RSI yonu, kar kilidi, kasa, kendi devam; magic 20261480. Test: 8 islemde +20 $ medyan 2 dk, %67'si 5 dk icinde, %90.7 kazanan ama her ~11 sepette 200 $ gidiyor; -33.56 / -138.64 $/gun, 1-10 Aralik 2026 -1 775 $ (4 islem: 6 dk, -14.64 / -45.13; 2 islem: 16 dk, -7.22 / -3.65). Sadece demo |
+| 52 | `Experts/BTC_52_Altin_Piyasaya_Gore.mq5` | Istek: "ver daha iyi surum olarak": surum 51 + ISLEM SAYISI PIYASAYA GORE: sepet acilirken son 60 dk fiyat araligi olculur, islem = 40 / aralik $ (5 $ = 8, 10 $ = 4, 20 $ = 2, 40 $+ = 1), hepsi ayni anda; RSI yonu, +20 $, kar kilidi, kasa, kendi devam; magic 20261490. Test (panel spreadi 0.20 $): -4.64 / -1.48 $/gun (surum 51: -19.32 / -95.88), +20 $ medyan 11 dk, gunde ~23 islem, 22 gunde 200 $ 6.5 / 7.3 kez gidiyor (51: 10.6 / 23.1), 1-10 Aralik 2026 +200 $; test spreadinde -10.66 / -14.22. Sakin piyasa filtresi, her sepet kasaya ve spread testleri de burada. Iki donemde de arti degil. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2253,3 +2254,38 @@ Test (`Tools/research/altin_hizli_sepet.py` / `.txt` / `.csv`; 200 $, kilitte ka
 - "Her mum dik inmez" dogru: 8 islemde 100 sepetin ~91'i dakikalar icinde +20 $. Ama ~9'u 200 $'i (ve kilitlenmemis tur karini)
   goturuyor; toplam eksi. 8 islem: gunde ~7.7 sepet / 68 islem, 22 gunde 200 $ 11.7 / 26.5 kez gitti.
 - Ayni tablo uyum4 / 5 dk geri donus / rastgele yonde daha kotu (`altin_hizli_sepet.txt`). Islem sayisi azaldikca zarar azaliyor. Sadece demo.
+
+## 52 - Altin Piyasaya Gore (istek: daha iyi surum)
+
+Kullanici (surum 51'den sonra): "Ver daha iyi surum olarak."
+
+Once surum 51'in neden zararda oldugu olculdu (4 test, hepsi `Tools/research/`):
+
+- **Spread** (`altin_spread_etkisi`): yonsuz piyasada sepetin ortalama sonucu ~ -(odenen spread). 8 x 0.03 lot = 24 ons; sepet basina
+  test spreadinde -9.59 $, panelde gorulen 0.20 $ spreadde -6.01 $, Raw hesapta -3.65 $, sifir spreadde -2.56 $. Sifir spreadde bile
+  2025-26 eksi (-54.76 $/gun): altin yukselirken asiri uctan terse acilan sepetler daha cok 200 $ kaybediyor.
+- **Her sepet kasaya** (`altin_her_sepet_kasa`): her kazanan sepetin kari hemen kasaya - yardim etmiyor (sepet basina -10.00 $, kilitte -9.59 $).
+- **Sakin piyasa filtresi** (`altin_sakin_piyasa`): sepet sadece son 60 / 15 dk araligi kucukken acilir. Zarar azaliyor (8 islem, 60 dk
+  < %35lik: -2.60 / -4.69 $/gun) ama gunde 0.3-0.8 sepet, +20 $ medyan 21-29 dk, RSI'da 1-10 Aralik 2026'da hic sepet yok: bot bos bekler.
+- **Piyasaya gore islem sayisi** (`altin_piyasaya_gore`): islem = X / son 60 dk aralik $ (en az 1, en fazla 8). En iyisi X = 40.
+
+`Experts/BTC_52_Altin_Piyasaya_Gore.mq5` — surum 51 aynen (stop yok, RSI asiri uc geri donus yonu, hepsi ayni anda, sepet +20 $,
+kar kilidi %75 / 100 $, kasa, kendi devam) + sepet acilirken kapanan son 60 mumun en yuksek - en dusuk araligi olculur:
+`islem = InpRangeUSDPerTrade (40) / aralik`, en az 1, en fazla `InpMaxOpen` (8). Aralik 5 $ = 8 islem, 10 $ = 4, 13 $ = 3, 20 $ = 2,
+40 $ ve ustu = 1. Panelde "RSI / 60 dk aralik" satiri: `RSI 52 | 12.4 $ = 3 islem`. `InpRangeUSDPerTrade` 60 = daha hizli (medyan 6 dk),
+0 = surum 51 gibi hep 8. Magic 20261490.
+
+Test (`altin_piyasaya_gore.py` / `.txt` / `.csv`; 200 $, kilitte kar cekilir, 200 $ biterse yeniden 200 $; RSI yonu):
+
+| islem sayisi | spread | $/gun (2022-24 / 2025-26) | +20 $ medyan | islem / gun | 200 $ gitmesi (22 gunde) | 1-10 Ara 2026 |
+|---|---|---|---|---|---|---|
+| hep 8 (surum 51) | panel 0.20 $ | -19.32 / -95.88 | 2 dk | 70 | 10.6 / 23.1 | -1 040 $ |
+| hep 2 | panel 0.20 $ | -5.82 / -1.86 | 15 dk | 7 | 3.2 / 7.7 | -115 $ |
+| 30 / aralik | panel 0.20 $ | -1.67 / -10.66 | 18 dk | 13 | 4.5 / 6.9 | +110 $ |
+| **40 / aralik (surum 52)** | **panel 0.20 $** | **-4.64 / -1.48** | **11 dk** | **23** | **6.5 / 7.3** | **+200 $** |
+| 60 / aralik | panel 0.20 $ | -7.40 / -1.62 | 6 dk | 36 | 8.3 / 8.7 | -535 $ |
+| hep 8 (surum 51) | test %0.01 | -33.56 / -138.64 | 2 dk | 68 | 11.7 / 26.5 | -1 775 $ |
+| 40 / aralik (surum 52) | test %0.01 | -10.66 / -14.22 | 12 dk | 22 | 6.9 / 8.2 | -15 $ |
+
+- Surum 51'e gore zarar 2022-24'te ~4, 2025-26'da ~65 kat az; sakinde 8 islem, hareketlide 1-2 islem.
+- 5 dk geri donus / uyum4 / rastgele yonde piyasaya gore boy da eksi. 4 testteki 416 ayardan iki donemde de arti olan yok. Sadece demo.
