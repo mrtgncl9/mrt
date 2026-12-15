@@ -1,0 +1,40 @@
+RISK BITINCE NE OLSUN (altin_yeni_gun.py): 200 $ ile baslayan hesap, dis para yok. Sepet surum 56 (5 x 0.03 ayni anda, RSI 72/28,
+en gec 15 dk sonra RSI tarafi, +20 $, kilit 100 $ / %75, turda risk 200 $) ve 3 x 0.03; spread panel 0.20 $.
+22 islem gunluk 112 pencere (2022-24 = a, 2025-26 = b) + 1-10 Ara 2026 (veri 10 Aralik'ta bitiyor).
+son_medyan / son_ort: 22 gun sonu bakiye $; ustu_200: 200 $ ustunde bitiren pay; yarisi: 100 $ altina dusen pay;
+bitti: 20 $ altinda biten pay (hesap fiilen bitti); risk_bitti: 22 gunde kac kez 200 $ (ya da kalan) gitti; sepet: 22 gunde sepet.
+
+--- 5 x 0.03
+risk bitince                           donem          son_medyan  son_ort  ustu_200   yarisi   bitti risk_bitti   sepet
+risk bitince dur (surum 56)            2022-24             116.9    165.8       35%      43%     33%        1.0    15.2
+risk bitince dur (surum 56)            2025-26              46.4    109.0       16%      70%     42%        1.0    11.8
+risk bitince dur (surum 56)            1-10 Ara 2026       362.8    362.8      100%       0%      0%        1.0    39.0
+ertesi gun kasadan 200 $ (surum 57)    2022-24              -4.9     21.6        3%      94%     93%        3.4    40.3
+ertesi gun kasadan 200 $ (surum 57)    2025-26              -5.5     22.4        5%      95%     95%        3.0    34.2
+ertesi gun kasadan 200 $ (surum 57)    1-10 Ara 2026       220.0    220.0      100%       0%      0%        5.0    92.0
+hemen kasadan 200 $                    2022-24              -7.3     71.9       10%      90%     90%        4.0    54.7
+hemen kasadan 200 $                    2025-26              -6.6     36.7        5%      95%     95%        3.7    48.1
+hemen kasadan 200 $                    1-10 Ara 2026       -13.2    -13.2        0%     100%    100%        4.0    45.0
+
+--- 3 x 0.03
+risk bitince                           donem          son_medyan  son_ort  ustu_200   yarisi   bitti risk_bitti   sepet
+risk bitince dur (surum 56)            2022-24              77.6    141.3       33%      57%     41%        1.0    13.2
+risk bitince dur (surum 56)            2025-26             125.2    159.5       33%      42%     33%        1.0    15.0
+risk bitince dur (surum 56)            1-10 Ara 2026        73.0     73.0        0%     100%      0%        1.0    10.0
+ertesi gun kasadan 200 $ (surum 57)    2022-24              -2.0     78.7       16%      84%     84%        2.4    29.0
+ertesi gun kasadan 200 $ (surum 57)    2025-26              -4.5     91.7        9%      91%     91%        3.4    46.6
+ertesi gun kasadan 200 $ (surum 57)    1-10 Ara 2026        -1.5     -1.5        0%     100%    100%        2.0    10.0
+hemen kasadan 200 $                    2022-24              -3.4     91.0       13%      86%     84%        2.7    34.3
+hemen kasadan 200 $                    2025-26              -9.6    157.0       16%      84%     84%        5.0    80.5
+hemen kasadan 200 $                    1-10 Ara 2026        -8.6     -8.6        0%     100%    100%        2.0    12.0
+
+OZET:
+- Kasayi koruyan sey DURMAK. Surum 56 sepetinde risk bitince durunca 22 gun sonunda medyan 117 $ (2022-24) / 46 $ (2025-26);
+  hesaplarin %33 / %42'si 20 $ altinda bitiyor (once kasa birikmeden 200 $ gidiyor).
+- Risk bitince ertesi gun KASADAN yeni 200 $ ile devam (surum 57 InpRestartNewDay = true): hesaplarin %93 / %95'i 22 gunde 20 $ altinda;
+  medyan bakiye -5 / -6 $. Hemen devam: %90 / %95. 3 x 0.03 sepet de ayni: %84 / %91.
+- 1-10 Ara 2026: dur = 363 $ (kullanicinin 1-14 Ara Strategy Tester sonucu 355.17 $ ile uyumlu), ertesi gun devam = 220 $ (5 kez risk bitti),
+  hemen devam = -13 $.
+- Surum 57 varsayilani: risk bitince durur; hesaba en az 50 $ YATIRILINCA kendi baslar ve riske sadece yatan para girer (eski bakiye korunur).
+  Bu, kasa korunarak devam etmenin tek yolu; ama surum 56 sepeti 2025-26'da gunde ~1.3 kez 200 $ kaybediyor (-72.74 $/gun, altin_hemen_gir.txt).
+- Not: risk bitince bakiye kasanin ~15 $ altinda kalabiliyor (355.17 / 370.20): 5 x 0.03 sepet hizli, kapanis sinirdan sonraki tikte oluyor.

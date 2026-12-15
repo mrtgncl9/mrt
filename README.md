@@ -219,6 +219,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 54 | `Experts/BTC_54_Altin_Kucuk_Emir.mq5` | Istek: "sinyal buldu diyelim, tek emir mi acacak? Bizim amac cok emir ama patlamamak": surum 53 + HER EMIR 0.01 LOT, en az `InpMinOrders` 3, en fazla 24 emir ayni anda (emir = 30 / son 60 dk aralik $; 10 $+ = 3, 5 $ = 6, 3 $ = 10); magic 20261510. Test: emir sayisi / lot ne olursa olsun her ~16 sepetten 1i 200 $i bitiriyor; bu ayar -1.71 / -1.10 $/gun (panel), -1.13 / -3.94 (test), 22 gunde 200 $ 1.8 / 6.1 kez (53: 6.5 / 8.0), +20 $ medyan 42 dk, 1-10 Aralik 2026 +350 $. Iki donemde de arti degil. Sadece demo |
 | 55 | `Experts/BTC_55_Altin_Bes_Emir.mq5` | Istek: "en dusuk 0.03 lot, gerekirse emir sayisi 5 olmali; maksat islem girdik mi uzun sure beklememek": surum 54 + her emir 0.03 lot, sinyalde HEP 5 emir ayni anda (0.15 lot), RSI 72/28; magic 20261520. Test: +20 $ medyan 4 dk (%55 5 dk icinde) ama her ~15 sepetten 1i 200 $i bitiriyor, gunde ~9 sepet: 22 gunde 200 $ 10.5 / 21.2 kez gidiyor; -14.69 / -39.01 $/gun (panel), -30.09 / -74.61 (test), 1-10 Aralik 2026 -55 $. Iki donemde de arti degil. Sadece demo |
 | 56 | `Experts/BTC_56_Altin_En_Gec_15.mq5` | Kullanici TR 15:25: surum 55 yine 0 islem (RSI 64), "bekliyoruz hala": surum 55 + EN GEC 15 DK: RSI 72/28 15 dk icinde gelmezse RSI tarafina gore girer (50 ustu SAT, alti AL); sayac bot eklenince / sepet kapaninca / gun basinda baslar; magic 20261530. Test: bekleme en fazla 15 dk, +20 $ medyan 6 dk, gunde ~12.5 sepet; -16.51 / -72.74 $/gun (panel), 22 gunde 200 $ 14.7 / 28.4 kez (55: 10.5 / 21.2), 1-10 Aralik 2026 -1170 $. Iki donemde de arti degil. Sadece demo |
+| 57 | `Experts/BTC_57_Altin_Yeni_Tur.mq5` | Kullanici surum 56'yi Strategy Tester'da 1-14 Ara 2026 denedi: "RISK BITTI, kasa +370.20 $ korundu", bakiye 355.17 $, "yeni gunde islem acmiyor": surum 56 aynen + risk bitince hesaba en az 50 $ YATIRILINCA (hesap gecmisindeki yatirim kaydi) yeni tur kendi baslar, riske sadece yatan para girer, eski bakiye korunur; istege bagli `InpRestartNewDay` (varsayilan kapali) ertesi gun kasadan 200 $ ile devam; magic 20261540. Test (200 $ hesap, dis para yok, 22 gun): risk bitince dur = medyan 117 / 46 $; ertesi gun kasadan devam = hesaplarin %93 / %95'i 20 $ altinda biter. Kasayi koruyan durmak. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2391,3 +2392,28 @@ Test (`Tools/research/altin_hemen_gir.py` / `.txt` / `.csv`; 72 ayar; $/gun 2022
 
 - Bekleme kisaldikca gunde daha cok sepet; her 12-17 sepetten 1'i 200 $'i bitiriyor: 5 x 0.03 + en gec 15 dk ile 2025-26 kosulunda
   gunde 1'den fazla. Iki donemde de arti ayar yok. Sadece demo.
+
+## 57 - Altin Yeni Tur (istek: test ettim, kasa korundu mu, yeni gunde islem acmiyor)
+
+Kullanici surum 56'yi Strategy Tester'da 1-14 Ara 2026 calistirdi: panel "RISK BITTI, kasa +370.20 $ korundu", bakiye 355.17 $, bugun
+-144.65 $, 0/5 acik: "yeni gunde islem acmiyor". Kasa korundu; bot surum 47'den beri bilerek duruyor: turun 200 $ risk parasi bitti, devam etmek
+kasayi riske atar. BASLAT dugmesi Strategy Tester'da calismaz. Bakiyenin kasanin ~15 $ altinda kalmasi: 5 x 0.03 sepet hizli, kapanis sinirdan
+sonraki tikte oluyor.
+
+`Experts/BTC_57_Altin_Yeni_Tur.mq5` — surum 56 aynen + risk bitince:
+- `InpNewRiskMinUSD` 50: hesaba en az 50 $ yatirilirsa (hesap gecmisindeki BALANCE kaydi; baska EA'nin kari sayilmaz) yeni tur kendi baslar,
+  riske sadece yatan para girer (en fazla 200 $), eski bakiye korunur. Panel: `RISK BITTI, 355 $ korundu, para yat=devam`.
+- `InpRestartNewDay` (varsayilan kapali): ertesi gun TR 08:00'de kasadan yeni 200 $ ile kendi baslar (Strategy Tester'da gunler boyu denemek icin).
+- BASLAT eskisi gibi: sifirdan, kasa 0. Eski `BTC_51` log adlari duzeldi. Magic 20261540.
+
+Test (`Tools/research/altin_yeni_gun.py` / `.txt` / `.csv`; 200 $ ile baslayan hesap, dis para yok, 22 islem gunluk 112 pencere, panel spreadi):
+
+| risk bitince | 22 gun sonu medyan 2022-24 / 2025-26 | 200 $ ustu bitiren | 20 $ altinda biten | 1-10 Ara 2026 |
+|---|---|---|---|---|
+| **dur (surum 56, 57 varsayilan)** | **117 / 46 $** | **%35 / %16** | **%33 / %42** | **363 $** |
+| ertesi gun kasadan 200 $ (`InpRestartNewDay`) | -5 / -6 $ | %3 / %5 | %93 / %95 | 220 $ |
+| hemen kasadan 200 $ | -7 / -7 $ | %10 / %5 | %90 / %95 | -13 $ |
+
+- Kasayi koruyan sey durmak; kasadan devam edince hesaplarin ~%94'u 22 gunde sifirlaniyor. 1-10 Aralik "dur" sonucu 363 $, kullanicinin
+  1-14 Aralik tester sonucu 355.17 $ ile uyumlu. Para yatirip devam kasayi korur ama surum 56 sepeti 2025-26 kosulunda gunde ~1.3 kez 200 $
+  kaybediyor (-72.74 $/gun). Sadece demo.
