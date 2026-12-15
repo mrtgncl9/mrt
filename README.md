@@ -2225,7 +2225,7 @@ Test (`Tools/research/altin_kademeli_cok.py` / `.txt` / `.csv`; 252 ayar, RSI yo
 | surum 49: 1 islem + 6 $'da ekle | -3.21 / -2.14 | 2.6 / 6.9 | 4.9 | +240 $ |
 | **surum 50: 2 islem + 3 $'da ekle** | **-6.07 / -2.54** | **3.2 / 7.7** | **7.7** | **-400 $** |
 | 2 islem + 4 $, en fazla 4 (50 $/islem), islem basi +10 $ | -6.54 / -7.32 | 5.8 / 11.9 | 13.3 | -945 $ |
-| surum 48: hepsi birden, +40 $ | -5.77 / -4.35 | 3.5 / 11.3 | 6.4 | -580 $ |
+| surum 48: hepsi birden, +40 $ | -5.77 / -4.35 | 3.5 / 11.3 | 6.5 | -580 $ |
 
 - Ilk islem sayisi arttikca zarar ve batma artiyor (252 ayarin ortalamasi, $/gun): 1 islem -4.08 / -11.46, 2 islem -6.73 / -14.22,
   3 islem -9.74 / -18.34, 4 islem -11.69 / -21.76, hepsi birden -17.78 / -43.40.
