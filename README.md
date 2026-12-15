@@ -221,6 +221,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 56 | `Experts/BTC_56_Altin_En_Gec_15.mq5` | Kullanici TR 15:25: surum 55 yine 0 islem (RSI 64), "bekliyoruz hala": surum 55 + EN GEC 15 DK: RSI 72/28 15 dk icinde gelmezse RSI tarafina gore girer (50 ustu SAT, alti AL); sayac bot eklenince / sepet kapaninca / gun basinda baslar; magic 20261530. Test: bekleme en fazla 15 dk, +20 $ medyan 6 dk, gunde ~12.5 sepet; -16.51 / -72.74 $/gun (panel), 22 gunde 200 $ 14.7 / 28.4 kez (55: 10.5 / 21.2), 1-10 Aralik 2026 -1170 $. Iki donemde de arti degil. Sadece demo |
 | 57 | `Experts/BTC_57_Altin_Yeni_Tur.mq5` | Kullanici surum 56'yi Strategy Tester'da 1-14 Ara 2026 denedi: "RISK BITTI, kasa +370.20 $ korundu", bakiye 355.17 $, "yeni gunde islem acmiyor": surum 56 aynen + risk bitince hesaba en az 50 $ YATIRILINCA (hesap gecmisindeki yatirim kaydi) yeni tur kendi baslar, riske sadece yatan para girer, eski bakiye korunur; istege bagli `InpRestartNewDay` (varsayilan kapali) ertesi gun kasadan 200 $ ile devam; magic 20261540. Test (200 $ hesap, dis para yok, 22 gun): risk bitince dur = medyan 117 / 46 $; ertesi gun kasadan devam = hesaplarin %93 / %95'i 20 $ altinda biter. Kasayi koruyan durmak. Sadece demo |
 | 58 | `Experts/BTC_58_Altin_Koruma.mq5` | Istek: "bot zarar etmeye basladi, guzel cozum bul": surum 57 + TREND KORUMA (son 60 dk fiyat %0.25'ten fazla yukari = SAT yok, asagi = AL yok) + GUNLUK HEDEF +60 $ (sonra o gun yeni sepet yok; 57: 300) + KURTARMA (sepet -150 $ gorurse hedef -50 $) + en gec 15 dk zorla giris KAPALI; magic 20261550. Test (altin_zarar_cozum.py, 360 ayar): -7.04 / -2.20 $/gun (panel; 56: -16.51 / -72.74), 200 $ gitmesi 4.3 / 4.3 kez / 22 gun (56: 14.7 / 28.4), 1-10 Aralik 2026 +315 $; bedeli: ilk sepet medyan 60 dk, gunde ~3 sepet. Iki donemde de arti degil. Sadece demo |
+| 59 | `Experts/BTC_59_Altin_Gun_300.mq5` | Kullanici surum 58'i testte gordu: "niye 60 dolar kar olunca duruyor, 300 olunca duracakti", "gunluk 300 kazanmak en az": surum 58 aynen + gunluk hedef +300 $ (58: +60); magic 20261560. Test (altin_gunluk_300.py): +300 olan gun %0 / %0.3 (bir gunde 15 kayipsiz sepet gerekir), 200 $ giden gun %30 / %34 (58: %18 / %17), -14.97 / -14.17 $/gun (58: -7.04 / -2.20), 1-10 Aralik 2026 +575 $ (58: +315). Lot buyutmek +300 gununu %1-5'e cikarir ama 200 $ giden gun %62-72. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2445,3 +2446,24 @@ Test (`Tools/research/altin_zarar_cozum.py` / `.txt` / `.csv`; 5 x 0.03; $/gun 2
 
 - En buyuk etki gunluk hedef (az sepet = az 200 $ kaybi); trend koruma 2025-26'da yardim ediyor, 2022-24'te etmiyor; kurtarma tek basina
   etkisiz. 720 satirin hicbiri iki donemde de arti degil. Bedeli: ilk sepet medyan 60 dk (%44'u 1 saat icinde), gunde ~3 sepet. Sadece demo.
+
+## 59 - Altin Gun 300 (istek: gunluk en az 300 kazanmak)
+
+Kullanici surum 58'i Strategy Tester'da gordu (1 Aralik +51.25 $, gun sonu): "Niye 60 dolar kar olunca duruyor, 300 olunca duracakti",
+sonra "Gunluk 300 kazanmak en az".
+
+`Experts/BTC_59_Altin_Gun_300.mq5` — surum 58 aynen (5 x 0.03 ayni anda, stop yok, +20 $, RSI 72/28, trend koruma, kurtarma, kasa) +
+`InpDailyTarget` 300: gun (kapanan + acik) +300 $ olana kadar yeni sepet acar. Magic 20261560.
+
+Test (`Tools/research/altin_gunluk_300.py` / `.txt` / `.csv`; her gunun kapanan kari; gun payi 2022-24 / 2025-26; panel spreadi):
+
+| ayar | +300 olan gun | +60 olan gun | 200 $ giden gun | $/gun | 1-10 Ara 2026 |
+|---|---|---|---|---|---|
+| surum 58 (gun +60) | - | %44 / %42 | %18 / %17 | -7.04 / -2.20 | +315 $ |
+| **surum 59 (gun +300)** | **%0 / %0.3** | **%40 / %44** | **%30 / %34** | **-14.97 / -14.17** | **+575 $** |
+| surum 57 (en gec 15 dk), gun +300 | %0.3 / %0.2 | %41 / %32 | %49 / %69 | -16.51 / -72.74 | -1170 $ |
+| 59 ama 5 x 0.10 lot, sepet +60 $ | %3.0 / %1.3 | %39 / %31 | %62 / %69 | -39.00 / -93.27 | +208 $ |
+| 59 ama 5 x 0.15 lot, sepet +100 $ | %5.5 / %2.0 | %40 / %28 | %64 / %72 | -45.86 / -122.75 | -1138 $ |
+
+- +300 $ = bir gunde 15 kayipsiz +20 $ sepet; 200 $ riskle neredeyse hic olmuyor (1-10 Aralik'ta hicbir ayarda 0/8 gun). Lot buyutmek
+  +300 gununu biraz artiriyor ama gunlerin %60-70'inde 200 $ gidiyor. Hicbir ayar ortalamada arti degil. Sadece demo.
