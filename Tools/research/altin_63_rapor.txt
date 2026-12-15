@@ -1,0 +1,101 @@
+SURUM 63 STRATEGY TESTER RAPORU VE 2026 SIMULASYONU
+===================================================
+Kullanici raporu (15 Aralik 2026): BTC_63_Altin_En_Yuksek_Lot, XAUUSDm M1, 1 Ocak - 15 Aralik 2026, %100 gercek tik,
+200 $, kaldirac 1:200, varsayilan ayarlar.
+- Net +303.07 $ (son bakiye 503.07 $), 155 islem = 31 sepet (24 arti, 7 eksi), kar faktoru 1.67,
+  en buyuk bakiye dususu 240.90 $ (%32), varlik dususu 302.51 $ (%40).
+- 31 sepetin HEPSI Ocak'ta (6 - 30 Ocak). 30 Ocak 19:01'den sonra 10.5 ay hic islem yok.
+- Lot: 1:200'de bos teminatin %90'i = 200 $ ile 5 x 0.01; bakiye buyudukce 5 x 0.05'e cikti (en yuksek toplam 0.25 lot).
+  1:2000'de ayni bakiye 10 kat lot acar.
+- Emirler ayni tikte degil, 1-20 sn arayla acilip kapaniyor (testerin gecikme ayari). Bu yuzden +20 $'da kapanmasi gereken
+  sepetler +122 / +96 / -139 $ gibi kapandi.
+
+30 Ocak 2026 (altinin sert dustugu gun: acilis 5 439, dip 4 680 $; 28 Ocak zirve 5 602 $):
+  14:36 SATIS +121.90 | 18:56 SATIS +16.06 | 18:57 SATIS +96.45 (bakiye 743.97 $, en yuksek)
+  18:59 SATIS -138.96 (bakiye 605.01 $; kar kilidi siniri 100 $ ustu karin %75'i = 607.98 $ alti: kilit, kasa 405 $)
+  19:00 SATIS (ort. 4 902.6): 19:01'de fiyat 4 912.7'ye firladi, acik sepet bir an -200 $ gordu = TUR RISKI BITTI.
+  Kapanis gecikmeli -101.94 $. Bir dakika sonra fiyat 4 871'e indi (sepet tutulsaydi karda kapanirdi).
+  Bakiye 503.07 $: kasa korundu, bot durdu (InpRestartNewDay false; testerda para yatirilamadigi icin yeni tur yok).
+
+SIMULASYON (altin_63_rapor.py; surum 63 kurallari, 1 dk mum, spread fiyatin %0.0054'u = 4 900 $'da 0.26 $, gecikme yok):
+Dogrulama: 1:200, Ocak 2026: 29 sepet, risk bitti 30 Ocak 18:57, son 360 $ (tester: 31 sepet, 30 Ocak 19:01, 503 $).
+
+Her ayin 1'inde 200 $ ile baslayip 10 Aralik'a kadar (12 baslangic):
+                                   son bakiye (Oca Sub Mar Nis May Haz Tem Agu Eyl Eki Kas Ara baslangic)       0 $   ortalama
+  1:200, risk bitince durur        360 555 158 518 143 150 389 420   0   0 188 340                         2/12   268 $
+  1:200, ertesi gun kasadan        360   0   0 328 344 379 361 388   0   0 243 340                         4/12   228 $
+  1:2000, risk bitince durur        71   0   0   0  71  80   0   0  71  72   0  71                         6/12    36 $
+  1:2000, ertesi gun kasadan         0   0   0   0   0   0   0   0   0   0   0   0                        12/12     0 $
+- 1:200'de 12 baslangictan 11'inde tur riski 1-8 hafta icinde biter (Aralik basi henuz bitmedi). Ocak baslangici iyi
+  aylardan biri: altin Ocak'ta 4 460 -> 5 600 $ cikti, 2 saat trend yonu cok tuttu.
+- 1:2000'de (gercek demo hesap) lot 10 kat: 12 baslangicin hepsi ilk 1-23 gunde 200 $ riskini kaybeder.
+- 1:2000 hesapta bu testerdaki lotu istiyorsaniz InpMarginUsePct 9 yapin (1:2000 x %9 = 1:200 x %90).
+- Ertesi gun kasadan devam (InpRestartNewDay true) ortalamayi yukseltmiyor: 1:200'de 4/12 sifir, ortalama 228 $.
+
+Sinirlar: simulasyon 1 dk mum ve sabit spread kullanir; spread siniri (0.30 $) ve testerin gecikmesi yok. Gecmis 1 yil; ileriyi
+garanti etmez. Sadece demo.
+
+Tam cikti:
+                              kosu kaldirac       risk_sonrasi    son  sepet  risk_bitti   ilk_risk_bitti  en_buyuk_lot
+Ocak 2026 (testerla karsilastirma)    1:200              durur 360.00     29           1 2026-01-30 18:57          0.20
+               1 Oca - 10 Ara 2026    1:200              durur 360.00     29           1 2026-01-30 18:57          0.20
+Ocak 2026 (testerla karsilastirma)    1:200 ertesi gun kasadan 360.00     29           1 2026-01-30 18:57          0.20
+               1 Oca - 10 Ara 2026    1:200 ertesi gun kasadan 360.00    367          17 2026-01-30 18:57          0.40
+Ocak 2026 (testerla karsilastirma)   1:2000              durur  71.09     16           1 2026-01-23 13:24          1.10
+               1 Oca - 10 Ara 2026   1:2000              durur  71.09     16           1 2026-01-23 13:24          1.10
+Ocak 2026 (testerla karsilastirma)   1:2000 ertesi gun kasadan   0.00     21           2 2026-01-23 13:24          1.10
+               1 Oca - 10 Ara 2026   1:2000 ertesi gun kasadan   0.00     21           2 2026-01-23 13:24          1.10
+              ay 01 basi -> 10 Ara    1:200              durur 360.00     29           1 2026-01-30 18:57          0.20
+              ay 02 basi -> 10 Ara    1:200              durur 555.00     53           1 2026-03-09 07:03          0.25
+              ay 03 basi -> 10 Ara    1:200              durur 157.50     18           1 2026-03-19 14:02          0.10
+              ay 04 basi -> 10 Ara    1:200              durur 517.50     46           1 2026-05-27 12:22          0.25
+              ay 05 basi -> 10 Ara    1:200              durur 142.50     17           1 2026-05-26 11:35          0.15
+              ay 06 basi -> 10 Ara    1:200              durur 150.00     22           1 2026-06-24 13:57          0.15
+              ay 07 basi -> 10 Ara    1:200              durur 388.54     27           1 2026-08-05 16:00          0.25
+              ay 08 basi -> 10 Ara    1:200              durur 420.00     47           1 2026-09-18 19:56          0.25
+              ay 09 basi -> 10 Ara    1:200              durur   0.00      2           1 2026-09-01 13:09          0.05
+              ay 10 basi -> 10 Ara    1:200              durur   0.00      6           1 2026-10-07 08:50          0.05
+              ay 11 basi -> 10 Ara    1:200              durur 187.50     20           1 2026-11-20 18:57          0.20
+              ay 12 basi -> 10 Ara    1:200              durur 340.00     15           0                -          0.15
+              ay 01 basi -> 10 Ara    1:200 ertesi gun kasadan 360.00    367          17 2026-01-30 18:57          0.40
+              ay 02 basi -> 10 Ara    1:200 ertesi gun kasadan   0.00     60           4 2026-03-09 07:03          0.25
+              ay 03 basi -> 10 Ara    1:200 ertesi gun kasadan   0.00     19           2 2026-03-19 14:02          0.10
+              ay 04 basi -> 10 Ara    1:200 ertesi gun kasadan 327.50    242          10 2026-05-27 12:22          0.40
+              ay 05 basi -> 10 Ara    1:200 ertesi gun kasadan 344.27    201           8 2026-05-26 11:35          0.35
+              ay 06 basi -> 10 Ara    1:200 ertesi gun kasadan 379.27    174           7 2026-06-24 13:57          0.35
+              ay 07 basi -> 10 Ara    1:200 ertesi gun kasadan 361.04    143           6 2026-08-05 16:00          0.35
+              ay 08 basi -> 10 Ara    1:200 ertesi gun kasadan 387.50    125           4 2026-09-18 19:56          0.35
+              ay 09 basi -> 10 Ara    1:200 ertesi gun kasadan   0.00      2           1 2026-09-01 13:09          0.05
+              ay 10 basi -> 10 Ara    1:200 ertesi gun kasadan   0.00      6           1 2026-10-07 08:50          0.05
+              ay 11 basi -> 10 Ara    1:200 ertesi gun kasadan 242.50     39           2 2026-11-20 18:57          0.20
+              ay 12 basi -> 10 Ara    1:200 ertesi gun kasadan 340.00     15           0                -          0.15
+              ay 01 basi -> 10 Ara   1:2000              durur  71.09     16           1 2026-01-23 13:24          1.10
+              ay 02 basi -> 10 Ara   1:2000              durur   0.00      5           1 2026-02-05 07:42          1.00
+              ay 03 basi -> 10 Ara   1:2000              durur   0.00      5           1 2026-03-03 16:07          0.95
+              ay 04 basi -> 10 Ara   1:2000              durur   0.00      3           1 2026-04-01 12:26          0.90
+              ay 05 basi -> 10 Ara   1:2000              durur  71.02      8           1 2026-05-14 05:26          1.15
+              ay 06 basi -> 10 Ara   1:2000              durur  80.25     21           1 2026-06-16 17:20          1.55
+              ay 07 basi -> 10 Ara   1:2000              durur   0.00      2           1 2026-07-02 18:07          0.95
+              ay 08 basi -> 10 Ara   1:2000              durur   0.00      2           1 2026-08-04 13:06          0.95
+              ay 09 basi -> 10 Ara   1:2000              durur  71.11     15           1 2026-09-14 20:20          1.30
+              ay 10 basi -> 10 Ara   1:2000              durur  71.71     10           1 2026-10-06 15:03          1.40
+              ay 11 basi -> 10 Ara   1:2000              durur   0.00      2           1 2026-11-02 17:35          1.00
+              ay 12 basi -> 10 Ara   1:2000              durur  71.35      7           1 2026-12-01 14:59          1.45
+              ay 01 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00     21           2 2026-01-23 13:24          1.10
+              ay 02 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00      5           1 2026-02-05 07:42          1.00
+              ay 03 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00      5           1 2026-03-03 16:07          0.95
+              ay 04 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00      3           1 2026-04-01 12:26          0.90
+              ay 05 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00     10           2 2026-05-14 05:26          1.15
+              ay 06 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00     30           2 2026-06-16 17:20          1.55
+              ay 07 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00      2           1 2026-07-02 18:07          0.95
+              ay 08 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00      2           1 2026-08-04 13:06          0.95
+              ay 09 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00     16           2 2026-09-14 20:20          1.30
+              ay 10 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00     11           2 2026-10-06 15:03          1.40
+              ay 11 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00      2           1 2026-11-02 17:35          1.00
+              ay 12 basi -> 10 Ara   1:2000 ertesi gun kasadan   0.00      9           2 2026-12-01 14:59          1.45
+
+kaldirac       risk_sonrasi   ay01   ay02   ay03   ay04   ay05   ay06   ay07   ay08   ay09   ay10   ay11  ay12
+   1:200              durur 360.00 360.00 360.00 360.00 360.00 360.00 360.00 360.00 360.00 360.00 360.00   NaN
+   1:200 ertesi gun kasadan 360.00 797.50 487.50 552.50 587.50 792.50 452.50 327.50 722.50 657.50 320.00   NaN
+  1:2000              durur  71.09  71.09  71.09  71.09  71.09  71.09  71.09  71.09  71.09  71.09  71.09   NaN
+  1:2000 ertesi gun kasadan   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   NaN
