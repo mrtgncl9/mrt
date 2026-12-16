@@ -17,8 +17,9 @@
 //  InpMaxLossPct %33'unu asarsa o kadara kisalir), hedef yok, TR 00:55 kapanir. Lot = bakiye x %5 / stop riski (en az 0.01), en cok 10 emre
 //  bolunur, emirler 1 sn arayla eklenir (200 $'da toplam cogu gun 0.01 lot = 1 emir).
 // TEST (0.01 lot, panel spread): gunde +0.64 / +2.32 / +6.56 $ (2022-24 / 2025 / 2026), son 30 gun +7.46, t 2.33; zor spread +0.56 / +2.19 /
-//  +6.40. Arti ay %57, en kotu ay -139 $ (S74 -339 $). 200 $ gunluk duzen (200 ustu her gun cekilir, 22 islem gunu): +0.38 / +4.42 / +5.42 $/gun
-//  (S74 +1.48 / -0.28 / +2.86); bakiyenin bir ara 50 $'a indigi pencere %17 / %21 / %57; +200 $'lik gun yok.
+//  +6.40. Arti ay %57, en kotu ay -139 $ (S74 -339 $). 200 $ gunluk duzen (200 ustu her gun cekilir, 22 islem gunu, bu EA'nin %5 riski):
+//  +0.51 / +2.77 / +5.40 $/gun (S74 kendi %25 riskiyle +1.48 / -0.28 / +2.86); bakiyenin bir ara 50 $'a indigi pencere %2 / %16 / %57;
+//  +200 $'lik gun yok. (Ilk yayinda bu satir %25 riskle hesaplanmisti: +0.38 / +4.42 / +5.42, %17 / %21 / %57.)
 //  Cekmeden, 1 000 $ ile %5 risk: yil sonu 916 / 616 / 1525 / 2994 / 2630 $ (2022..2026), hicbir yil %75 kaybi yok, ort. en buyuk dusus %48.
 //  200 $ ile her riskte 5 yilin 2'sinde bakiye 50 $'a iner: 200 $ bu kurala kucuk. Gunde ortalama 200 $ icin 2025 gibi bir yilda ~0.86 lot
 //  (~64 000 $ sermaye %5 riskle) gerekir. Sadece demo.
