@@ -230,6 +230,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 65 | `Experts/BTC_65_Altin_Kirilim_200.mq5` | Kullanici: "gunluk en az 200 kazanacak, ona gore ayarla". Arastirma verisinin 2021-25 saati duzeltildi (altin_veri_utc.py); duzeltilmis taramada rastgele yonu 2022-24, 2025 ve 2026'da gecen tek kural gunluk volatilite kirilimi. Surum 64 iskeleti, yalniz K2 acik (gun acilisi +- 0.25 x dunku aralik, stop 0.5 x aralik, NY 16:55), K1/K3 kapali, gun hedefi +200 $, risk %2, broker seansi bitmeden 10 dk once kapanir. 0.01 lot yil: +17 / +75 / +321 / +230 / +2003 $. 200 $: 2022-24 -> 12 $, 2025-26 -> 2211 $, son 30 gun 200 -> 130 $; 1000 $: 2022-24 -> 1301, 2025-26 -> 4490 $ (12 gun +200). Gunde en az 200 $ hicbir ayarda yok (ortalama 200 $/gun icin 0.24-2.4 lot). Magic 20261622. Sadece demo |
 | 66 | `Experts/BTC_66_Altin_Kirilim_Hizli.mq5` | Kullanici (surum 63 ekran goruntusuyle): "hizli islem bulmuyor; panel bu kadar uzun olmasin, dikkat ceken guzel bir panel olsun". Surum 65 kurali (gun acilisi +- 0.25 x dunku aralik, stop 0.5 x aralik, NY 16:55) + GEC BASLAYINCA HEMEN GIRIS: takildiginda bugun kirilim olmussa ilk kirilim yonunde hemen girer (NY 02:00'de islem basina 2022-24 +4.2, 2025 +12.1, 2026 +9.2 bp; rastgele -0.8 / +3.8 / -2.0). 0.01 lot riski siniri %40 (200 $'da islemli gun 2026'da %51 -> %86). Her gun TR 10:00'da 200 $: gunde +1.02 / +1.68 / +4.34 $, son 30 gun -1.86 $; +200 $ gun 5 yilda 1. Stop olunca ters islem ve ayni yone tekrar giris kaybetti, alinmadi. Yeni panel 272 x 276 (eski 300 x 396): buyuk gun K/Z, hedef cubugu, durum karti, AL / SAT seviye kartlari, grafikte seviye cizgileri. Magic 20261660. Sadece demo |
 | 67 | `Experts/BTC_67_Altin_Tek_Lot.mq5` | Kullanici: surum 66 kazanci dusuk, "gerekirse tek islem 1 lot gireriz". Surum 66 yonu (gunluk kirilim + gec baslayinca hemen giris), gunde tek islem 1 lot, hedef +200 $ / stop -180 $ (1 lotta fiyat ~2 $ / ~1.8 $, spread dahil), NY 16:55 / seans sonu kapanis; teminat yetmezse lot bos teminatin %90'i. Her gun TR 10:00'da 200 $: +200 gun %44 / %43 / %46, -180 gun %56 / %57 / %54 (2022-24 / 2025 / 2026), gunde -13.5 / -16.9 / -5.0 $ panel spread, -21.1 / -32.4 / -23.9 $ zor spread; rastgele yon -14.6 / -17.7 / -16.0 $; sonuc ortanca 0-15 dk; son 30 gun +55 $/gun (21 gun). Yazi-tura + spread. Magic 20261670. Sadece demo |
+| 68 | `Experts/BTC_68_Altin_Sifirla.mq5` | Kullanici: "hedefe ulasinca sifirlama tusu koy". Surum 67 + panelde SIFIRLA tusu (DURDUR / KAPAT yaninda; gun hedefi dolunca ya da gunun islemi bitince altin rengi yanar): onay sorar, bugunku sayac o andan baslar, gunun islem hakki geri gelir, bugun kirilim olduysa hemen ilk kirilim yonunde yeni 1 lot islem; acik islem varken calismaz; zaman terminal degiskeninde saklanir. altin_68_sifirla.py (her +200'den sonra SIFIRLA, panel spread): gunde -10.9 / -37.8 / -24.9 $ (yalniz 1. islem -13.5 / -16.9 / -4.9), +400 ve ustu gun %11 / %6 / %6; 2. islem islem basina -5.6 / -33.0 / -2.0 $. Magic 20261680. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2723,3 +2724,25 @@ rastgele = ayni giriste iki yonun ortalamasi; gunde $):
 `Experts/BTC_67_Altin_Tek_Lot.mq5` — surum 66 iskeleti ve paneli (baslik ALTIN TEK LOT, rozet S67). Yeni `InpLot` 1.00, `InpTakeProfitUSD` 200,
 `InpStopLossUSD` 180 (emre hedef ve stop fiyati olarak yazilir); `InpRiskPct` / `InpMaxMinLotRiskPct` / `InpWilStopX` yok. Durum kartinda acik islemin
 hedef ve stop fiyati. Magic 20261670. Sunucu saati UTC olmali (Exness). Sadece demo.
+
+## 68 - Altin Sifirla (istek: hedefe ulasinca sifirlama tusu koy)
+
+`Experts/BTC_68_Altin_Sifirla.mq5` — surum 67 (tek islem, 1 lot, +200 $ hedef / -180 $ stop, kirilim yonu) + panelde ucuncu tus SIFIRLA.
+Gun hedefi dolunca ya da gunun islemi bitince tus altin rengi yanar. Basinca onay sorar; bugunku kar / zarar sayaci o andan baslar (BUGUN 0.00 $,
+alt satirda `sifir TR 10:24`), gunun islem hakki geri gelir, DURDUR kalkar. Bugun kirilim olduysa bot hemen ilk kirilim yonunde yeni islem acar,
+olmadiysa kirilimi bekler. Acik islem varken calismaz. Sifirlama zamani terminal degiskeninde (`A68_SIFIRLA_<sembol>_<magic>`) saklanir; bot yeniden
+baslarsa ayni gun yine o andan sayar; ertesi islem gunu kendiliginden sifirdan. Onizleme: `Tools/research/altin_68_panel_onizleme.png`. Magic 20261680.
+
+`Tools/research/altin_68_sifirla.py` (saati duzeltilmis veri; her gun TR 10:00'da 200 $, 1 lot; her +200'den sonra ~1 dk icinde SIFIRLA, gunde en fazla 5 islem):
+
+| | 2022-24 | 2025 | 2026 | son 30 gun |
+|---|---|---|---|---|
+| 1. islem: +200 orani, islem basina $ | %44, -13.5 | %43, -16.9 | %46, -4.9 | %62, +55.2 |
+| SIFIRLA sonrasi 2. islem (rastgele yon) | %46, -5.6 (-10.8) | %39, -33.0 (-16.9) | %47, -2.0 (-32.8) | %46, -4.6 |
+| 3. islem | %53, +21.4 | %39, -32.0 | %29, -70.4 | %33, -53.3 |
+| gun ortalamasi, yalniz 1. islem | -13.5 $ | -16.9 $ | -4.9 $ | +55.2 $ |
+| gun ortalamasi, her +200'den sonra SIFIRLA | -10.9 $ | -37.8 $ | -24.9 $ | +20.0 $ |
+| +400 $ ve ustu gun | %11 | %6 | %6 | %10 |
+
+Zor spread (0.37 $): yalniz 1. islem -21.1 / -32.4 / -23.9 $, SIFIRLA ile -27.7 / -61.3 / -50.6 $. SIFIRLA sonrasi her islem ayni yazi-tura;
+2025-26'da gunu ortalamada kotulestirdi. Sadece demo.
