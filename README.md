@@ -3006,3 +3006,18 @@ Gunde ORTALAMA 1000 $ icin (surum 75 kirilimi, 0.01 lotta gunde $ ile): 2026 gib
 `InpDayRiskUSD` 190 (bakiyeden fazlaysa bakiye - 10), `InpTargetXRange` 0.25, `InpFixedLot` 0 (0.10 = ortalamasi en iyi); `InpMaxBaskets` 1,
 emirler ayni anda (`InpAddEverySec` 0). Bekleme satirinda lot, hedef ve stop ($ ve fiyat mesafesi). Zararli gunden sonra SIFIRLA calismaz: gunde tek bilet.
 Magic 20261770. Sunucu saati UTC olmali (Exness). Sadece demo; gercek parayla kumar.
+
+Kahin testi (kullanici: "200 $ ile 1 saatte 1000'e ulasiyorlar, yonu iyi olan bot gunde 5000 bile yapar"). `Tools/research/altin_77_kahin.py`:
+200 $, stop -190 $ (bakiyenin tamami), 1:2000'de en buyuk lot (~1 lot), gunde tek islem, 2022-26. Yonu kusursuz bilen hayali botlar:
+
+| yon | +1000 gunu | 200 $ kaybi | gunde $ | +5000 gunu |
+|---|---|---|---|---|
+| rastgele | %13.8 | %79 | -12 | %1.4 |
+| kirilim (surum 77) | %14.9 | %78 | +1 | %1.8 |
+| gun sonu fiyatini bilir (%100 dogru gun yonu) | %19.7 | %73 | +58 | %2.9 |
+| 1 saat sonraki fiyati bilir | %27.6 | %66 | +153 | %3.2 |
+| hangi yonun hedefe once varacagini bilir (ust sinir) | %29.7 | %63 | +178 | %3.2 |
+
+Gun yonu dogru olsa bile gunlerin %82'sinde fiyat once en az 1.9 $ aleyhte gidiyor: 1 lotta bu 190 $, yani bakiyenin tamami. Hesabi bitiren yon degil,
+200 $'a gore lotun buyuklugu. Rastgele yonle de gunlerin ~%10'unda +1000 bir saat icinde geliyor (videolardaki ekran goruntuleri bunlar; kaybeden
+%79 gorunmuyor). Kirilim yonunun dogrulugu: 1 saat sonra %48.7, gun sonunda %51.3 (2022-26).
