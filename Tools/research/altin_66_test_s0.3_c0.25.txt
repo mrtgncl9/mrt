@@ -1,0 +1,56 @@
+SURUM 66: "HIZLI ISLEM BULMUYOR" ICIN IKI EK KURAL TESTI (16 Aralik 2026). Veri: saati duzeltilmis 1 dk altin (altin_veri_utc.py).
+STOP = 0.3 x dunku aralik, 200 $ hesapta 0.01 lot riski en fazla %25
+
+TEST 2: STOP OLUNCA TERS ISLEM (islem basina bp; 0.01 lotta yil toplam $; rastgele = ayni anda iki yonun ortalamasi)
+  1. islem | A 2022-24:  773 islem,  +1.60 bp, kazanan % 34 | B 2025:  247 islem,  -0.68 bp, kazanan % 34 | C 2026:  241 islem, +16.25 bp, kazanan % 39
+           yil $: 2021    -29  2022    -21  2023   +138  2024   +220  2025   -110  2026  +1867
+  2. islem | A 2022-24:  446 islem,  -1.36 bp (rastgele  -0.58), kazanan % 35 | B 2025:  142 islem,  +0.38 bp (rastgele  +2.41), kazanan % 37 | C 2026:  127 islem,  +5.25 bp (rastgele  -0.71), kazanan % 40
+           yil $: 2021    -21  2022   +171  2023   -106  2024   -217  2025    -46  2026   +276
+  3. islem | A 2022-24:  237 islem,  +4.59 bp (rastgele  +0.49), kazanan % 40 | B 2025:   74 islem,  +7.35 bp (rastgele  +4.17), kazanan % 36 | C 2026:   59 islem, +13.18 bp (rastgele  +4.66), kazanan % 34
+           yil $: 2021    -11  2022    +99  2023   -108  2024   +296  2025   +174  2026   +315
+TEST 3: STOPTAN SONRA AYNI YONDE TEKRAR GIRIS (fiyat ilk seviyeyi yeniden gecerse)
+  A 2022-24: 236 islem  +5.01 bp (rastgele  +0.62), kazanan % 41 | B 2025:  74 islem  +7.34 bp (rastgele  +4.17), kazanan % 36 | C 2026:  59 islem +13.18 bp (rastgele  +4.66), kazanan % 34
+  yil $: 2021   -11  2022  +111  2023  -108  2024  +302  2025  +174  2026  +315
+
+TEST 1: GEC TAKILMA (kirilim T'den once olmus gunler; T = NY saati; bp / islem)
+  NY 20:00 (TR 04:00 kis / 03:00 yaz): bu saatte kirilim olmus gun orani %15
+    A 2022-24: b) katil  62 gun  -9.08 bp | c) yeni stop  70 gun  +1.22 bp (fiyat hala seviyenin otesinde  26 gun  -2.69) | d) rastgele  +3.79 bp
+    B 2025: b) katil  44 gun +30.52 bp | c) yeni stop  57 gun  +9.90 bp (fiyat hala seviyenin otesinde  27 gun +24.55) | d) rastgele  +5.10 bp
+    C 2026: b) katil  59 gun +26.05 bp | c) yeni stop  63 gun +28.76 bp (fiyat hala seviyenin otesinde  32 gun +23.66) | d) rastgele +20.63 bp
+      yil $ (0.01): b) 2021    -1  2022   -13  2023   -46  2024   -69  2025  +533  2026  +614 | c) 2021    -4  2022   +50  2023   -15  2024   -29  2025  +193  2026  +715
+  NY 23:00 (TR 07:00 kis / 06:00 yaz): bu saatte kirilim olmus gun orani %55
+    A 2022-24: b) katil 299 gun  +0.27 bp | c) yeni stop 356 gun  +0.37 bp (fiyat hala seviyenin otesinde 168 gun  +4.62) | d) rastgele  -1.30 bp
+    B 2025: b) katil 119 gun  +7.87 bp | c) yeni stop 157 gun  +7.17 bp (fiyat hala seviyenin otesinde  80 gun +13.01) | d) rastgele  +4.90 bp
+    C 2026: b) katil 139 gun +22.60 bp | c) yeni stop 179 gun +11.25 bp (fiyat hala seviyenin otesinde  86 gun +27.37) | d) rastgele  +0.73 bp
+      yil $ (0.01): b) 2021   -22  2022  +128  2023   -28  2024   -78  2025  +294  2026 +1436 | c) 2021   -34  2022  +202  2023   -96  2024   -71  2025  +397  2026  +941
+  NY 02:00 (TR 10:00 kis / 09:00 yaz): bu saatte kirilim olmus gun orani %70
+    A 2022-24: b) katil 375 gun  +2.43 bp | c) yeni stop 480 gun  +2.07 bp (fiyat hala seviyenin otesinde 234 gun  +2.38) | d) rastgele  -1.02 bp
+    B 2025: b) katil 133 gun +10.72 bp | c) yeni stop 195 gun +13.40 bp (fiyat hala seviyenin otesinde  91 gun +25.35) | d) rastgele  +6.26 bp
+    C 2026: b) katil 146 gun +15.12 bp | c) yeni stop 203 gun  +6.51 bp (fiyat hala seviyenin otesinde 110 gun +15.25) | d) rastgele  +1.12 bp
+      yil $ (0.01): b) 2021   -25  2022   +69  2023   +23  2024  +149  2025  +479  2026 +1081 | c) 2021   -15  2022  +113  2023  -133  2024  +299  2025  +943  2026  +686
+  NY 05:00 (TR 13:00 kis / 12:00 yaz): bu saatte kirilim olmus gun orani %86
+    A 2022-24: b) katil 444 gun  +2.59 bp | c) yeni stop 640 gun  +3.07 bp (fiyat hala seviyenin otesinde 302 gun  +1.99) | d) rastgele  -0.20 bp
+    B 2025: b) katil 140 gun  -0.19 bp | c) yeni stop 219 gun  +1.26 bp (fiyat hala seviyenin otesinde 117 gun  +4.89) | d) rastgele  -0.09 bp
+    C 2026: b) katil 148 gun +17.05 bp | c) yeni stop 225 gun  +6.07 bp (fiyat hala seviyenin otesinde 111 gun +22.45) | d) rastgele  -2.78 bp
+      yil $ (0.01): b) 2021    -6  2022    +1  2023   +50  2024  +238  2025   -38  2026 +1199 | c) 2021    -6  2022   +11  2023   -38  2024  +536  2025   +98  2026  +699
+  NY 08:00 (TR 16:00 kis / 15:00 yaz): bu saatte kirilim olmus gun orani %91
+    A 2022-24: b) katil 439 gun  +3.20 bp | c) yeni stop 692 gun  +2.51 bp (fiyat hala seviyenin otesinde 322 gun  -1.68) | d) rastgele  +0.18 bp
+    B 2025: b) katil 142 gun  -4.61 bp | c) yeni stop 226 gun  -1.02 bp (fiyat hala seviyenin otesinde 119 gun  +1.05) | d) rastgele  -0.18 bp
+    C 2026: b) katil 142 gun +17.30 bp | c) yeni stop 231 gun  +1.24 bp (fiyat hala seviyenin otesinde 120 gun  +9.12) | d) rastgele  -4.40 bp
+      yil $ (0.01): b) 2021   +11  2022   -76  2023  +145  2024  +259  2025  -233  2026 +1139 | c) 2021    -3  2022  -146  2023  +143  2024  +476  2025   -59  2026  +237
+
+SECIM (yalniz A 2022-24'e bakarak): c) yeni stop, A'da 23:00 / 02:00 / 05:00'te b)'den iyi; "fiyat hala otede" filtresi A'da tutarli degil.
+  Surum 66: bot takildiginda (ya da yeniden baslarsa) bugun kirilim olmus ve bugun K2 islemi acilmamissa, ilk kirilim yonunde hemen girer, stop 0.5 R.
+  Stop olunca ters islem (test 2) ve ayni yonde tekrar giris (test 3) B/C'de kaybetti: alinmadi.
+
+GUNLUK AKIS: her islem gunu NY 02:00'de (TR 10:00 kis / 09:00 yaz) takil, 0.01 lot, o gun tek islem (kirilim olduysa hemen, olmadiysa kirilimda):
+  A 2022-24: 774 gun | surum 66: islemli gun %97 (takilir takilmaz %60), gunde +0.73 $, kazanan gun %35, en iyi / en kotu gun +82 / -30 $ | surum 65 ayni saatte: islemli gun %37, gunde +0.37 $
+      her gun 200 $ ile (risk %2 -> hep 0.01 lot; 0.01 riski 50 $'dan buyukse islem yok): islemli gun %97, gunde +0.73 $, en iyi / en kotu gun +82 / -30 $, +200 $ gun 0
+  B 2025: 255 gun | surum 66: islemli gun %97 (takilir takilmaz %76), gunde +2.47 $, kazanan gun %38, en iyi / en kotu gun +197 / -65 $ | surum 65 ayni saatte: islemli gun %20, gunde -1.23 $
+      her gun 200 $ ile (risk %2 -> hep 0.01 lot; 0.01 riski 50 $'dan buyukse islem yok): islemli gun %95, gunde +2.48 $, en iyi / en kotu gun +197 / -40 $, +200 $ gun 0
+  C 2026: 244 gun | surum 66: islemli gun %99 (takilir takilmaz %83), gunde +3.71 $, kazanan gun %42, en iyi / en kotu gun +270 / -232 $ | surum 65 ayni saatte: islemli gun %16, gunde +0.90 $
+      her gun 200 $ ile (risk %2 -> hep 0.01 lot; 0.01 riski 50 $'dan buyukse islem yok): islemli gun %88, gunde +3.53 $, en iyi / en kotu gun +222 / -49 $, +200 $ gun 1
+  son 30 gun (10 Kas - 10 Ara 2026): 22 gun | surum 66: islemli gun %95 (takilir takilmaz %86), gunde -5.63 $, kazanan gun %32, en iyi / en kotu gun +88 / -44 $ | surum 65 ayni saatte: islemli gun %9, gunde +1.31 $
+      her gun 200 $ ile (risk %2 -> hep 0.01 lot; 0.01 riski 50 $'dan buyukse islem yok): islemli gun %95, gunde -5.63 $, en iyi / en kotu gun +88 / -44 $, +200 $ gun 0
+
+Ilk islemin giris saati (TR, 2022 - 10 Ara 2026, islemlerin %): 00-02 %5  02-04 %18  04-06 %30  06-08 %10  08-10 %12  10-12 %11  12-14 %4  14-16 %4  16-18 %5  18-20 %1  20-22 %0  22-00 %1
