@@ -2903,8 +2903,9 @@ Surum 74 bu kurali videodaki gibi cok emirli sepetle acar; toplam lot ayni oldug
 | %25 | 17 $ | 17 $ | 102 $ | 19 $ | 3302 $ |
 
 200 $ ile 0.01 lot bile cogu gun bakiyenin %10-33'u risk: kucuk bakiyede "risk %5" de fiilen 0.01 lot. Her ay basi 200 $ ile (risk %25):
-ortanca ay sonu 174 / 183 / 174 $, 200 ustu biten ay %31 / %50 / %33. Surum 70 testindeki arti (gunde +1.7 / +4.2 $) 200 $ ustunu her gun
-cekmekten geliyor (kayip gunden sonra kucuk lot, kazanc gunu kasaya). +200 $'lik gun yok.
+ortanca ay sonu 174 / 183 / 174 $, 200 ustu biten ay %31 / %50 / %33. Surum 70 testi (gunde +1.7 / +4.2 $) 22 islem gunluk pencerelerde
+200 $ ustunu her gun cekerek olculdu; bir yil boyunca katlayinca uzun kayip serileri (islem basina %25-33 risk) 200 $'i bitiriyor.
+Ortalama arti ama tipik ay eksi: kazanc birkac iyi aydan geliyor. +200 $'lik gun yok.
 
 `Experts/BTC_74_Altin_Kazanan_Sepet.mq5` — surum 73 paneli (baslik ALTIN KAZANAN SEPET, rozet S74). Girdiler `InpRiskPct` 25, `InpMaxLossPct` 33,
 `InpWilStopX` 0.5, `InpTPxStop` 2, `InpOrders` 10 (toplam lot en cok bu kadar emre esit bolunur, 0.01'in altina inmez), `InpAddEverySec` 1.
