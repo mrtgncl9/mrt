@@ -1,0 +1,84 @@
+SURUM 72: KULLANICININ VIDEOSUNDAKI "GOLD SCALPER BOT" TESTI (16 Aralik 2026). Veri: saati duzeltilmis 1 dk altin (altin_veri_utc.py).
+1274 islem gunu.
+
+1) VIDEO: 5.49 $ ile basla, 684.72 $ (125 kat) mi once, sifir (0.01 lot acilamaz) mi? Sinirsiz kaldirac, panel spread, stop yok (S 1).
+   Her gun TR 10:00 / 14:00 / 18:00 ayri deneme; gun icinde (NY 16:55'e kadar). varan %, sifirlanan %, kazanan sepet %:
+  kirilim  1 lot / 100 $  sepet hedefi % 50: | A 2022 varan % 0.1 sifir %100 kaz % 59 | B 2025 varan % 0.3 sifir %100 kaz % 52 | C 2026 varan % 0.0 sifir %100 kaz % 53 | D son  varan % 0.0 sifir %100 kaz % 59 | E vide varan % 0.0 sifir %100 kaz % 49
+  kirilim  1 lot / 100 $  sepet hedefi %100: | A 2022 varan % 0.4 sifir %100 kaz % 45 | B 2025 varan % 0.4 sifir %100 kaz % 41 | C 2026 varan % 0.4 sifir %100 kaz % 43 | D son  varan % 0.0 sifir %100 kaz % 53 | E vide varan % 2.0 sifir % 98 kaz % 43
+  kirilim  1 lot / 150 $  sepet hedefi % 50: | A 2022 varan % 0.2 sifir %100 kaz % 60 | B 2025 varan % 0.1 sifir %100 kaz % 58 | C 2026 varan % 0.0 sifir %100 kaz % 56 | D son  varan % 0.0 sifir %100 kaz % 62 | E vide varan % 0.0 sifir %100 kaz % 55
+  kirilim  1 lot / 150 $  sepet hedefi %100: | A 2022 varan % 0.4 sifir %100 kaz % 46 | B 2025 varan % 0.3 sifir %100 kaz % 44 | C 2026 varan % 0.0 sifir %100 kaz % 44 | D son  varan % 0.0 sifir %100 kaz % 49 | E vide varan % 0.0 sifir %100 kaz % 44
+  kirilim  1 lot / 200 $  sepet hedefi % 50: | A 2022 varan % 0.3 sifir % 99 kaz % 62 | B 2025 varan % 0.3 sifir %100 kaz % 60 | C 2026 varan % 0.5 sifir % 99 kaz % 61 | D son  varan % 0.0 sifir %100 kaz % 62 | E vide varan % 0.0 sifir %100 kaz % 59
+  kirilim  1 lot / 200 $  sepet hedefi %100: | A 2022 varan % 0.7 sifir % 99 kaz % 48 | B 2025 varan % 0.8 sifir % 99 kaz % 47 | C 2026 varan % 0.5 sifir % 99 kaz % 47 | D son  varan % 0.0 sifir %100 kaz % 53 | E vide varan % 1.0 sifir % 99 kaz % 47
+  son1     1 lot / 100 $  sepet hedefi % 50: | A 2022 varan % 0.2 sifir %100 kaz % 58 | B 2025 varan % 0.1 sifir %100 kaz % 53 | C 2026 varan % 0.0 sifir %100 kaz % 51 | D son  varan % 0.0 sifir %100 kaz % 51 | E vide varan % 0.0 sifir %100 kaz % 54
+  son1     1 lot / 100 $  sepet hedefi %100: | A 2022 varan % 0.4 sifir %100 kaz % 44 | B 2025 varan % 0.1 sifir %100 kaz % 42 | C 2026 varan % 0.1 sifir %100 kaz % 40 | D son  varan % 0.0 sifir %100 kaz % 42 | E vide varan % 0.0 sifir %100 kaz % 47
+  son1     1 lot / 150 $  sepet hedefi % 50: | A 2022 varan % 0.2 sifir %100 kaz % 61 | B 2025 varan % 0.3 sifir %100 kaz % 57 | C 2026 varan % 0.0 sifir %100 kaz % 55 | D son  varan % 0.0 sifir %100 kaz % 54 | E vide varan % 0.0 sifir %100 kaz % 54
+  son1     1 lot / 150 $  sepet hedefi %100: | A 2022 varan % 0.3 sifir %100 kaz % 46 | B 2025 varan % 0.4 sifir %100 kaz % 45 | C 2026 varan % 0.1 sifir %100 kaz % 42 | D son  varan % 0.0 sifir %100 kaz % 44 | E vide varan % 0.0 sifir %100 kaz % 42
+  son1     1 lot / 200 $  sepet hedefi % 50: | A 2022 varan % 0.3 sifir % 99 kaz % 62 | B 2025 varan % 0.3 sifir %100 kaz % 60 | C 2026 varan % 0.0 sifir %100 kaz % 59 | D son  varan % 0.0 sifir %100 kaz % 58 | E vide varan % 0.0 sifir %100 kaz % 57
+  son1     1 lot / 200 $  sepet hedefi %100: | A 2022 varan % 0.6 sifir % 98 kaz % 47 | B 2025 varan % 0.5 sifir % 99 kaz % 45 | C 2026 varan % 0.8 sifir % 99 kaz % 46 | D son  varan % 0.0 sifir %100 kaz % 42 | E vide varan % 1.0 sifir % 99 kaz % 45
+  son5     1 lot / 100 $  sepet hedefi % 50: | A 2022 varan % 0.1 sifir %100 kaz % 58 | B 2025 varan % 0.3 sifir %100 kaz % 54 | C 2026 varan % 0.1 sifir %100 kaz % 52 | D son  varan % 0.0 sifir %100 kaz % 50 | E vide varan % 0.0 sifir %100 kaz % 53
+  son5     1 lot / 100 $  sepet hedefi %100: | A 2022 varan % 0.4 sifir %100 kaz % 44 | B 2025 varan % 0.0 sifir %100 kaz % 41 | C 2026 varan % 0.0 sifir %100 kaz % 41 | D son  varan % 0.0 sifir %100 kaz % 40 | E vide varan % 0.0 sifir %100 kaz % 49
+  son5     1 lot / 150 $  sepet hedefi % 50: | A 2022 varan % 0.2 sifir %100 kaz % 60 | B 2025 varan % 0.1 sifir %100 kaz % 57 | C 2026 varan % 0.1 sifir %100 kaz % 55 | D son  varan % 0.0 sifir %100 kaz % 51 | E vide varan % 0.0 sifir %100 kaz % 58
+  son5     1 lot / 150 $  sepet hedefi %100: | A 2022 varan % 0.3 sifir %100 kaz % 45 | B 2025 varan % 0.7 sifir % 99 kaz % 44 | C 2026 varan % 0.0 sifir %100 kaz % 41 | D son  varan % 0.0 sifir %100 kaz % 41 | E vide varan % 0.0 sifir %100 kaz % 43
+  son5     1 lot / 200 $  sepet hedefi % 50: | A 2022 varan % 0.2 sifir %100 kaz % 62 | B 2025 varan % 0.4 sifir % 99 kaz % 59 | C 2026 varan % 0.1 sifir %100 kaz % 57 | D son  varan % 0.0 sifir %100 kaz % 54 | E vide varan % 0.0 sifir %100 kaz % 59
+  son5     1 lot / 200 $  sepet hedefi %100: | A 2022 varan % 0.6 sifir % 99 kaz % 47 | B 2025 varan % 1.4 sifir % 98 kaz % 46 | C 2026 varan % 0.4 sifir %100 kaz % 44 | D son  varan % 0.0 sifir %100 kaz % 45 | E vide varan % 0.0 sifir %100 kaz % 46
+  ters1    1 lot / 100 $  sepet hedefi % 50: | A 2022 varan % 0.4 sifir %100 kaz % 60 | B 2025 varan % 0.1 sifir %100 kaz % 55 | C 2026 varan % 0.0 sifir %100 kaz % 51 | D son  varan % 0.0 sifir %100 kaz % 49 | E vide varan % 0.0 sifir %100 kaz % 48
+  ters1    1 lot / 100 $  sepet hedefi %100: | A 2022 varan % 0.4 sifir %100 kaz % 46 | B 2025 varan % 0.1 sifir %100 kaz % 45 | C 2026 varan % 0.4 sifir %100 kaz % 43 | D son  varan % 0.0 sifir %100 kaz % 42 | E vide varan % 0.0 sifir %100 kaz % 42
+  ters1    1 lot / 150 $  sepet hedefi % 50: | A 2022 varan % 0.4 sifir %100 kaz % 63 | B 2025 varan % 0.4 sifir %100 kaz % 61 | C 2026 varan % 0.0 sifir %100 kaz % 57 | D son  varan % 0.0 sifir %100 kaz % 52 | E vide varan % 0.0 sifir %100 kaz % 54
+  ters1    1 lot / 150 $  sepet hedefi %100: | A 2022 varan % 0.4 sifir % 99 kaz % 49 | B 2025 varan % 0.3 sifir %100 kaz % 46 | C 2026 varan % 0.3 sifir %100 kaz % 44 | D son  varan % 0.0 sifir %100 kaz % 40 | E vide varan % 0.0 sifir %100 kaz % 43
+  ters1    1 lot / 200 $  sepet hedefi % 50: | A 2022 varan % 0.4 sifir % 99 kaz % 64 | B 2025 varan % 0.3 sifir %100 kaz % 63 | C 2026 varan % 0.1 sifir %100 kaz % 60 | D son  varan % 0.0 sifir %100 kaz % 54 | E vide varan % 0.0 sifir %100 kaz % 59
+  ters1    1 lot / 200 $  sepet hedefi %100: | A 2022 varan % 0.6 sifir % 98 kaz % 47 | B 2025 varan % 0.4 sifir % 99 kaz % 47 | C 2026 varan % 0.3 sifir %100 kaz % 44 | D son  varan % 0.0 sifir %100 kaz % 44 | E vide varan % 0.0 sifir %100 kaz % 47
+  rastgele 1 lot / 100 $  sepet hedefi % 50: | A 2022 varan % 0.2 sifir %100 kaz % 59 | B 2025 varan % 0.1 sifir %100 kaz % 55 | C 2026 varan % 0.0 sifir %100 kaz % 52 | D son  varan % 0.0 sifir %100 kaz % 52 | E vide varan % 0.0 sifir %100 kaz % 53
+  rastgele 1 lot / 100 $  sepet hedefi %100: | A 2022 varan % 0.4 sifir %100 kaz % 46 | B 2025 varan % 0.1 sifir %100 kaz % 42 | C 2026 varan % 0.1 sifir %100 kaz % 44 | D son  varan % 0.0 sifir %100 kaz % 45 | E vide varan % 0.0 sifir %100 kaz % 49
+  rastgele 1 lot / 150 $  sepet hedefi % 50: | A 2022 varan % 0.4 sifir % 99 kaz % 63 | B 2025 varan % 0.3 sifir %100 kaz % 60 | C 2026 varan % 0.0 sifir %100 kaz % 57 | D son  varan % 0.0 sifir %100 kaz % 59 | E vide varan % 0.0 sifir %100 kaz % 55
+  rastgele 1 lot / 150 $  sepet hedefi %100: | A 2022 varan % 0.3 sifir %100 kaz % 47 | B 2025 varan % 0.1 sifir %100 kaz % 45 | C 2026 varan % 0.4 sifir %100 kaz % 45 | D son  varan % 0.0 sifir %100 kaz % 48 | E vide varan % 0.0 sifir %100 kaz % 45
+  rastgele 1 lot / 200 $  sepet hedefi % 50: | A 2022 varan % 0.4 sifir % 99 kaz % 63 | B 2025 varan % 0.0 sifir %100 kaz % 62 | C 2026 varan % 0.1 sifir %100 kaz % 60 | D son  varan % 0.0 sifir %100 kaz % 59 | E vide varan % 0.0 sifir %100 kaz % 59
+  rastgele 1 lot / 200 $  sepet hedefi %100: | A 2022 varan % 0.5 sifir % 99 kaz % 48 | B 2025 varan % 0.7 sifir % 99 kaz % 47 | C 2026 varan % 0.4 sifir %100 kaz % 48 | D son  varan % 0.0 sifir %100 kaz % 49 | E vide varan % 0.0 sifir %100 kaz % 48
+
+2) GUN TESTI (kullanicinin plani): her gun TR 10:00'da 200 $, 1:2000 (200 $ ile en cok ~1-1.9 lot), +200 $ olunca ya da 20 $ altinda gun biter.
+   Sutunlar: gunde $ / +200 gun % / sifirlanan gun % / gunde sepet; A ile siralanmis en iyi 15 ayar (panel spread):
+  yon      $/lot  hedef  stop | A gunde  +200%  sifir%  sepet  kaz%  dk/sepet | B 2025 gunde +200% sifir% | C 2026 | D son 30 gun | E video donemi
+  kirilim   1000  %100  % 50 |   +8.25  %29.6  %16.9   3.6  % 39   190.5 |  +16.86 % 35 % 49 |  -25.89 % 32 % 67 |  -27.27 % 27 % 73 | -130.52 % 15 % 85
+  kirilim   1000  %100  %100 |   +7.56  %33.9  %46.4   1.2  % 51   401.2 |   +6.85 % 35 % 62 |  -44.26 % 31 % 69 | -127.27 % 14 % 86 | -129.41 % 18 % 82
+  kirilim   1000  % 50  %100 |   +4.98  %40.4  %47.7   1.6  % 65   247.0 |   -5.28 % 42 % 56 |  -11.89 % 42 % 58 |  -36.36 % 36 % 64 | -107.35 % 21 % 79
+  ters1      500  %100  %100 |   +1.86  %37.1  %62.0   1.2  % 50   161.8 |   -2.02 % 35 % 64 |  -39.34 % 33 % 67 |  -90.91 % 23 % 77 |  -35.29 % 32 % 68
+  ters1     1000  % 50  % 50 |   +0.33  %32.2  %26.5   5.6  % 50   108.5 |  -13.29 % 35 % 54 |  -22.37 % 35 % 65 |  -11.06 % 36 % 64 |  +27.61 % 47 % 53
+  ters1     1000  %100  %100 |   +0.18  %30.5  %48.7   1.2  % 50   400.3 |  -40.63 % 29 % 68 |   -6.56 % 40 % 60 |  -18.18 % 32 % 68 |  -35.29 % 38 % 62
+  kirilim   1000  % 50  % 50 |   +0.07  %31.4  %21.2   5.6  % 51   112.7 |   -3.22 % 38 % 53 |  -34.72 % 34 % 66 |  -65.73 % 27 % 73 | -107.19 % 18 % 82
+  kirilim   1000  % 25  %100 |   -0.42  %37.3  %53.4   2.9  % 78   134.1 |   -0.24 % 40 % 58 |  -35.91 % 34 % 66 |  -66.83 % 27 % 73 | -142.56 % 12 % 88
+  ters1      150  %100  %100 |   -0.49  %37.6  %62.4   1.2  % 50    18.5 |  +21.19 % 44 % 56 |  -39.30 % 32 % 68 |  +18.18 % 41 % 59 |  -11.48 % 38 % 62
+  kirilim    500  % 50  %100 |   -2.76  %43.7  %55.9   1.6  % 66    93.5 |  -28.80 % 38 % 62 |  -11.89 % 42 % 58 |  +65.91 % 59 % 41 |  -54.41 % 32 % 68
+  son5      1000  % 50  %100 |   -4.09  %37.9  %49.2   1.6  % 63   254.7 |   +3.53 % 44 % 54 |  -22.95 % 39 % 61 |  -15.91 % 41 % 59 |  -14.71 % 41 % 59
+  ters1     1000  % 50  %100 |   -4.13  %37.9  %49.2   1.6  % 64   249.6 |  -12.07 % 41 % 57 |  -19.26 % 40 % 60 |  -15.91 % 41 % 59 |  +64.71 % 59 % 41
+  ters1      500  %100  % 50 |   -4.75  %35.4  %54.3   5.7  % 34    65.0 |  +16.45 % 37 % 61 |  -27.86 % 34 % 66 |  -81.82 % 27 % 73 |  +19.12 % 41 % 59
+  rastgele  1000  % 50  %100 |   -5.00  %38.9  %49.9   1.6  % 64   246.9 |   -9.60 % 42 % 56 |   +8.40 % 46 % 54 |  +25.00 % 50 % 50 |   -1.47 % 44 % 56
+  son5      1000  %100  %100 |   -6.31  %31.1  %49.1   1.2  % 48   404.1 |   -4.03 % 34 % 63 |  -36.07 % 32 % 68 |  -90.91 % 23 % 77 |  -11.76 % 32 % 68
+
+   A'da arti ortalama gunu olan ayar: 7 / 240; her donemde arti: 0 / 240
+
+   Yon karsilastirmasi (1 lot / 200 $, hedef %100, stop yok = videoya en yakin; panel): gunde $ / +200 gun % / sifirlanan gun % / kazanan sepet %
+  kirilim  | A 2022   -6.70 % 37 % 63 kaz % 48 | B 2025  -47.84 % 30 % 70 kaz % 42 | C 2026   -6.52 % 38 % 62 kaz % 48 | D son   +54.55 % 50 % 50 kaz % 61 | E vide  -46.77 % 35 % 65 kaz % 45
+  son1     | A 2022  -15.43 % 35 % 65 kaz % 46 | B 2025  -40.00 % 29 % 71 kaz % 42 | C 2026  -24.59 % 34 % 66 kaz % 45 | D son   -18.18 % 32 % 68 kaz % 48 | E vide  -47.06 % 29 % 71 kaz % 43
+  son5     | A 2022   -6.71 % 36 % 64 kaz % 48 | B 2025  -54.12 % 28 % 72 kaz % 42 | C 2026  -37.70 % 30 % 70 kaz % 42 | D son   -18.18 % 32 % 68 kaz % 46 | E vide  -23.53 % 32 % 68 kaz % 45
+  ters1    | A 2022  -15.83 % 35 % 65 kaz % 48 | B 2025   -5.42 % 35 % 65 kaz % 49 | C 2026  -39.30 % 32 % 68 kaz % 44 | D son   +18.18 % 41 % 59 kaz % 50 | E vide  -11.48 % 38 % 62 kaz % 48
+  rastgele | A 2022  -26.62 % 33 % 67 kaz % 45 | B 2025  -35.29 % 31 % 69 kaz % 44 | C 2026  +16.43 % 41 % 59 kaz % 53 | D son   +72.73 % 50 % 50 kaz % 63 | E vide  +47.35 % 44 % 56 kaz % 55
+
+   Sepet hedefi buyudukce (kirilim yonu, 1 lot / 200 $, stop yok, panel, A): hedef -> gunde $, +200 gun %, sifirlanan gun %, sepet/gun, en derin sepet ortancasi
+  hedef % 10:  -80.38 $  +200 %27.9  sifir %72.1   4.8 sepet  derin %105
+  hedef % 25:  -39.92 $  +200 %32.8  sifir %67.2   2.8 sepet  derin %103
+  hedef % 50:  -22.08 $  +200 %39.5  sifir %60.5   1.6 sepet  derin %102
+  hedef %100:   -6.70 $  +200 %36.7  sifir %63.3   1.2 sepet  derin %103
+
+   Lot kuculdukce (kirilim, hedef %100, stop yok, panel): $/lot -> A / B / C gunde $, +200 gun %, sifir gun %
+  1 lot /   100 $: | A 2022  -36.17 +200 % 30 sifir % 70 | B 2025  -60.39 +200 % 30 sifir % 70 | C 2026   -6.52 +200 % 38 sifir % 62
+  1 lot /   150 $: | A 2022  -26.36 +200 % 34 sifir % 66 | B 2025  -61.96 +200 % 29 sifir % 71 | C 2026   -6.52 +200 % 38 sifir % 62
+  1 lot /   200 $: | A 2022   -6.70 +200 % 37 sifir % 63 | B 2025  -47.84 +200 % 30 sifir % 70 | C 2026   -6.52 +200 % 38 sifir % 62
+  1 lot /   300 $: | A 2022  -13.43 +200 % 36 sifir % 64 | B 2025  -36.86 +200 % 31 sifir % 69 | C 2026   +3.28 +200 % 37 sifir % 63
+  1 lot /   500 $: | A 2022   -6.66 +200 % 37 sifir % 62 | B 2025   -2.35 +200 % 34 sifir % 66 | C 2026   -4.92 +200 % 36 sifir % 64
+  1 lot /  1000 $: | A 2022   +7.56 +200 % 34 sifir % 46 | B 2025   +6.85 +200 % 35 sifir % 62 | C 2026  -44.26 +200 % 31 sifir % 69
+
+   Zor spread (0.37 $), A ile en iyi 5 ayar: gunde $ A / B / C
+  kirilim   1000 %100 % 50:   -3.76 /   -2.43 /  -32.53
+  kirilim   1000 %100 %100:   +1.90 /   +4.23 /  -40.98
+  kirilim   1000 % 50 %100:   -0.05 /   -8.89 /  -24.80
+  ters1      500 %100 %100:  -12.81 /  -11.17 /  -19.67
+  ters1     1000 % 50 % 50:   -8.18 /   -4.78 /  -18.52
