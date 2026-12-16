@@ -1,0 +1,19 @@
+SURUM 74: "KAYBEDIYOR, BU KAZANANI YAP" TESTI (16 Aralik 2026). Veri: saati duzeltilmis 1 dk altin (altin_veri_utc.py).
+1274 islem gunu.
+
+1) Donem basinda 200 $, para cekmeden katla: donem sonu bakiye / en derin dusus % / islem / kazanan % / ortanca lot
+  spread panel 0.20 $:
+   risk %  5: | A 2022      457 $ dusus % 66 752 isl kaz % 45 lot 0.01 | B 2025       16 $ dusus % 97 238 isl kaz % 44 lot 0.01 | C 2026     1375 $ dusus % 79 241 isl kaz % 46 lot 0.01 | D son        19 $ dusus % 95  20 isl kaz % 30 lot 0.01 | E vide     1207 $ dusus % 26  34 isl kaz % 56 lot 0.01
+   risk % 10: | A 2022      246 $ dusus % 95 752 isl kaz % 45 lot 0.01 | B 2025       16 $ dusus % 97 244 isl kaz % 44 lot 0.01 | C 2026      799 $ dusus % 79 241 isl kaz % 46 lot 0.01 | D son        19 $ dusus % 95  20 isl kaz % 30 lot 0.01 | E vide     1281 $ dusus % 26  34 isl kaz % 56 lot 0.01
+   risk % 25: | A 2022       17 $ dusus % 95  96 isl kaz % 47 lot 0.01 | B 2025       17 $ dusus % 99 159 isl kaz % 46 lot 0.03 | C 2026      102 $ dusus % 99 241 isl kaz % 47 lot 0.04 | D son        19 $ dusus % 95  20 isl kaz % 30 lot 0.01 | E vide     3302 $ dusus % 31  34 isl kaz % 56 lot 0.05
+   risk % 50: | A 2022       19 $ dusus % 96  16 isl kaz % 44 lot 0.09 | B 2025       15 $ dusus % 99  54 isl kaz % 48 lot 0.04 | C 2026       16 $ dusus %100  81 isl kaz % 44 lot 0.02 | D son        18 $ dusus % 93  16 isl kaz % 31 lot 0.01 | E vide     2079 $ dusus % 60  34 isl kaz % 56 lot 0.08
+  spread zor 0.37 $:
+   risk %  5: | A 2022      410 $ dusus % 69 752 isl kaz % 44 lot 0.01 | B 2025       14 $ dusus % 97 244 isl kaz % 44 lot 0.01 | C 2026     1085 $ dusus % 86 241 isl kaz % 46 lot 0.01 | D son        19 $ dusus % 95  20 isl kaz % 30 lot 0.01 | E vide     1204 $ dusus % 26  34 isl kaz % 56 lot 0.01
+   risk % 10: | A 2022      370 $ dusus % 93 752 isl kaz % 44 lot 0.01 | B 2025       19 $ dusus % 96 232 isl kaz % 44 lot 0.01 | C 2026      832 $ dusus % 86 241 isl kaz % 46 lot 0.01 | D son        19 $ dusus % 95  20 isl kaz % 30 lot 0.01 | E vide     1278 $ dusus % 26  34 isl kaz % 56 lot 0.01
+   risk % 25: | A 2022       17 $ dusus % 95 137 isl kaz % 43 lot 0.01 | B 2025       17 $ dusus % 98 159 isl kaz % 45 lot 0.03 | C 2026       47 $ dusus % 99 241 isl kaz % 47 lot 0.03 | D son        19 $ dusus % 95  20 isl kaz % 30 lot 0.01 | E vide     3348 $ dusus % 31  34 isl kaz % 56 lot 0.05
+   risk % 50: | A 2022       17 $ dusus % 96  16 isl kaz % 38 lot 0.09 | B 2025       16 $ dusus % 99  55 isl kaz % 47 lot 0.04 | C 2026       18 $ dusus %100 110 isl kaz % 45 lot 0.02 | D son        18 $ dusus % 93  16 isl kaz % 31 lot 0.01 | E vide     1950 $ dusus % 62  34 isl kaz % 56 lot 0.08
+
+2) Her ayin 1. islem gununde 200 $ ile basla, ay sonuna kadar katla (risk %25, panel): ay sonu bakiye dagilimi
+  A 2022-24 : 36 ay | ortanca    174 $ | 200 ustu ay % 31 | 400+ % 11 | 100 alti % 36 | en iyi   5171 en kotu    19
+  B 2025    : 12 ay | ortanca    183 $ | 200 ustu ay % 50 | 400+ % 17 | 100 alti % 25 | en iyi    633 en kotu    15
+  C 2026    : 12 ay | ortanca    174 $ | 200 ustu ay % 33 | 400+ % 25 | 100 alti % 33 | en iyi    585 en kotu    18
