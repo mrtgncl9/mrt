@@ -94,5 +94,5 @@ if __name__ == '__main__':
         run(f'C3 RASTGELE YON Williams k {k} stop 1.0 x', 'C3 rastgele', *build_c3(k, 1.0, True))
     print('C3', time.time() - t0)
     df = pd.DataFrame(rows)
-    df.to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'altin_pro_saglamlik.csv'), index=False, float_format='%.4f')
+    df.to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'altin_pro_saglamlik' + os.environ.get('CIKTI_EK', '') + '.csv'), index=False, float_format='%.4f')
     print(len(df), time.time() - t0)

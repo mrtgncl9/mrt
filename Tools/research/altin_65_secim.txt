@@ -1,0 +1,10 @@
+SURUM 65 KENAR SECIMI, SAATI DUZELTILMIS VERIYLE (16 Aralik 2026).
+bp/gun = islem gunu basina fiyatin on binde biri (1 ons), zor spread. A = 2022-24 (secim), B = 2025, C = 2026.
+E1 Asya momentum   ayar 144  ort bp/gun A   0.20  B   3.98  C   5.33  A,B,C hepsi arti 68  2022/23/24 her yil arti 4
+E1 rastgele        ayar  36  ort bp/gun A  -0.03  B   2.75  C   6.71  A,B,C hepsi arti 12  2022/23/24 her yil arti 4
+E2 ORB             ayar 144  ort bp/gun A   1.49  B   0.47  C  -2.59  A,B,C hepsi arti 15  2022/23/24 her yil arti 94
+E2 rastgele        ayar  18  ort bp/gun A   0.19  B  -0.01  C  -2.49  A,B,C hepsi arti 2  2022/23/24 her yil arti 3
+E3 Williams        ayar  20  ort bp/gun A   1.47  B   1.69  C  12.94  A,B,C hepsi arti 15  2022/23/24 her yil arti 10
+E3 rastgele        ayar   4  ort bp/gun A  -3.03  B  -0.30  C   7.11  A,B,C hepsi arti 0  2022/23/24 her yil arti 0
+E4 gun sonu AL     ayar  21  ort bp/gun A  -0.11  B   0.77  C  -1.71  A,B,C hepsi arti 0  2022/23/24 her yil arti 0
+E4 gun sonu SAT    ayar  21  ort bp/gun A  -1.29  B  -2.79  C   1.13  A,B,C hepsi arti 0  2022/23/24 her yil arti 0

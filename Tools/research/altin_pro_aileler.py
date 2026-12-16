@@ -197,5 +197,5 @@ if __name__ == '__main__':
     print('F6', time.time() - t0)
 
     df = pd.DataFrame(rows)
-    df.to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'altin_pro_aileler.csv'), index=False, float_format='%.4f')
+    df.to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'altin_pro_aileler' + os.environ.get('CIKTI_EK', '') + '.csv'), index=False, float_format='%.4f')
     print(len(df), 'satir', time.time() - t0)

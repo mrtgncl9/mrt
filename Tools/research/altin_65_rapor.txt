@@ -1,0 +1,30 @@
+SURUM 65 "ALTIN KIRILIM 200" TESTI, SAATI DUZELTILMIS VERIYLE (16 Aralik 2026).
+
+A) 0.01 sabit lot, yil (gun basina = islem gunu basina):
+  2022:     +17 $  islem 248  kazanan %43  gun basina +0.06 $  ortalama 200 $/gun icin gereken lot 31.13
+  2023:     +75 $  islem 251  kazanan %43  gun basina +0.29 $  ortalama 200 $/gun icin gereken lot 6.86
+  2024:    +321 $  islem 250  kazanan %44  gun basina +1.24 $  ortalama 200 $/gun icin gereken lot 1.61
+  2025:    +230 $  islem 261  kazanan %43  gun basina +0.82 $  ortalama 200 $/gun icin gereken lot 2.43
+  2026:   +2003 $  islem 240  kazanan %48  gun basina +8.17 $  ortalama 200 $/gun icin gereken lot 0.24
+
+B) 200 $, 6 aylik pencereler (ay basi, Oca 2022 - Haz 2026), gun hedefi +200 $:
+  risk % 2: 2022-01..2024-06: ortanca   217 $, kazancli % 53, 50 $ alti % 17, +200 gun / 6 ay 0.0 | 2024-07..2026-06: ortanca   434 $, kazancli % 75, 50 $ alti %  0, +200 gun / 6 ay 0.1
+  risk % 5: 2022-01..2024-06: ortanca   212 $, kazancli % 57, 50 $ alti % 17, +200 gun / 6 ay 0.0 | 2024-07..2026-06: ortanca   499 $, kazancli % 79, 50 $ alti %  0, +200 gun / 6 ay 0.2
+  risk %10: 2022-01..2024-06: ortanca   143 $, kazancli % 40, 50 $ alti % 23, +200 gun / 6 ay 0.1 | 2024-07..2026-06: ortanca   693 $, kazancli % 79, 50 $ alti %  0, +200 gun / 6 ay 1.9
+  risk %20: 2022-01..2024-06: ortanca    24 $, kazancli % 33, 50 $ alti % 63, +200 gun / 6 ay 3.4 | 2024-07..2026-06: ortanca   306 $, kazancli % 71, 50 $ alti %  0, +200 gun / 6 ay 3.0
+
+C) Varsayilan (risk %2, sinir %25, hedef +200 $):
+    200 $ 2022-24              : ->     12 $  en buyuk dusus % 95  islem  140  gunde  -1.34 $  +200 gun  0  kazanan gun %37.9
+    200 $ 2025 - 10 Ara 2026   : ->   2211 $  en buyuk dusus % 68  islem  497  gunde  +4.05 $  +200 gun  2  kazanan gun %45.1
+    200 $ 1 Oca - 10 Ara 2026  : ->   1649 $  en buyuk dusus % 38  islem  227  gunde  +6.38 $  +200 gun  1  kazanan gun %47.1
+    200 $ 10 Kas - 10 Ara 2026 : ->    130 $  en buyuk dusus % 75  islem   15  gunde  -4.67 $  +200 gun  0  kazanan gun %33.3
+    500 $ 2022-24              : ->    880 $  en buyuk dusus % 45  islem  751  gunde  +0.51 $  +200 gun  0  kazanan gun %43.4
+    500 $ 2025 - 10 Ara 2026   : ->   2352 $  en buyuk dusus % 51  islem  499  gunde  +3.71 $  +200 gun  2  kazanan gun %44.9
+    500 $ 1 Oca - 10 Ara 2026  : ->   2263 $  en buyuk dusus % 31  islem  235  gunde  +7.50 $  +200 gun  2  kazanan gun %47.7
+    500 $ 10 Kas - 10 Ara 2026 : ->    396 $  en buyuk dusus % 61  islem   21  gunde  -4.97 $  +200 gun  0  kazanan gun %33.3
+   1000 $ 2022-24              : ->   1301 $  en buyuk dusus % 42  islem  751  gunde  +0.40 $  +200 gun  0  kazanan gun %43.4
+   1000 $ 2025 - 10 Ara 2026   : ->   4490 $  en buyuk dusus % 23  islem  502  gunde  +6.95 $  +200 gun 12  kazanan gun %45.0
+   1000 $ 1 Oca - 10 Ara 2026  : ->   3074 $  en buyuk dusus % 17  islem  239  gunde  +8.68 $  +200 gun  4  kazanan gun %47.7
+   1000 $ 10 Kas - 10 Ara 2026 : ->    896 $  en buyuk dusus % 36  islem   21  gunde  -4.97 $  +200 gun  0  kazanan gun %33.3
+
+D) Giris saati (2025-26, NY 17:00 gun basindan sonra saat): ortanca 4.2, %25 2.8, %75 7.6; islem gunlerinin %96inda islem var.

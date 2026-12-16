@@ -17,7 +17,7 @@ tmin = (t.values.astype('datetime64[m]').astype(np.int64))
 
 
 def tekrar(t0, t1, risk=0.02, start=200.0, sp=P.SP2, H=300.0, wil_next_open=False, maxmin=0.25, use=(1, 2, 3), k1s=0.004, k3s=0.003,
-           k2x=0.5, dloss=0.0):
+           k2x=0.5, dloss=0.0, seans_kapat=False):
     i0 = int(np.searchsorted(t.values, np.datetime64(t0))); i1 = int(np.searchsorted(t.values, np.datetime64(t1)))
     bal = start; peak = start; mdd = 0.0
     pos = {}                                                # kenar -> (yon, giris, stop fiyati, lot, giris dk, maliyet)
@@ -98,6 +98,9 @@ def tekrar(t0, t1, risk=0.02, start=200.0, sp=P.SP2, H=300.0, wil_next_open=Fals
             for q, p in enumerate(path):
                 if (d > 0 and p <= slp) or (d < 0 and p >= slp):
                     close(k, p if (q == 0 and em != j) else slp, j, 'stop'); break
+        # seans sonu (surum 65): 30 dk'dan uzun bosluktan (gunluk mola, hafta sonu) onceki son mumda acik islem kapanir
+        if seans_kapat and pos and j + 1 < n and tmin[j + 1] - tmin[j] >= 30:
+            for k in list(pos): close(k, c[j], j, 'seans sonu')
     for k in list(pos): close(k, c[i1 - 1], i1 - 1, 'veri sonu')
     T = pd.DataFrame(trades, columns=['kenar', 'giris', 'cikis', 'yon', 'giris_fiyat', 'cikis_fiyat', 'lot', 'kar', 'neden', 'gun'])
     return bal, mdd, T, pd.Series(dayp)
