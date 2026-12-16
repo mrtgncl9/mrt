@@ -232,6 +232,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 67 | `Experts/BTC_67_Altin_Tek_Lot.mq5` | Kullanici: surum 66 kazanci dusuk, "gerekirse tek islem 1 lot gireriz". Surum 66 yonu (gunluk kirilim + gec baslayinca hemen giris), gunde tek islem 1 lot, hedef +200 $ / stop -180 $ (1 lotta fiyat ~2 $ / ~1.8 $, spread dahil), NY 16:55 / seans sonu kapanis; teminat yetmezse lot bos teminatin %90'i. Her gun TR 10:00'da 200 $: +200 gun %44 / %43 / %46, -180 gun %56 / %57 / %54 (2022-24 / 2025 / 2026), gunde -13.5 / -16.9 / -5.0 $ panel spread, -21.1 / -32.4 / -23.9 $ zor spread; rastgele yon -14.6 / -17.7 / -16.0 $; sonuc ortanca 0-15 dk; son 30 gun +55 $/gun (21 gun). Yazi-tura + spread. Magic 20261670. Sadece demo |
 | 68 | `Experts/BTC_68_Altin_Sifirla.mq5` | Kullanici: "hedefe ulasinca sifirlama tusu koy". Surum 67 + panelde SIFIRLA tusu (DURDUR / KAPAT yaninda; gun hedefi dolunca ya da gunun islemi bitince altin rengi yanar): onay sorar, bugunku sayac o andan baslar, gunun islem hakki geri gelir, bugun kirilim olduysa hemen ilk kirilim yonunde yeni 1 lot islem; acik islem varken calismaz; zaman terminal degiskeninde saklanir. altin_68_sifirla.py (her +200'den sonra SIFIRLA, panel spread): gunde -10.9 / -37.8 / -24.9 $ (yalniz 1. islem -13.5 / -16.9 / -4.9), +400 ve ustu gun %11 / %6 / %6; 2. islem islem basina -5.6 / -33.0 / -2.0 $. Magic 20261680. Sadece demo |
 | 69 | `Experts/BTC_69_Altin_Koruma.mq5` | Kullanici: "hesap sifirlaniyor boyle" (surum 67/68: 1 lot, -180 $ stop; altin_69_koruma.py: her 22 gunluk pencerede 200 $ hesap 20 $ altina dustu). Surum 68 + lot risk payina gore: stop 0.5 x dunku aralik, lot = bakiye x %25 / stop riski (0.01 lot %25'i asarsa 0.01, %40'i asarsa o gun yok), hedef 2 x stop; SIFIRLA yalniz karli / basabas gunde. Her gun TR 10:00, 200 $ ustu cekilir: gunde +2.20 / +1.78 / +2.55 $ (2022-24 / 2025 / 2026), sifirlanan pencere %2.6 / %0 / %0, rastgele yon -0.24 / +0.48 / -0.32; +200 $ gun yok. Magic 20261690. Sadece demo |
+| 70 | `Experts/BTC_70_Altin_Her_Gun.mq5` | Kullanici: "gene islem bulmuyor, cok bekliyor" (surum 69). Neden: genis aralikli gunde 0.01 lot %40'tan fazla risk -> o gun hic islem yok (2026'da 22 gunun ~8'i); kirilim TR 14:00'te gunlerin %83-93'unde olmus olur. Surum 69 + stop = en kisa (0.5 x aralik, 0.01 lotun bakiyenin %33'unu kaybettigi mesafe): gun atlanmaz. InpEnterNow (kirilim yoksa hemen) var ama kapali. altin_70_hemen.py (5 takilma saati ort.): gunde +1.95 / +1.71 / +4.17 $, 22 gunde islem 21.1 / 20.4 / 20.0 (surum 69: 21.1 / 17.9 / 14.3), sifirlanan pencere %0; hemen gir +1.64 / +1.17 / +3.26, son 30 gun -0.94. Magic 20261700. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2777,3 +2778,32 @@ Fiyatta sabit stoplu (1-20 $) ayarlar 2026'da eksi kaldi.
 `InpMaxMinLotRiskPct` 40, `InpWilStopX` 0.5, `InpTPxStop` 2.0 (0 = hedef yok); `InpLot` / `InpTakeProfitUSD` / `InpStopLossUSD` yok. Kirilim olunca
 durum kartinda "0.01 lot: zarar en cok -46 $, hedef +92 $" gibi; 0.01 lot cok riskliyse nedeni. SIFIRLA zararli gunde calismaz ("hesap korumasi:
 yeni islem yeni gun TR 01:00"). Magic 20261690. Sunucu saati UTC olmali (Exness). Sadece demo.
+
+## 70 - Altin Her Gun (kullanici: "gene islem bulmuyor, cok bekliyor")
+
+Surum 69 iki yerde beklir: bugunku kirilim henuz olmadiysa onu bekler; dunku aralik genisse (stop 0.5 x aralik, 0.01 lot bakiyenin %40'indan fazla
+risk) o gun hic girmez. `Tools/research/altin_70_hemen.py` (saati duzeltilmis veri; her gun takil, 200 $ ustu cekilir, zararda para eklenmez,
+22 islem gunluk pencereler; takilma TR 10:00 / 12:00 / 14:00 / 16:00 / 18:00):
+
+- Takilinca kirilim olmus gun: TR 10:00 %60-86, TR 14:00 %83-93, TR 18:00 %91-97. Olmayan gunlerde ortanca 1-4.5 saat bekler; bunlarin
+  %7-50'sinde o gun kirilim hic olmaz. Asil kayip genis gunlerde: surum 69 2026'da 22 gunun ancak 14'unde islem acti.
+- Cozum: gun atlanmaz, stop kisalir (stop = en kisa (0.5 x aralik, 0.01 lotun bakiyenin %X'ini kaybettigi mesafe)).
+- Kirilim yokken hemen girme kurallari (fiyat gun acilisina gore, son 60 dk, dunku yon) tersleri kadar: 2022-24 ortalama +1.63 / +1.44 / +1.45 $,
+  tersi +1.35 $; kirilimi beklemek +1.97 $.
+
+5 takilma saatinin ortalamasi, hedef 2 x stop, gunde $ / 22 gunde hesabi 20 $ altina dusen pencere / 22 gunde islem acilan gun:
+
+| | surum 69 | **surum 70 (bekle, en cok zarar %33)** | surum 70 + InpEnterNow |
+|---|---|---|---|
+| 2022-24 | +1.98 / %1.3 / 21.1 | **+1.95 / %0 / 21.1** | +1.64 / %0 / 21.6 |
+| 2025 | +0.82 / %0 / 17.9 | **+1.71 / %0 / 20.4** | +1.17 / %0.6 / 20.7 |
+| 2026 | +4.21 / %0 / 14.3 | **+4.17 / %0 / 20.0** | +3.26 / %0 / 20.0 |
+| son 30 gun | +0.01 / %0 / 14 | **+2.26 / %0 / 21** | -0.94 / %0 / 22 |
+| zor spread 2022-24 / 2025 / 2026 | +1.76 / +0.63 / +4.14 | **+1.73 / +1.49 / +3.99** | +1.44 / +0.92 / +3.03 |
+
+En cok zarar %25 / %33 / %40 (her saat ayri tablo dosyada): kazanc yakin, %40'ta sifirlanan pencere %1-10, %25 ve %33'te %0; 2022-24'te %33 >= %25.
++200 $'lik gun yok.
+
+`Experts/BTC_70_Altin_Her_Gun.mq5` — surum 69 paneli (baslik ALTIN HER GUN, rozet S70). `InpMaxMinLotRiskPct` yerine `InpMaxLossPct` 33 (aralik genisse
+stop bu kadara kisalir), yeni `InpEnterNow` false (true: takildigi gun ve SIFIRLA sonrasi kirilim yoksa fiyat gun acilisinin ustu AL / alti SAT;
+gece acik kalinca yeni gunde kirilim beklenir). Durum kartinda "0.01 lot: zarar en cok -66 $, hedef +132 $" gibi. Magic 20261700. Sadece demo.
