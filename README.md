@@ -240,6 +240,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 75 | `Experts/BTC_75_Altin_Profesyonel.mq5` | Kullanici: "profesyonel calis biraz". altin_75_pro.py (secim yalniz 2022-24): kirilim etkisi gercek ama kucuk (9 600 ayarin %48'i uc donemde de arti, sans %12.5), walk-forward ile ayar secmek sabit kuraldan iyi degil, seans acilis kirilimlari sans duzeyi. 2022-24 ortalamasina gore: giris TR 10:00'dan sonra, K 0.3, stop 0.75 x aralik, hedef yok (TR 00:55 kapanir), risk %5 (Kelly %5-9; %25-33 risk bakiyeyi eritir). 0.01 lotta gunde +0.64 / +2.32 / +6.56 $ (2022-24 / 2025 / 2026; S74 +0.43 / -1.07 / +7.41), son 30 gun +7.46. 200 $ gunluk duzen (EA'nin %5 riski) +0.51 / +2.77 / +5.40 $/gun, bakiyenin bir ara 50 $'a indigi 22 gunluk pencere %2 / %16 / %57, +200 gun yok. Magic 20261750. Sadece demo |
 | 76 | `Experts/BTC_76_Altin_Kar_Sonrasi.mq5` | Kullanici: "4 dk beklesin kar sonrasi adam akilli isleme girsin". Surum 75 + hedef 1.5 x stop; sepet karla kapaninca 4 dk bekler, kirilim hala gecerliyse (fiyat ayni seviyenin otesinde) ayni yonde yeni sepet; zararla kapaninca o gun biter; gunde en cok 5 sepet. altin_76_kar_sonrasi.py: hedef 1.5 2022-24'te en iyisi, yeniden giris kurali ve gunluk sinir farki 0.01 $'dan az; 0.01 lotta gunde +0.73 / +1.82 / +6.00 $ (S75 +0.64 / +2.32 / +6.56), son 30 gun +7.16; hedef gunlerin ~%11'inde, gunde 1.04 islem. 200 $ gunluk duzen +0.59 / +2.28 / +4.60 $/gun, 50 $'a inen pencere %1.5 / %16 / %50. Magic 20261760. Sadece demo |
 | 77 | `Experts/BTC_77_Altin_Gunluk_1000.mq5` | Kullanici: "gunluk bu kadar hizli bir bota en az 1000 dolar kazanmali". 200 $ ile +1000 $ = bakiyenin 5 kati: gunde tek sepet, hedef +1000 $, stop -190 $ (bakiyenin tamami), lot = 1000 $ / (0.25 x dunku aralik), surum 75 girisi. altin_77_gunluk_1000.py (2022-26, her gun 200 $): +1000 gunu %14 (ayda ~3), 200 $ kaybi %79 (ayda ~17), gunde -5.9 $ (2022-24 -11.5 / 2025 +9.2 / 2026 -4.2 / son 30 gun +95), 22 gunluk ay net medyan -286 $, aylarin %59'u eksi; rastgele yuruyus beklentisi (%16, ortalama ~0) ile ayni. Ortalamasi en iyi `InpFixedLot` 0.10: gunde +8 $, +1000 gunu %1, 200 $ kaybi %30. Gunde ortalama 1000 $ icin ~1.5-4.7 lot, ~220 000 $ sermaye. Magic 20261770. Sadece demo, gercek parayla kumar |
+| 78 | `Experts/BTC_78_Altin_1_Saat.mq5` | Kullanici: "200 dolar kasayla adamlar 1 saat demeden 1000 dolara ulasiyor ... ver es". Eklenince hemen girer (TR 10:00-22:00), yon fiyat gun acilisinin ustu AL / alti SAT, en buyuk lot (~1 lot), hedef +1000 $, stop -190 $, 60 dk icinde gelmezse kapanir, gunde tek sepet. altin_78_bir_saat.py (2022-26 x 13 eklenme saati): deneme basina -12.0 $, +1000 %8.7, 200 $ kaybi %76, 1 saat dolunca kapanan %15 (ort +303 $); rastgele yon -16.2 $, +1000 %8.4; yon kurallari arasi fark sans duzeyinde. 22 gunluk ay net medyan -514 $, aylarin %62'si eksi. Magic 20261780. Sadece demo, gercek parayla kumar |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -3021,3 +3022,25 @@ Kahin testi (kullanici: "200 $ ile 1 saatte 1000'e ulasiyorlar, yonu iyi olan bo
 Gun yonu dogru olsa bile gunlerin %82'sinde fiyat once en az 1.9 $ aleyhte gidiyor: 1 lotta bu 190 $, yani bakiyenin tamami. Hesabi bitiren yon degil,
 200 $'a gore lotun buyuklugu. Rastgele yonle de gunlerin ~%10'unda +1000 bir saat icinde geliyor (videolardaki ekran goruntuleri bunlar; kaybeden
 %79 gorunmuyor). Kirilim yonunun dogrulugu: 1 saat sonra %48.7, gun sonunda %51.3 (2022-26).
+
+## 78 - Altin 1 Saat (kullanici: "200 dolar kasayla adamlar 1 saat demeden 1000 dolara ulasiyor ... ver es")
+
+`Tools/research/altin_78_bir_saat.py` (saati duzeltilmis veri, 2022-26, her gun TR 10:00 - 22:00 her saat basi eklenme): eklenince hemen giris,
+1:2000'de en buyuk lot (~1 lot), hedef +1000 $, stop -190 $; 1 saat siniri ya da TR 00:55'e kadar. Yon kurallari giris aninda bilinen bilgiyle.
+Secim: kullanici 1 saat istedi, 1 saat sinirlilar arasinda yalniz 2022-24 deneme basina $ ile.
+
+| yon (1 saat siniri) | 2022-24 $ | 2025 | 2026 | son 30 gun | 2022-26 | +1000 | 200 $ kaybi |
+|---|---|---|---|---|---|---|---|
+| fiyat gun acilisinin ustu AL / alti SAT (secilen) | -12.2 | -9.3 | -13.9 | +6.9 | -12.0 | %8.7 | %76 |
+| son 60 dk yonu | -13.6 | -12.3 | -30.2 | -23.5 | -16.6 | %8.4 | %77 |
+| son 60 dk tersi | -15.9 | -6.1 | -8.2 | +44.4 | -12.5 | %8.4 | %76 |
+| son 15 dk yonu | -14.0 | -18.3 | -29.8 | -31.0 | -17.9 | %8.4 | %77 |
+| son 15 dk tersi | -15.5 | -0.1 | -8.6 | +51.9 | -11.2 | %8.4 | %76 |
+| rastgele | -18.8 | +0.6 | -24.9 | +6.3 | -16.2 | %8.4 | %77 |
+
+Hepsi eksi ve rastgeleyle ayni bantta. 1 saat siniri +1000'i %14'ten %8.7'ye indirir, 200 $ kaybini %84'ten %76'ya; 1 saat dolunca kapananlar
+(%15) ortalama +303 $. Zor spread -28.1 $. Her gun TR 10:00'da eklenip 22 gun: net medyan -514 $, yeniden yatirilan 200'ler medyan 3400 $, aylarin %62'si eksi.
+
+`Experts/BTC_78_Altin_1_Saat.mq5` — surum 77 tabanli (baslik ALTIN 1 SAAT 1000, rozet S78). `InpWilK` 0 (AL ve SAT seviyesi = gun acilisi, kirilim
+beklemez), `InpFixedLot` 0 = en buyuk lot (bos teminatin %90'i), yeni `InpMaxHoldMin` 60, en gec giris TR 22:00 (`InpWilLastEntryNY` 840).
+Acik sepette panel "sure N dk kaldi" gosterir. Magic 20261780. Sunucu saati UTC olmali (Exness). Sadece demo; gercek parayla kumar.
