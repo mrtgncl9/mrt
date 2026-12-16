@@ -237,6 +237,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 72 | `Experts/BTC_72_Altin_Video_Sepet.mq5` | Kullanicinin videosu (TikTok "gold scalper bot", bakiye 5.49 -> 684.72 $ ~4 dakikada): "boyle bot lazim, banko kazandiran". Videodaki kural: ayni yonde cok emirli sepet, toplam lot bakiyeyle buyur (~1 lot / 100-200 $), sepet bakiyeyi ~ikiye katlayinca kapanir, stop yok (361 $'da sepet -227 $). Surum 72: 10 emir, 1 lot / 200 $, hedef %100, stop %100, yon kirilim. altin_72_video.py: 5.49 -> 684.72 $ denemelerin %0-2'si; sepet kazanma ~%45-48 (rastgele yon ayni); 200 $ ile gunde -6.70 / -47.84 / -6.52 $, +200 gun %37 / %30 / %38, 200 $ giden gun %63 / %70 / %62; 240 ayarin 0'i her donemde arti. Surum 67 ile ayni is. Magic 20261720. Sadece demo |
 | 73 | `Experts/BTC_73_Altin_Video_Birebir.mq5` | Kullanici: "kar edecek oyle aynisini yap botun". Surum 72 + emirler sepete videodaki gibi tek tek eklenir (InpAddEverySec 2 sn, 10 emre kadar, ayni hedef / stop fiyati); InpDailyTarget 0 = videodaki gibi durmadan katlar (varsayilan 200). altin_73_birebir.py: durmadan katlarsa gunlerin %99.9-100'unde ayni gun bakiye sifirlanir (ortalama 1.9 sepet); gun icinde bir an 800+ $ %14-17, 3200+ $ %2-4; 22 gun katlama %96-99 sifirlanir, 10 000 $ %0-1.2. +200'de durursa surum 72 ile ayni (+200 gun %30-38, 200 $ giden gun %62-70). Magic 20261730. Sadece demo |
 | 74 | `Experts/BTC_74_Altin_Kazanan_Sepet.mq5` | Kullanici: "kaybediyor, bu kazanani yap" (surum 72-73). Video kuralinin arti ayari yok; testte arti kalan tek kural surum 70 (gunun ilk kirilimi, gunde tek islem, stop 0.5 x aralik / en cok %33, hedef 2 x stop, risk %25). Surum 74 bu kurali videodaki gibi en cok 10 emirli sepetle, emirleri 1 sn arayla ekleyerek acar; toplam lot surum 70 ile ayni, sonuc ayni: gunde +1.95 / +1.71 / +4.17 $ (200 $ ustu her gun cekilirse). altin_74_kazanan.py: para cekmeden katlanirsa 200 $ -> 17 / 17 / 102 $ (2022-24 / 2025 / 2026), ay basi 200 $ ile ortanca ay sonu 174-183 $. Magic 20261740. Sadece demo |
+| 75 | `Experts/BTC_75_Altin_Profesyonel.mq5` | Kullanici: "profesyonel calis biraz". altin_75_pro.py (secim yalniz 2022-24): kirilim etkisi gercek ama kucuk (9 600 ayarin %48'i uc donemde de arti, sans %12.5), walk-forward ile ayar secmek sabit kuraldan iyi degil, seans acilis kirilimlari sans duzeyi. 2022-24 ortalamasina gore: giris TR 10:00'dan sonra, K 0.3, stop 0.75 x aralik, hedef yok (TR 00:55 kapanir), risk %5 (Kelly %5-9; %25-33 risk bakiyeyi eritir). 0.01 lotta gunde +0.64 / +2.32 / +6.56 $ (2022-24 / 2025 / 2026; S74 +0.43 / -1.07 / +7.41), son 30 gun +7.46. 200 $ gunluk duzen +0.38 / +4.42 / +5.42 $/gun, bakiyenin bir ara 50 $'a indigi 22 gunluk pencere %17 / %21 / %57, +200 gun yok. Magic 20261750. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2911,3 +2912,43 @@ Ortalama arti ama tipik ay eksi: kazanc birkac iyi aydan geliyor. +200 $'lik gun
 `InpWilStopX` 0.5, `InpTPxStop` 2, `InpOrders` 10 (toplam lot en cok bu kadar emre esit bolunur, 0.01'in altina inmez), `InpAddEverySec` 1.
 Kirilimi bekler (InpLateEntry: kirilim olduysa takilinca hemen); gunde tek sepet, yeniden baslatinca da; SIFIRLA yalniz karli / basabas gunde.
 Magic 20261740. Sunucu saati UTC olmali (Exness). Sadece demo.
+
+## 75 - Altin Profesyonel (kullanici: "profesyonel calis biraz")
+
+`Tools/research/altin_75_pro.py` -> `altin_75_pro.txt` (motor `altin_75_motor.py`; saati duzeltilmis veri, 2022-01 .. 2026-12-10).
+Secim yalniz A = 2022-24 ile yapildi; B = 2025, C = 2026 ve D = son 30 gun secimde hic kullanilmadi. Sonuclar 0.01 lot (1 $ fiyat = 1 $), panel spread.
+
+1. Temel kural (surum 70/74, gun acilisi +- 0.25 x dunku aralik, stop 0.5 x aralik, hedef 2 x stop): gunde +0.43 / -1.07 / +7.41 $, son 30 gun -3.23,
+   2022-26 t 1.46 (t 2'nin altinda: kazanc sans eseri olabilir duzeyde kucuk).
+2. Tarama: 9 600 kirilim ayarinin %48.1'i uc donemde de arti (kural yoksa beklenen ~%12.5): kirilim etkisi gercek ama kucuk.
+   1 920 seans acilis araligi kirilimi (Asya, Tokyo, Londra, NY 08:20, NY 09:30) %13.4: sans duzeyi.
+3. Walk-forward (her yil yalniz onceki yillara gore en iyi ayar): 2023-26 t 0.36-1.15, sabit surum 70 kurali t 1.48. Ayar avciligi ise yaramiyor.
+4. 2022-24'teki ortalama etki (tek zirve degil): giris TR 10:00 veya sonrasi, stop 0.75-1.0 x aralik, hedef yok, K 0.25-0.4, filtre yok.
+   2025 ve 2026 ayni yonu gosteriyor. Dar / genis gun, trend ve dunku yon filtreleri donemden doneme yer degistiriyor; basabas ve iz suren stop iyilestirmiyor.
+5. Kelly orani %5-9. Surum 70/74'un %25-33 riski Kelly'nin 3-5 kati: islem basina log buyume -2.0 / -4.0 % (S74), yani kar cekilmezse kazanan kuralla bile bakiye erir.
+
+| kural (0.01 lot) | 2022-24 $/gun | 2025 | 2026 | son 30 gun | 2022-26 t | arti ay | en kotu ay |
+|---|---|---|---|---|---|---|---|
+| S74 (gun basindan) | +0.43 | -1.07 | +7.41 | -3.23 | 1.46 | %58 | -339 $ |
+| S75 (TR 10:00, K 0.3, stop 0.75, hedefsiz) | +0.64 | +2.32 | +6.56 | +7.46 | 2.33 | %57 | -139 $ |
+| S75 zor spread (0.37 $) | +0.56 | +2.19 | +6.40 | +7.33 | 2.17 | | |
+
+200 $ gunluk duzen (her gun 200 ustu cekilir, para eklenmez, 22 islem gunluk pencere, zarar siniri %33):
+
+| kural | 2022-24 $/gun | 2025 | 2026 | 50 $'a inen pencere (2022-24 / 2025 / 2026) |
+|---|---|---|---|---|
+| S74 gun basindan | +1.48 | -0.28 | +2.86 | %30 / %49 / %54 |
+| S74 TR 10:00 takili | +0.48 | +3.12 | +2.68 | %29 / %30 / %55 |
+| S75 | +0.38 | +4.42 | +5.42 | %17 / %21 / %57 |
+
+Not: surum 70 testindeki "%0 sifirlanma" bakiyenin 30 $ altina dusunce islem acilmamasindan geliyordu; burada bakiyenin bir ara 50 $'a
+(200 $'in %75 kaybi) inmesi sayildi. +200 $'lik gun hicbirinde yok.
+
+Cekmeden katlama, 1 Ocak'tan yil sonuna (S75, panel spread): 1 000 $ / %5 risk -> 916 / 616 / 1525 / 2994 / 2630 $ (2022..2026), hicbir yil %75 kayip yok,
+ort. en buyuk dusus %48; %3 risk -> 1032 / 815 / 1299 / 2104 / 2531 $ (dusus %34). 200 $ ile her riskte 5 yilin 2'sinde 50 $'a iner (0.01 lot zorunlu).
+Gunde ortalama 200 $ icin 2025 gibi bir yilda ~0.86 lot (%5 riskle ~64 000 $), 2026 gibi bir yilda ~0.30 lot (~43 000 $) gerekir.
+
+`Experts/BTC_75_Altin_Profesyonel.mq5` — surum 74 paneli (baslik ALTIN PROFESYONEL, rozet S75). Girdiler `InpWilK` 0.30, `InpWilStopX` 0.75,
+`InpTPxStop` 0 (hedef yok, NY 16:55 = TR 00:55 kapanir), `InpStartNY` 120 (NY 02:00 = TR 10:00 kis / 09:00 yaz; once giris yok),
+`InpRiskPct` 5, `InpMaxLossPct` 33, `InpOrders` 10, `InpAddEverySec` 1. TR 10:00'dan sonra fiyat AL seviyesinin ustundeyse AL, SAT seviyesinin
+altindaysa SAT, arada ise bekler; gunde tek sepet; SIFIRLA yalniz karli / basabas gunde. Magic 20261750. Sunucu saati UTC olmali (Exness). Sadece demo.

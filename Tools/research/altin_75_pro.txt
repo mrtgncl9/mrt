@@ -1,0 +1,182 @@
+SURUM 75: PROFESYONEL TEST (16 Aralik 2026). Veri: saati duzeltilmis 1 dk altin (altin_veri_utc.py), 2022-01 .. 2026-12-10.
+1274 islem gunu (2022-01-03 .. 2026-12-10).
+
+1) TEMEL KURAL (0.01 lot, panel spread 0.20 $): gun acilisi +- 0.25 x dunku aralik, ilk kirilan yon, stop 0.5 x aralik, hedef 2 x stop.
+  kural                                    | A 2022-24 $/gun  | B 2025 $/gun     | C 2026 $/gun     | D 30 gun | t 22-26 | yil bp/gun 2022..2026        | islem gun
+  S70/S74 gun basindan (TR 01:00)          | +0.43 (t +0.83) | -1.07 (t -0.38) | +7.41 (t +1.63) |  -3.23 | +1.46 |  +0.9  +3.8  +1.0  -2.0 +15.0 | % 97
+  ayni kural ters yon                      | -1.12 (t -2.33) | +2.33 (t +1.12) | -0.88 (t -0.22) |  +1.71 | -0.98 |  -3.3  -2.7  -9.2  +5.9  -1.8 | % 97
+  S70/S74 TR 10:00'dan itibaren            | +0.53 (t +0.97) | +1.68 (t +1.17) | +5.49 (t +1.55) |  +5.88 | +2.12 |  +0.8  +1.7  +3.9  +5.4 +11.7 | % 97
+  t degeri 2'nin altinda: 5 yillik veride kazanc sans eseri olabilir duzeyde kucuk.
+
+2) TARAMA: kac ayar ucu donemde de artida? (kural yoksa beklenen yaklasik %12.5)
+  kirilim, 9 600 ayar (K, stop, hedef, baslama saati, dar/genis gun, trend/dun yonu filtresi): ucunde de arti %48.1; A'da t > 2 olan 162, bunlardan B ve C'de de arti 101
+  seans acilis araligi kirilimi, 1 920 ayar (5 seans, 15-120 dk aralik, iki yon): ucunde de arti %13.4; A'da t > 2 olan 44, bunlardan B ve C'de de arti 4
+  Sonuc: kirilim etkisi gercek ama kucuk; seans acilis kirilimlarinda sanstan farkli bir sey yok.
+
+3) ILERI YURUYEN SECIM: her yil yalniz onceki yillara bakip en yuksek t'li ayar(lar) secilir, o yil oynanir (gunluk bp, 1 ons).
+  sabit S70 kurali               | 2023 +3.82 (t +1.00) | 2024 +1.00 (t +0.25) | 2025 -1.99 (t -0.38) | 2026 +14.99 (t +1.63) | 2023-26 t +1.48
+  kirilim en iyi 1               | 2023 -0.49 (t -0.61) | 2024 +0.02 (t +0.04) | 2025 -1.12 (t -1.75) | 2026 +2.78 (t +0.95) | 2023-26 t +0.36
+  seans kirilimi en iyi 1        | 2023 +1.14 (t +0.62) | 2024 +4.08 (t +1.58) | 2025 +1.57 (t +0.48) | 2026 -1.16 (t -0.31) | 2023-26 t +0.99
+  hepsinden en iyi 1             | 2023 -0.49 (t -0.61) | 2024 +0.02 (t +0.04) | 2025 +1.57 (t +0.48) | 2026 +2.78 (t +0.95) | 2023-26 t +0.86
+  kirilim en iyi 10              | 2023 -1.05 (t -1.43) | 2024 -0.50 (t -0.49) | 2025 +2.92 (t +1.74) | 2026 +2.40 (t +0.84) | 2023-26 t +1.06
+  seans kirilimi en iyi 10       | 2023 +0.55 (t +0.45) | 2024 +2.53 (t +1.42) | 2025 +1.07 (t +0.51) | 2026 -2.37 (t -0.54) | 2023-26 t +0.37
+  hepsinden en iyi 10            | 2023 -1.05 (t -1.43) | 2024 -0.08 (t -0.08) | 2025 +0.79 (t +0.48) | 2026 +2.40 (t +0.84) | 2023-26 t +0.58
+  kirilim en iyi 50              | 2023 -0.87 (t -1.35) | 2024 -0.24 (t -0.20) | 2025 +2.53 (t +1.67) | 2026 +2.14 (t +0.93) | 2023-26 t +1.15
+  seans kirilimi en iyi 50       | 2023 +0.55 (t +0.59) | 2024 +1.57 (t +1.05) | 2025 +1.84 (t +0.89) | 2026 -1.02 (t -0.40) | 2023-26 t +0.82
+  hepsinden en iyi 50            | 2023 -0.87 (t -1.35) | 2024 +0.15 (t +0.12) | 2025 +2.66 (t +1.71) | 2026 +1.47 (t +0.69) | 2023-26 t +1.14
+  Sonuc: gecmise gore "en iyi ayari secmek" gelecekte sabit basit kuraldan iyi degil -> ayar avciligi (asiri uydurma) yok, basit kural kalir.
+
+4) AYARLARIN ORTALAMA ETKISI (9 600 ayarin ortalamasi, t degeri). Secim yalniz A satirina gore; B ve C kontrol.
+  baslama (stop = x dunku aralik, hedef = x stop, 0 = hedef yok, gun sonu kapanir)
+    baslama    TR01  TR10  TR13  TR16
+    A 2022-24  0.30  0.62  0.74  0.74
+    B 2025     0.23  0.90  0.64  0.62
+    C 2026     0.42  0.69  0.90  0.69
+  stop (stop = x dunku aralik, hedef = x stop, 0 = hedef yok, gun sonu kapanir)
+    stop       0.25  0.50  0.75  1.00  1.50
+    A 2022-24  0.26  0.64  0.70  0.73  0.66
+    B 2025     0.35  0.47  0.61  0.73  0.84
+    C 2026     0.45  0.75  0.69  0.65  0.83
+  hedef (stop = x dunku aralik, hedef = x stop, 0 = hedef yok, gun sonu kapanir)
+    hedef       0.0   1.0   1.5   2.0   3.0
+    A 2022-24  0.66  0.51  0.57  0.61  0.63
+    B 2025     0.80  0.41  0.54  0.59  0.65
+    C 2026     0.74  0.59  0.64  0.70  0.71
+  K (stop = x dunku aralik, hedef = x stop, 0 = hedef yok, gun sonu kapanir)
+    K          0.10  0.15  0.20  0.25  0.30  0.40  0.50  0.70
+    A 2022-24  0.40  0.61  0.69  0.79  0.73  0.98  0.53  0.06
+    B 2025     0.41  0.54  0.40  0.60  0.75  0.66  0.53  0.89
+    C 2026     0.52  0.46  0.55  0.62  0.68  0.76  0.90  0.91
+  gun_filtresi (stop = x dunku aralik, hedef = x stop, 0 = hedef yok, gun sonu kapanir)
+    gun_filtresi   NR7   dar  genis   hep
+    A 2022-24     0.57  0.18   0.89  0.75
+    B 2025        1.11  0.98  -0.21  0.52
+    C 2026        0.27  1.21   0.24  0.99
+  yon_filtresi (stop = x dunku aralik, hedef = x stop, 0 = hedef yok, gun sonu kapanir)
+    yon_filtresi   dun   her  trend
+    A 2022-24     0.38  0.75   0.66
+    B 2025        0.40  0.51   0.88
+    C 2026        0.74  0.91   0.38
+  A'ya gore: baslama TR 10:00 veya sonrasi, stop 0.75-1.0 x aralik, hedef yok, K 0.25-0.4, filtre yok.
+  B ve C ayni yonu gosteriyor (baslama, genis stop, hedefsiz). Filtreler donemden doneme yer degistiriyor: kullanilmadi.
+
+5) ADAY: K 0.3, stop 0.75 x dunku aralik, hedef yok (TR 00:55 kapanir), islem TR 10:00 - 00:30. Komsu ayarlar ve iki spread:
+  kural                                    | A 2022-24 $/gun  | B 2025 $/gun     | C 2026 $/gun     | D 30 gun | t 22-26 | yil bp/gun 2022..2026        | islem gun
+  panel K0.25 stop0.5 hedef2 TR01          | +0.43 (t +0.83) | -1.07 (t -0.38) | +7.41 (t +1.63) |  -3.23 | +1.46 |  +0.9  +3.8  +1.0  -2.0 +15.0 | % 97
+  panel K0.25 stop0.5 hedef2 TR10          | +0.53 (t +0.97) | +1.68 (t +1.17) | +5.49 (t +1.55) |  +5.88 | +2.12 |  +0.8  +1.7  +3.9  +5.4 +11.7 | % 97
+  panel K0.3 stop0.75 hedef0 TR10          | +0.64 (t +1.03) | +2.32 (t +1.35) | +6.56 (t +1.70) |  +7.46 | +2.33 |  +1.1  +0.5  +5.9  +6.9 +13.9 | % 93
+  panel K0.25 stop0.75 hedef0 TR10         | +0.71 (t +1.11) | +1.98 (t +1.20) | +5.92 (t +1.50) |  +6.88 | +2.19 |  +0.7  +0.7  +6.9  +6.4 +12.6 | % 97
+  panel K0.4 stop0.75 hedef0 TR10          | +0.78 (t +1.47) | +1.71 (t +1.03) | +5.61 (t +1.53) |  +4.69 | +2.36 |  +3.5  +1.6  +4.8  +5.0 +11.6 | % 84
+  panel K0.3 stop0.5 hedef0 TR10           | +0.53 (t +0.92) | +2.54 (t +1.50) | +6.70 (t +1.92) |  +8.15 | +2.47 |  +0.0  +1.5  +4.8  +7.4 +14.3 | % 93
+  panel K0.3 stop1.0 hedef0 TR10           | +0.58 (t +0.88) | +2.07 (t +1.16) | +7.07 (t +1.83) |  +5.40 | +2.24 |  +1.4  -0.2  +5.5  +6.2 +14.9 | % 93
+  panel K0.3 stop0.75 hedef3 TR10          | +0.61 (t +0.96) | +1.98 (t +1.18) | +6.55 (t +1.70) |  +7.46 | +2.22 |  +1.1  +0.2  +5.6  +5.9 +13.8 | % 93
+  panel K0.3 stop0.75 hedef2 TR10          | +0.56 (t +0.91) | +1.87 (t +1.17) | +6.46 (t +1.67) |  +7.46 | +2.17 |  +1.8  -0.5  +5.1  +5.8 +13.6 | % 93
+  panel K0.3 stop0.75 hedef0 TR13          | +0.63 (t +1.01) | +1.58 (t +1.04) | +6.06 (t +1.86) |  +3.33 | +2.26 |  -0.8  +2.1  +5.9  +4.9 +12.9 | % 92
+
+  zor K0.25 stop0.5 hedef2 TR01            | +0.33 (t +0.61) | -1.24 (t -0.48) | +7.32 (t +1.60) |  -3.28 | +1.28 |  +0.7  +2.8  +0.8  -2.5 +14.8 | % 97
+  zor K0.25 stop0.5 hedef2 TR10            | +0.44 (t +0.77) | +1.57 (t +1.10) | +5.34 (t +1.50) |  +5.81 | +1.94 |  +0.1  +1.5  +3.5  +5.1 +11.3 | % 97
+  zor K0.3 stop0.75 hedef0 TR10            | +0.56 (t +0.85) | +2.19 (t +1.28) | +6.40 (t +1.66) |  +7.33 | +2.17 |  +0.7  -0.0  +5.5  +6.6 +13.5 | % 93
+  zor K0.25 stop0.75 hedef0 TR10           | +0.64 (t +0.99) | +1.85 (t +1.13) | +5.62 (t +1.42) |  +6.75 | +2.03 |  +0.5  +0.4  +6.6  +6.0 +12.0 | % 97
+  zor K0.4 stop0.75 hedef0 TR10            | +0.70 (t +1.31) | +1.60 (t +0.96) | +5.47 (t +1.49) |  +4.58 | +2.20 |  +3.2  +1.4  +4.3  +4.6 +11.3 | % 84
+  zor K0.3 stop0.5 hedef0 TR10             | +0.42 (t +0.66) | +2.44 (t +1.44) | +6.56 (t +1.88) |  +8.05 | +2.26 |  -0.8  +1.0  +4.3  +7.1 +13.9 | % 93
+  zor K0.3 stop1.0 hedef0 TR10             | +0.50 (t +0.73) | +1.94 (t +1.09) | +6.90 (t +1.78) |  +5.27 | +2.08 |  +1.0  -0.6  +5.1  +5.8 +14.5 | % 93
+  zor K0.3 stop0.75 hedef3 TR10            | +0.52 (t +0.79) | +1.85 (t +1.11) | +6.39 (t +1.66) |  +7.33 | +2.05 |  +0.7  -0.3  +5.3  +5.6 +13.5 | % 93
+  zor K0.3 stop0.75 hedef2 TR10            | +0.48 (t +0.73) | +1.74 (t +1.09) | +6.30 (t +1.63) |  +7.33 | +2.00 |  +1.4  -1.0  +4.8  +5.4 +13.2 | % 93
+  zor K0.3 stop0.75 hedef0 TR13            | +0.55 (t +0.85) | +1.45 (t +0.96) | +5.89 (t +1.81) |  +3.21 | +2.08 |  -1.1  +1.5  +5.5  +4.6 +12.6 | % 92
+
+  Takilma saati (bot TR 10:00'dan once takilirsa TR 10:00'i bekler; sonra takilirsa o andan baslar):
+  aday, baslama TR 10:00                   | +0.64 (t +1.03) | +2.32 (t +1.35) | +6.56 (t +1.70) |  +7.46 | +2.33 |  +1.1  +0.5  +5.9  +6.9 +13.9 | % 93
+  aday, baslama TR 11:00                   | +1.09 (t +1.88) | +1.69 (t +1.01) | +7.07 (t +1.91) |  +5.27 | +2.85 |  +4.0  +1.6  +8.2  +5.0 +15.0 | % 93
+  aday, baslama TR 12:00                   | +1.06 (t +1.82) | +2.20 (t +1.31) | +6.47 (t +1.81) |  +4.51 | +2.88 |  +1.1  +4.1  +8.0  +6.4 +13.7 | % 93
+  aday, baslama TR 14:00                   | +0.79 (t +1.41) | +0.68 (t +0.51) | +5.42 (t +1.61) |  +2.28 | +2.14 |  +0.8  +3.4  +5.6  +2.4 +11.4 | % 92
+  aday, baslama TR 16:00                   | +0.66 (t +1.29) | +1.14 (t +0.82) | +3.58 (t +1.13) |  -3.24 | +1.90 |  +2.5  +2.4  +3.6  +3.6  +7.2 | % 91
+  aday, baslama TR 18:00                   | +0.83 (t +2.28) | +1.05 (t +0.95) | +0.60 (t +0.18) |  +0.57 | +2.00 |  +3.2  +2.7  +5.4  +3.2  +0.9 | % 87
+  Basabas / iz suren stop (aday uzerinde):
+  aday + yok                               | +0.64 (t +1.03) | +2.32 (t +1.35) | +6.56 (t +1.70) |  +7.46 | +2.33 |  +1.1  +0.5  +5.9  +6.9 +13.9 | % 93
+  aday + basabas 1R                        | +0.65 (t +1.03) | +2.15 (t +1.25) | +6.58 (t +1.76) |  +7.46 | +2.33 |  +0.8  +0.4  +6.2  +6.3 +13.9 | % 93
+  aday + basabas 0.5R                      | +0.45 (t +0.74) | +1.23 (t +0.84) | +5.48 (t +1.54) |  +9.77 | +1.84 |  -0.9  +1.2  +4.7  +4.0 +11.7 | % 93
+  aday + iz 1R/1R                          | +0.63 (t +0.97) | +1.86 (t +1.12) | +6.18 (t +1.72) |  +7.46 | +2.21 |  -0.0  +0.3  +6.6  +5.5 +13.2 | % 93
+  aday + iz 1.5R/1R                        | +0.71 (t +1.18) | +1.70 (t +1.04) | +5.87 (t +1.58) |  +7.46 | +2.22 |  +2.1  +0.6  +5.8  +5.1 +12.6 | % 93
+  aday + iz 0.5R/0.75R                     | +0.32 (t +0.48) | +0.81 (t +0.60) | +5.70 (t +1.66) | +10.91 | +1.65 |  -1.2  +0.6  +3.8  +2.8 +12.4 | % 93
+  Sonuc: basabas ve iz suren stop her donemde iyilestirmiyor: kullanilmadi.
+
+  Aylik tutarlilik (0.01 lot): arti ay orani, en kotu ay, en uzun zararli gun serisi, en kotu gun
+    S74 gun basindan  : arti ay % 58 (60 ay), en kotu ay -339.3 $, en iyi ay +840.5 $, en uzun zarar serisi 12 islem, en kotu gun -149.2 $
+    aday              : arti ay % 57 (60 ay), en kotu ay -139.3 $, en iyi ay +508.7 $, en uzun zarar serisi 10 islem, en kotu gun -223.7 $
+
+6) PARA YONETIMI: islem sonucu R cinsinden (stop = -1). Kelly = bakiyeyi uzun vadede en hizli buyuten risk orani.
+   Islem basina bakiye buyumesi (log): Kelly riskinde / %25 / %33 risk. Eksi = kazanan kuralla bile bakiye erir.
+  S74 gun basindan | A: ort +0.045R Kelly % 4.0, buyume +0.09 / -2.25 / -4.38 % | B: ort +0.026R Kelly % 2.4, buyume +0.03 / -2.53 / -4.68 % | C: ort +0.123R Kelly %10.5, buyume +0.63 / -0.51 / -2.14 % | hepsi: ort +0.056R Kelly % 5.0, buyume +0.14 / -1.97 / -4.00 %
+  S74 TR 10:00     | A: ort +0.028R Kelly % 2.6, buyume +0.04 / -2.47 / -4.59 % | B: ort +0.087R Kelly % 9.9, buyume +0.42 / -0.51 / -1.77 % | C: ort +0.108R Kelly %11.9, buyume +0.63 / -0.10 / -1.28 % | hepsi: ort +0.055R Kelly % 5.5, buyume +0.15 / -1.62 / -3.39 %
+  aday             | A: ort +0.019R Kelly % 2.8, buyume +0.03 / -1.54 / -2.89 % | B: ort +0.125R Kelly %16.6, buyume +0.95 / +0.73 / +0.13 % | C: ort +0.114R Kelly %22.2, buyume +1.23 / +1.21 / +0.94 % | hepsi: ort +0.059R Kelly % 8.7, buyume +0.25 / -0.55 / -1.55 %
+  Sonuc: Kelly %5-9; S70/S74'un %25-33 riski Kelly'nin 3-5 kati -> kar cekilmezse bakiye kazanan kuralla bile erir.
+  Profesyonel risk: yarim Kelly civari, islem basina %3-5. 200 $'da 0.01 lot bile %10-33 risk oldugu icin bu mumkun degil.
+
+7a) 200 $ GUNLUK DUZEN: her gun 200 $ ile baslar, 200 ustu cekilir, zararda para eklenmez; 22 islem gunluk pencereler, risk %25,
+    zarar siniri %33. Gunde $ = (cekilen + son bakiye - 200) / 22. Bitme = bakiye 50 $'a indi. 200 alti = pencere sonunda kazanc yok.
+  kural                     spread | A 2022-24: $/gun, bitme %, 200 alti % | B 2025 | C 2026 | D son 30 gun
+  S74 gun basindan takili  panel | +1.48, %29.5, %49.0 | -0.28, %49.1, %52.6 | +2.86, %53.6, %45.1 | +3.80, %100.0, % 0.0
+  S74 gun basindan takili  zor   | +1.09, %30.5, %50.7 | -0.77, %49.6, %59.0 | +2.81, %53.6, %45.5 | +3.77, %100.0, % 0.0
+  S74 TR 10:00 takili      panel | +0.48, %28.6, %54.1 | +3.12, %29.5, %38.9 | +2.68, %54.9, %46.9 | +4.19, %100.0, % 0.0
+  S74 TR 10:00 takili      zor   | +0.31, %30.5, %55.5 | +2.93, %29.5, %39.3 | +2.46, %54.9, %48.7 | +4.16, %100.0, % 0.0
+  S75 (aday)               panel | +0.38, %17.3, %52.9 | +4.42, %20.9, %34.2 | +5.42, %56.7, %42.4 | +6.36, %100.0, % 0.0
+  S75 (aday)               zor   | +0.20, %19.0, %53.8 | +4.27, %23.5, %34.6 | +5.29, %56.7, %42.9 | +6.26, %100.0, % 0.0
+  +200 $'lik gun: hicbirinde yok (200 $ ile 0.01-0.03 lot; en iyi gun 0.01 lotta ~+100 $).
+
+7b) CEKMEDEN KATLAMA: her yil 1 Ocak'ta baslar, yil sonu bakiye (2026 = 10 Aralik). Bitme = baslangicin %75 kaybi. Panel spread.
+  kural                     baslangic risk |    2022     2023     2024     2025     2026 | biten yil | ort. en buyuk dusus
+  S74 gun basindan takili     200 $  %25 |       10       10       15       27       56 | 5/5       | % 97
+  S74 gun basindan takili     200 $  %10 |      209      228       15       13      789 | 2/5       | % 87
+  S74 gun basindan takili     200 $  % 5 |      251      410      319       28     1365 | 2/5       | % 75
+  S74 gun basindan takili     200 $  % 3 |      257      400      308       10     1371 | 2/5       | % 71
+  S74 gun basindan takili    1000 $  %25 |       12      117       14       13      402 | 4/5       | % 99
+  S74 gun basindan takili    1000 $  %10 |      802     1366      459      562     4485 | 2/5       | % 81
+  S74 gun basindan takili    1000 $  % 5 |     1240     1680      832     1163     3039 | 0/5       | % 52
+  S74 gun basindan takili    1000 $  % 3 |     1261     1348     1013      875     3106 | 0/5       | % 36
+  S74 gun basindan takili    2000 $  %25 |       11       10       11       29      556 | 5/5       | %100
+  S74 gun basindan takili    2000 $  %10 |     1686     2602     1085     1162     8242 | 3/5       | % 82
+  S74 gun basindan takili    2000 $  % 5 |     2373     3086     1940     2255     6523 | 0/5       | % 54
+  S74 gun basindan takili    2000 $  % 3 |     2509     2764     2018     2250     4509 | 0/5       | % 35
+  S74 gun basindan takili    5000 $  %25 |       13      173       12       15     1399 | 5/5       | %100
+  S74 gun basindan takili    5000 $  %10 |     3845     6464     2571     2828    21138 | 3/5       | % 83
+  S74 gun basindan takili    5000 $  % 5 |     6146     8003     4698     5069    14109 | 0/5       | % 55
+  S74 gun basindan takili    5000 $  % 3 |     6084     7061     5182     5639     9960 | 0/5       | % 37
+
+  S74 TR 10:00 takili         200 $  %25 |       11       10      422       17       10 | 5/5       | % 97
+  S74 TR 10:00 takili         200 $  %10 |      132      128      526      465       10 | 3/5       | % 87
+  S74 TR 10:00 takili         200 $  % 5 |      234      241      475      645       10 | 1/5       | % 66
+  S74 TR 10:00 takili         200 $  % 3 |      254      291      470      620       10 | 1/5       | % 62
+  S74 TR 10:00 takili        1000 $  %25 |       11        9      396      256      933 | 4/5       | % 98
+  S74 TR 10:00 takili        1000 $  %10 |      443      446     1311     2786     3781 | 2/5       | % 79
+  S74 TR 10:00 takili        1000 $  % 5 |      863      822     1339     1943     2962 | 0/5       | % 52
+  S74 TR 10:00 takili        1000 $  % 3 |     1080      965     1167     1553     2368 | 0/5       | % 32
+  S74 TR 10:00 takili        2000 $  %25 |       10        9      396      664     1624 | 4/5       | % 99
+  S74 TR 10:00 takili        2000 $  %10 |      797      664     2634     5597     7905 | 2/5       | % 80
+  S74 TR 10:00 takili        2000 $  % 5 |     1639     1544     2906     4108     4884 | 0/5       | % 53
+  S74 TR 10:00 takili        2000 $  % 3 |     1898     1844     2677     3141     3764 | 0/5       | % 36
+  S74 TR 10:00 takili        5000 $  %25 |       12        8      408     1499     3832 | 4/5       | % 99
+  S74 TR 10:00 takili        5000 $  %10 |     1887     1721     6684    14140    20094 | 2/5       | % 80
+  S74 TR 10:00 takili        5000 $  % 5 |     4188     3856     7675    10883    12216 | 0/5       | % 55
+  S74 TR 10:00 takili        5000 $  % 3 |     4927     4692     7005     8246     9150 | 0/5       | % 37
+
+  S75 (aday)                  200 $  %25 |       12       13       12      853       11 | 4/5       | % 95
+  S75 (aday)                  200 $  %10 |      185      155       11     1346       11 | 3/5       | % 85
+  S75 (aday)                  200 $  % 5 |      264      222       14      950       11 | 2/5       | % 72
+  S75 (aday)                  200 $  % 3 |      264      229       14      818       11 | 2/5       | % 72
+  S75 (aday)                 1000 $  %25 |       11       12       14     5598    12827 | 3/5       | % 95
+  S75 (aday)                 1000 $  %10 |      672      306     1436     6523     5824 | 2/5       | % 72
+  S75 (aday)                 1000 $  % 5 |      916      616     1525     2994     2630 | 0/5       | % 48
+  S75 (aday)                 1000 $  % 3 |     1032      815     1299     2104     2531 | 0/5       | % 34
+  S75 (aday)                 2000 $  %25 |       14       14       14    11096    27805 | 3/5       | % 96
+  S75 (aday)                 2000 $  %10 |     1176      531     5424    13190    13242 | 1/5       | % 72
+  S75 (aday)                 2000 $  % 5 |     1732     1215     3849     6390     5751 | 0/5       | % 46
+  S75 (aday)                 2000 $  % 3 |     1950     1469     2944     4112     3686 | 0/5       | % 30
+  S75 (aday)                 5000 $  %25 |       14       14     1331    28038    77473 | 3/5       | % 96
+  S75 (aday)                 5000 $  %10 |     2781     1157    13763    33383    34455 | 2/5       | % 73
+  S75 (aday)                 5000 $  % 5 |     4462     2942     9973    16214    14338 | 0/5       | % 48
+  S75 (aday)                 5000 $  % 3 |     4858     3739     8053    10890     9232 | 0/5       | % 31
+
+8) GUNDE ORTALAMA 200 $ ICIN GEREKEN (aday, 0.01 lot gunluk ortalama $ ile, panel spread):
+  2022-24:  3.10 lot gerekir; ortanca stop  17.7 $ fiyat -> islem riski     5489 $; %5 riskle sermaye    109770 $, %25 riskle    21954 $
+  2025:  0.86 lot gerekir; ortanca stop  36.9 $ fiyat -> islem riski     3183 $; %5 riskle sermaye     63660 $, %25 riskle    12732 $
+  2026:  0.30 lot gerekir; ortanca stop  71.1 $ fiyat -> islem riski     2167 $; %5 riskle sermaye     43331 $, %25 riskle     8666 $
