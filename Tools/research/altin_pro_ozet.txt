@@ -94,3 +94,13 @@ SONUC
 - Tutan sey saatlik, stoplu, birbirinden bagimsiz 3 kenar: yilda 0.01 lotla +323 .. +2 126 $. Risk %1 ile hesap yavas buyur,
   dususler %40-50. 200 $ altin icin kucuk: 0.01 lot bile islem basina %5-10 risk. 500 $ ve ustunde sonuc cok daha saglam.
   300 $/gun ancak hesap birkac bin dolar olunca bazi gunler gelir.
+
+DUZELTME (16 Aralik 2026): VERI SAATI HATASI
+- xau1m.pkl'in Ara 2021 - Mar 2025 kismi UTC degil, broker saati (kis UTC+2, yaz UTC+3); Nis-Eyl 2025 karisik; Eki 2025 sonrasi
+  UTC. Gunluk mola (NY 17:00-18:00) bu yillarda NY 19:00 / 20:00'de gorunuyordu. Yukaridaki saat kurallari (K1 NY 03:00, K3 NY 18:30)
+  2022-24'te aslinda 2-3 saat kaymis saatlerde secildi. Duzeltme: altin_veri_utc.py (her gunun molasi NY 17:00'a hizalanir).
+- Duzeltilmis veriyle EA tekrari (0.01 sabit, yil $): 2022 -132, 2023 +141, 2024 +332, 2025 +1 249, 2026 +2 262.
+  K1 London 2022-24: +4 / -2 / -4 (kenar yok), K3 Asya -146 / +74 / +14 (zayif), K2 kirilim +10 / +68 / +322 / +267 / +1 940 (her yil arti).
+- Surum 64 varsayilan, 200 $: 2022-24 -> 36 $ (dusus %88); 2025 - 10 Ara 2026 -> 3 295 $; 1 Oca 2026 -> 107 $;
+  son 30 gun (10 Kas - 10 Ara 2026) 200 -> 211 $ (gunde +0.46 $). 500 $: 2022-24 -> 871 $, 2025-26 -> 3 306 $.
+- Sonuc: K1 ve K3'un 2022-24 dayanagi yok; yalniz K2 her yil arti. Surum 64'teki sonuclar 2025-26'ya dayaniyor.

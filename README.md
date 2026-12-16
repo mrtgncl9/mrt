@@ -2624,3 +2624,8 @@ Saatler New York saatiyle (ABD yaz saati otomatik): kis saatinde K1 karari TR 12
 kapanis TR 00:55, K3 alis TR 02:30, kapanis TR 05:30 (yaz saatinde bir saat erken). Panel: bakiye, bugun kapanan, her kenarin durumu
 (`AL > 3712.40 | SAT < 3690.10`, `AL acik +4.20 $`, `en kucuk lot riski 14.80 $ cok`), siradaki olay, NY / sunucu / TR saati.
 Magic 20261611 (K1), 20261612 (K2), 20261613 (K3). Sunucu saati UTC olmali (Exness). Sadece demo.
+
+**DUZELTME (16 Ara 2026):** arastirma verisinin Ara 2021 - Mar 2025 kismi UTC degil broker saatiydi (UTC+2/+3), Nis-Eyl 2025 karisik.
+K1 ve K3'un saatleri 2022-24'te aslinda 2-3 saat kaymis saatlerde secildi. `Tools/research/altin_veri_utc.py` ile saat duzeltilince
+(0.01 lot, yil $): 2022 -132, 2023 +141, 2024 +332, 2025 +1249, 2026 +2262; K1 2022-24 +4 / -2 / -4, K3 -146 / +74 / +14, yalniz K2 her yil arti.
+Surum 64 varsayilan 200 $: 2022-24 -> 36 $, 2025 - 10 Ara 2026 -> 3 295 $, son 30 gun gunde +0.46 $. Yukaridaki tablo eski (kaymis) veriyle.
