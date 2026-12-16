@@ -235,6 +235,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 70 | `Experts/BTC_70_Altin_Her_Gun.mq5` | Kullanici: "gene islem bulmuyor, cok bekliyor" (surum 69). Neden: genis aralikli gunde 0.01 lot %40'tan fazla risk -> o gun hic islem yok (2026'da 22 gunun ~8'i); kirilim TR 14:00'te gunlerin %83-93'unde olmus olur. Surum 69 + stop = en kisa (0.5 x aralik, 0.01 lotun bakiyenin %33'unu kaybettigi mesafe): gun atlanmaz. InpEnterNow (kirilim yoksa hemen) var ama kapali. altin_70_hemen.py (5 takilma saati ort.): gunde +1.95 / +1.71 / +4.17 $, 22 gunde islem 21.1 / 20.4 / 20.0 (surum 69: 21.1 / 17.9 / 14.3), sifirlanan pencere %0; hemen gir +1.64 / +1.17 / +3.26, son 30 gun -0.94. Magic 20261700. Sadece demo |
 | 71 | `Experts/BTC_71_Altin_Elli_Islem.mq5` | Kullanici: "gunde en az 50 saglam islem kovalamali". Kirilim yonunde art arda islem: ayni anda tek, 0.01 lot, stop = dunku aralik / 20, hedef 2 x stop, sonraki islem yeni M1 mumunda; gun zarari bakiyenin %33'u -> o gun durur. altin_71_elli.py: gunde 50+ islem acan HER ayar her donemde eksi (islem basina ~-0.09 $). Bu ayar gunde 74 / 70 / 56 islem, -5.78 / -8.36 / -3.19 $ (2022-24 / 2025 / 2026), son 30 gun 48 islem -5.45 $; zor spread -13 / -20 / -14 $; eksi gun %56-67, en kotu gun -79 $. Magic 20261710. Sadece demo; surum 70 testte arti |
 | 72 | `Experts/BTC_72_Altin_Video_Sepet.mq5` | Kullanicinin videosu (TikTok "gold scalper bot", bakiye 5.49 -> 684.72 $ ~4 dakikada): "boyle bot lazim, banko kazandiran". Videodaki kural: ayni yonde cok emirli sepet, toplam lot bakiyeyle buyur (~1 lot / 100-200 $), sepet bakiyeyi ~ikiye katlayinca kapanir, stop yok (361 $'da sepet -227 $). Surum 72: 10 emir, 1 lot / 200 $, hedef %100, stop %100, yon kirilim. altin_72_video.py: 5.49 -> 684.72 $ denemelerin %0-2'si; sepet kazanma ~%45-48 (rastgele yon ayni); 200 $ ile gunde -6.70 / -47.84 / -6.52 $, +200 gun %37 / %30 / %38, 200 $ giden gun %63 / %70 / %62; 240 ayarin 0'i her donemde arti. Surum 67 ile ayni is. Magic 20261720. Sadece demo |
+| 73 | `Experts/BTC_73_Altin_Video_Birebir.mq5` | Kullanici: "kar edecek oyle aynisini yap botun". Surum 72 + emirler sepete videodaki gibi tek tek eklenir (InpAddEverySec 2 sn, 10 emre kadar, ayni hedef / stop fiyati); InpDailyTarget 0 = videodaki gibi durmadan katlar (varsayilan 200). altin_73_birebir.py: durmadan katlarsa gunlerin %99.9-100'unde ayni gun bakiye sifirlanir (ortalama 1.9 sepet); gun icinde bir an 800+ $ %14-17, 3200+ $ %2-4; 22 gun katlama %96-99 sifirlanir, 10 000 $ %0-1.2. +200'de durursa surum 72 ile ayni (+200 gun %30-38, 200 $ giden gun %62-70). Magic 20261730. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2866,3 +2867,22 @@ Sepet hedefi kuculdukce (videodaki gibi kucuk karla cok sepet) daha kotu: hedef 
 (en cok bos teminatin %90'i), `InpBasketTargetPct` 100, `InpBasketStopPct` 100, `InpDirMode` (kirilim / son mum / son 5 dk / son mumun tersi),
 `InpDailyLossPct` 90, `InpDailyTarget` 200 (0 = videodaki gibi durmadan katlar). Her emre ayni hedef / stop fiyati; EA yedek olarak sepet
 toplamini da izler; KAPAT tum sepeti kapatir. Magic 20261720. Sunucu saati UTC olmali (Exness). Sadece demo.
+
+## 73 - Altin Video Birebir (kullanici: "kar edecek oyle aynisini yap botun")
+
+Surum 72'nin videodan tek farki: videoda emirler sepete birer birer eklenir (ayni sepette 5083.574 / 5083.488 / 5083.181 / 5082.915 gibi
+farkli fiyatlar). Surum 73 ilk emri acar, sonra InpAddEverySec 2 saniyede bir ayni yonde, ayni hedef / stop fiyatiyla InpOrders 10'a kadar
+ekler (fiyat hedefe ya da stopa cok yaklasirsa ya da teminat yetmezse eklemeyi birakir). Toplam lot, hedef, stop, yon surum 72 ile ayni.
+
+`Tools/research/altin_73_birebir.py` (1 dk veride emirler ayni anda sayilir; 1 lot / 200 $, hedef bakiyenin %100'u, stop yok, panel spread):
+
+- Durmadan katlarsa (video gibi, gun hedefi yok), her gun TR 10:00'da 200 $: gunlerin %99.9-100'unde ayni gun bakiye sifirlanir
+  (ortalama 1.9 sepette). Gun icinde bakiyenin bir an ulastigi en yuksek: 400+ $ %30-38, 800+ $ %14-17, 1600+ $ %5-9, 3200+ $ %2-4 -
+  video boyle bir anda kesilmis olabilir. Yon fark etmiyor (kirilim, son mum, son 5 dk, ters, rastgele hepsi ayni).
+- Gunler boyu katlama (para cekmeden, en cok 22 islem gunu): %96-99'u sifirlanir (ortanca 1. gun), 1 000 $'a bir an dokunan %7-13,
+  10 000 $'a varan %0-1.2.
+- +200'de durursa (varsayilan): surum 72'nin sonucu: +200 gun %37 / %30 / %38, 200 $ giden gun %63 / %70 / %62, gunde -6.70 / -47.84 / -6.52 $.
+
+`Experts/BTC_73_Altin_Video_Birebir.mq5` — surum 72 paneli (baslik ALTIN VIDEO BIREBIR, rozet S73; durum kartinda "AL sepeti 4/10 emir").
+Yeni girdi `InpAddEverySec` 2 (0 = hepsi ayni anda, surum 72 gibi). EA sepet toplamini da izler: toplam kar hedefe ulasinca hepsini kapatir.
+Magic 20261730. Sunucu saati UTC olmali (Exness). Sadece demo.

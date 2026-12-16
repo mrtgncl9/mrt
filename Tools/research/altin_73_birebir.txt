@@ -1,0 +1,52 @@
+SURUM 73: VIDEODAKI BOTUN "AYNISI" TESTI (16 Aralik 2026). Veri: saati duzeltilmis 1 dk altin (altin_veri_utc.py).
+1274 islem gunu. Sepet: 1 lot / 200 $ (1:2000 siniri), hedef bakiyenin %100'u, stop yok, panel spread.
+
+1) TEK GUN: 200 $ ile TR 10:00, gun boyu katla (hedef yok). Gun sonu ortalama bakiye / gun sonu 20 $ alti % / gun icinde bakiyenin
+   ulastigi en yuksek: 400+ % / 800+ % / 1600+ % / 3200+ % (video gibi o an durdurulsa) / gunde sepet:
+  kirilim  A 2022-24      : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %36.7 | 800+ %16.1 | 1600+ % 8.4 | 3200+ % 4.1 | sepet  1.9
+  kirilim  B 2025         : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %29.8 | 800+ %14.1 | 1600+ % 8.6 | 3200+ % 4.7 | sepet  1.8
+  kirilim  C 2026         : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %37.7 | 800+ %16.8 | 1600+ % 4.5 | 3200+ % 1.6 | sepet  1.9
+  kirilim  D son 30 gun   : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %50.0 | 800+ %22.7 | 1600+ % 0.0 | 3200+ % 0.0 | sepet  2.1
+  kirilim  E video donemi : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %35.3 | 800+ % 8.8 | 1600+ % 0.0 | 3200+ % 0.0 | sepet  1.6
+
+  son1     A 2022-24      : ort      2.2 $ | sifir %99.9 | en yuksek 400+ %34.8 | 800+ %15.8 | 1600+ % 7.5 | 3200+ % 3.6 | sepet  1.9
+  son1     B 2025         : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %29.4 | 800+ %15.3 | 1600+ % 7.8 | 3200+ % 3.1 | sepet  1.8
+  son1     C 2026         : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %33.6 | 800+ %16.4 | 1600+ % 5.7 | 3200+ % 2.9 | sepet  1.8
+  son1     D son 30 gun   : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %31.8 | 800+ %18.2 | 1600+ % 4.5 | 3200+ % 4.5 | sepet  2.0
+  son1     E video donemi : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %29.4 | 800+ % 8.8 | 1600+ % 5.9 | 3200+ % 2.9 | sepet  1.7
+
+  son5     A 2022-24      : ort      2.2 $ | sifir %99.9 | en yuksek 400+ %35.5 | 800+ %16.3 | 1600+ % 9.0 | 3200+ % 4.1 | sepet  1.9
+  son5     B 2025         : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %27.8 | 800+ %13.3 | 1600+ % 8.6 | 3200+ % 3.5 | sepet  1.8
+  son5     C 2026         : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %29.9 | 800+ %14.8 | 1600+ % 4.9 | 3200+ % 2.5 | sepet  1.7
+  son5     D son 30 gun   : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %31.8 | 800+ %13.6 | 1600+ % 0.0 | 3200+ % 0.0 | sepet  1.8
+  son5     E video donemi : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %32.4 | 800+ %14.7 | 1600+ %11.8 | 3200+ % 5.9 | sepet  1.8
+
+  ters1    A 2022-24      : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %35.4 | 800+ %16.9 | 1600+ % 8.1 | 3200+ % 4.1 | sepet  1.9
+  ters1    B 2025         : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %35.3 | 800+ %16.5 | 1600+ % 6.7 | 3200+ % 3.1 | sepet  1.9
+  ters1    C 2026         : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %32.0 | 800+ %17.2 | 1600+ % 5.7 | 3200+ % 4.1 | sepet  1.8
+  ters1    D son 30 gun   : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %40.9 | 800+ %22.7 | 1600+ % 9.1 | 3200+ % 4.5 | sepet  2.0
+  ters1    E video donemi : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %38.2 | 800+ %26.5 | 1600+ % 2.9 | 3200+ % 2.9 | sepet  1.9
+
+  rastgele A 2022-24      : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %33.5 | 800+ %16.3 | 1600+ % 7.6 | 3200+ % 3.9 | sepet  1.9
+  rastgele B 2025         : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %30.6 | 800+ %13.3 | 1600+ % 5.9 | 3200+ % 2.4 | sepet  1.8
+  rastgele C 2026         : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %40.6 | 800+ %17.2 | 1600+ % 7.4 | 3200+ % 2.5 | sepet  2.0
+  rastgele D son 30 gun   : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %50.0 | 800+ %22.7 | 1600+ % 9.1 | 3200+ % 4.5 | sepet  2.2
+  rastgele E video donemi : ort      0.0 $ | sifir %100.0 | en yuksek 400+ %44.1 | 800+ %23.5 | 1600+ % 5.9 | 3200+ % 0.0 | sepet  1.9
+
+2) GUNLER BOYU KATLA: 200 $ ile her islem gunu ayri baslangic, para cekilmez, en cok 22 islem gunu:
+   20 $ altina inen % / 1 000 $'a dokunan % / 10 000 $'a varan % / 22 gun sonra ortanca bakiye / sifirlananlarda ortanca gun
+  kirilim  A 2022-24      : sifir % 99.1 | 1 000 $ %11.2 | 10 000 $ % 0.9 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+  kirilim  B 2025         : sifir % 99.2 | 1 000 $ %11.0 | 10 000 $ % 0.8 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+  kirilim  C 2026         : sifir % 98.8 | 1 000 $ % 6.5 | 10 000 $ % 0.8 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+  kirilim  D son 30 gun   : sifir % 95.7 | 1 000 $ % 8.7 | 10 000 $ % 0.0 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+
+  son1     A 2022-24      : sifir % 99.0 | 1 000 $ %10.1 | 10 000 $ % 1.0 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+  son1     B 2025         : sifir % 98.8 | 1 000 $ %11.8 | 10 000 $ % 1.2 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+  son1     C 2026         : sifir % 98.4 | 1 000 $ % 8.6 | 10 000 $ % 1.2 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+  son1     D son 30 gun   : sifir % 95.7 | 1 000 $ % 8.7 | 10 000 $ % 0.0 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+
+  rastgele A 2022-24      : sifir % 99.6 | 1 000 $ % 9.8 | 10 000 $ % 0.4 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+  rastgele B 2025         : sifir % 99.2 | 1 000 $ % 7.8 | 10 000 $ % 0.8 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+  rastgele C 2026         : sifir % 98.4 | 1 000 $ %10.6 | 10 000 $ % 1.2 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+  rastgele D son 30 gun   : sifir % 95.7 | 1 000 $ %13.0 | 10 000 $ % 0.0 | ortanca son     0.0 $ | sifirlanma ortanca 1. gun
+
