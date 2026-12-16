@@ -1,0 +1,169 @@
+SURUM 71: "GUNDE EN AZ 50 SAGLAM ISLEM KOVALAMALI" TESTI (16 Aralik 2026). Veri: saati duzeltilmis 1 dk altin (altin_veri_utc.py).
+1274 islem gunu. Baslangic: TR 10:00 (kirilim olduysa) ya da kirilim ani; kirilim yoksa o gun islem yok.
+
+Gunde 50+ islem acan ayarlar (A'da ortalama >= 50), 0.01 lot, gunde $ (panel spread), gunluk zarar siniri yok:
+  yon      k    m   | A: islem/gun  kazanan %  gunde $  eksi gun % | B 2025 gunde $ | C 2026 gunde $ | D son 30 gun | zor spread A / B / C
+  geri5   -20.0  2.0 |   73.1       %30.7     -5.22   %61.5    |   -9.04        |   -4.83        |   -3.42      | -13.29 / -20.51 / -17.82
+  kirilim -20.0  2.0 |   74.0       %30.5     -5.78   %67.3    |   -9.24        |   -4.84        |   -7.25      | -13.35 / -22.56 / -17.64
+  geri5   -15.0  1.0 |   78.5       %46.6     -5.91   %61.0    |   -7.84        |   -7.78        |  -17.07      | -13.56 / -20.31 / -21.93
+  geri5   -10.0  0.5 |   68.5       %62.9     -6.40   %64.6    |   -7.23        |   -8.50        |  -17.71      | -12.17 / -16.89 / -18.85
+  kirilim -10.0  0.5 |   68.0       %62.6     -6.96   %68.9    |  -11.82        |   -8.83        |  -13.28      | -12.82 / -21.69 / -21.18
+  kirilim -15.0  1.0 |   78.5       %46.2     -7.12   %68.6    |  -11.92        |   -7.84        |  -16.65      | -14.26 / -25.37 / -20.27
+  geri5    1.5  1.0 |   81.1       %47.1     -7.14   %65.9    |  -43.01        |  -96.38        |  -66.59      | -15.20 / -84.85 / -187.99
+  geri5    1.0  2.0 |   91.6       %30.9     -7.24   %66.5    |  -39.15        |  -84.50        |  -60.85      | -17.04 / -91.23 / -191.59
+  kirilim  1.5  1.0 |   81.2       %46.8     -7.77   %70.8    |  -46.96        | -101.75        |  -77.70      | -15.76 / -90.20 / -195.03
+  kirilim  1.0  2.0 |   93.1       %30.6     -7.93   %72.0    |  -44.73        |  -88.56        |  -63.56      | -17.67 / -96.92 / -197.43
+  ters    -20.0  2.0 |   74.5       %29.7     -8.20   %70.0    |  -14.38        |  -18.72        |   -5.49      | -15.84 / -27.17 / -31.52
+  geri5    2.0  0.5 |   86.0       %63.2     -8.54   %68.7    |  -50.77        | -115.30        |  -88.92      | -16.09 / -90.39 / -203.43
+  mom5    -20.0  2.0 |   75.2       %29.5     -8.95   %72.4    |  -16.34        |  -23.27        |   +3.93      | -17.01 / -30.00 / -35.22
+  ters    -15.0  1.0 |   78.5       %45.3     -9.42   %71.3    |  -16.43        |  -23.24        |   -7.23      | -16.83 / -28.75 / -37.39
+  ters    -10.0  0.5 |   67.4       %61.6     -9.49   %70.8    |  -16.23        |  -22.39        |  -10.42      | -15.36 / -26.19 / -33.34
+  kirilim  2.0  0.5 |   85.4       %62.7     -9.58   %74.2    |  -54.26        | -120.99        |  -93.44      | -17.24 / -94.55 / -208.03
+  mom5    -10.0  0.5 |   67.1       %61.5     -9.81   %76.2    |  -17.09        |  -26.07        |  -14.87      | -15.95 / -26.44 / -35.83
+  ters     1.0  2.0 |   93.2       %29.9    -10.07   %72.5    |  -46.41        |  -94.10        |  -59.76      | -19.76 / -97.27 / -200.77
+  ters     1.5  1.0 |   81.1       %45.8    -10.18   %72.7    |  -48.29        | -108.22        |  -70.26      | -17.94 / -91.11 / -201.35
+  mom5    -15.0  1.0 |   78.5       %44.9    -10.30   %75.3    |  -20.17        |  -26.17        |  -17.21      | -17.60 / -33.65 / -36.25
+  mom5     1.0  2.0 |   94.6       %29.8    -10.54   %78.2    |  -49.35        |  -98.33        |  -64.23      | -20.15 / -101.60 / -206.83
+  geri5   -20.0  1.0 |  124.0       %45.1    -10.56   %72.7    |  -14.25        |   -9.32        |  -19.58      | -22.14 / -33.52 / -30.76
+  geri5   -30.0  2.0 |  141.8       %29.0    -10.82   %72.5    |  -17.09        |  -12.34        |  -15.01      | -26.46 / -39.75 / -34.65
+  mom5     1.5  1.0 |   81.6       %45.3    -11.49   %78.2    |  -52.98        | -114.56        |  -79.75      | -19.20 / -95.09 / -207.38
+  ters     2.0  0.5 |   84.9       %61.8    -11.80   %77.0    |  -55.29        | -127.65        |  -89.43      | -19.42 / -95.35 / -216.17
+  kirilim -20.0  1.0 |  124.4       %44.7    -11.92   %79.1    |  -20.82        |  -18.16        |  -23.06      | -23.58 / -39.54 / -39.49
+  kirilim -30.0  2.0 |  143.0       %28.8    -12.10   %78.6    |  -20.64        |  -15.33        |  -16.42      | -27.75 / -45.59 / -40.39
+  mom5     2.0  0.5 |   84.3       %61.5    -12.63   %79.8    |  -60.39        | -132.35        |  -95.30      | -19.89 / -100.17 / -220.41
+  geri5   -15.0  0.5 |  128.6       %60.9    -13.39   %76.7    |  -19.38        |  -18.61        |  -23.97      | -23.86 / -38.98 / -39.74
+  kirilim -15.0  0.5 |  127.8       %60.7    -14.14   %82.3    |  -23.38        |  -25.42        |  -26.89      | -24.75 / -41.89 / -46.36
+  ters    -20.0  1.0 |  124.3       %44.0    -14.27   %79.7    |  -23.90        |  -30.30        |   -7.09      | -25.93 / -43.79 / -51.36
+  geri5    1.0  1.0 |  154.1       %45.3    -14.37   %81.0    |  -66.51        | -125.99        |  -90.03      | -29.40 / -132.46 / -245.30
+  ters    -30.0  2.0 |  143.6       %28.1    -14.43   %78.7    |  -23.98        |  -28.43        |  -11.44      | -29.73 / -47.38 / -54.55
+  geri5    1.5  0.5 |  134.2       %61.8    -14.46   %81.7    |  -69.82        | -144.52        | -109.66      | -26.03 / -124.13 / -247.92
+  mom5    -30.0  2.0 |  144.5       %28.0    -15.11   %85.1    |  -26.28        |  -35.40        |  -14.67      | -30.32 / -51.36 / -61.27
+  kirilim  1.5  0.5 |  133.5       %61.4    -15.40   %85.4    |  -73.04        | -147.70        | -117.71      | -27.45 / -127.25 / -253.50
+  mom5    -20.0  1.0 |  124.7       %43.6    -15.65   %83.5    |  -28.42        |  -38.34        |  -10.23      | -27.03 / -48.27 / -59.58
+  kirilim  1.0  1.0 |  154.8       %44.9    -15.81   %85.1    |  -70.14        | -131.56        |  -94.57      | -31.07 / -135.49 / -249.89
+  ters    -15.0  0.5 |  127.4       %60.0    -16.23   %83.2    |  -27.33        |  -38.61        |  -20.64      | -27.11 / -45.54 / -60.10
+  ters     1.5  0.5 |  133.4       %60.8    -17.43   %85.3    |  -74.81        | -151.29        | -114.48      | -29.23 / -127.93 / -257.27
+  mom5    -15.0  0.5 |  126.5       %59.6    -17.63   %86.3    |  -31.63        |  -44.64        |  -21.06      | -28.24 / -50.63 / -66.77
+  ters     1.0  1.0 |  154.5       %44.2    -17.87   %86.4    |  -71.94        | -133.03        |  -93.25      | -33.05 / -136.25 / -252.89
+  mom5     1.5  0.5 |  132.4       %60.3    -18.53   %87.2    |  -78.33        | -156.23        | -122.30      | -30.83 / -131.54 / -262.18
+  mom5     1.0  1.0 |  155.1       %43.8    -19.17   %89.7    |  -74.59        | -137.85        |  -99.40      | -34.10 / -139.49 / -257.44
+  geri5   -20.0  0.5 |  191.6       %58.9    -20.64   %85.4    |  -30.66        |  -30.52        |  -26.40      | -36.65 / -58.67 / -64.97
+  geri5   -30.0  1.0 |  221.6       %42.3    -21.17   %85.1    |  -32.13        |  -30.86        |  -36.13      | -43.29 / -67.59 / -69.55
+  kirilim -20.0  0.5 |  191.3       %58.9    -21.37   %89.0    |  -35.71        |  -39.65        |  -33.33      | -37.97 / -63.30 / -71.06
+  kirilim -30.0  1.0 |  221.4       %42.2    -21.90   %89.1    |  -38.49        |  -38.43        |  -33.28      | -43.89 / -73.50 / -77.32
+  geri5    0.5  2.0 |  261.1       %27.6    -22.57   %90.4    |  -76.71        | -110.86        |  -66.67      | -51.37 / -172.74 / -258.19
+  kirilim  0.5  2.0 |  262.4       %27.5    -23.20   %93.4    |  -77.67        | -114.01        |  -73.48      | -52.40 / -173.36 / -258.66
+  ters    -20.0  0.5 |  190.7       %58.1    -23.70   %89.1    |  -38.03        |  -54.28        |  -25.64      | -40.01 / -66.09 / -85.22
+  ters    -30.0  1.0 |  221.9       %41.6    -24.14   %89.5    |  -40.20        |  -51.63        |  -27.38      | -45.71 / -74.48 / -90.99
+  mom5    -20.0  0.5 |  190.4       %58.0    -24.61   %92.1    |  -43.36        |  -62.89        |  -25.53      | -41.05 / -70.67 / -94.79
+  mom5    -30.0  1.0 |  222.0       %41.5    -24.84   %91.7    |  -45.34        |  -57.58        |  -18.30      | -46.68 / -79.24 / -95.83
+  ters     0.5  2.0 |  263.3       %26.9    -25.33   %93.4    |  -78.34        | -113.97        |  -68.71      | -54.67 / -173.64 / -259.59
+  mom5     0.5  2.0 |  264.5       %26.8    -25.95   %95.0    |  -79.25        | -117.70        |  -77.29      | -55.07 / -174.71 / -260.31
+  geri5    1.0  0.5 |  233.5       %59.0    -26.72   %93.9    |  -96.49        | -167.52        | -128.70      | -46.82 / -170.27 / -290.01
+  kirilim  1.0  0.5 |  233.1       %58.8    -27.31   %95.0    |  -98.18        | -171.79        | -134.99      | -47.90 / -172.15 / -293.60
+  ters     1.0  0.5 |  233.1       %58.3    -29.28   %95.1    |  -99.57        | -171.22        | -132.93      | -49.73 / -172.79 / -294.69
+  mom5     1.0  0.5 |  232.6       %57.9    -30.33   %95.9    | -101.28        | -175.29        | -138.01      | -50.81 / -174.71 / -298.88
+  geri5   -30.0  0.5 |  311.8       %55.4    -34.42   %94.4    |  -54.67        |  -68.17        |  -52.26      | -62.27 / -102.14 / -120.60
+  kirilim -30.0  0.5 |  311.4       %55.4    -34.90   %95.1    |  -60.14        |  -71.18        |  -56.51      | -62.53 / -105.83 / -125.81
+  ters    -30.0  0.5 |  312.1       %54.9    -36.76   %94.2    |  -59.98        |  -84.90        |  -52.81      | -64.30 / -105.36 / -138.03
+  geri5    0.5  1.0 |  372.1       %40.0    -37.12   %96.5    | -100.73        | -135.28        |  -95.54      | -73.77 / -195.80 / -263.01
+  mom5    -30.0  0.5 |  311.4       %54.9    -37.30   %95.9    |  -64.66        |  -89.23        |  -56.82      | -64.51 / -110.01 / -142.74
+  kirilim  0.5  1.0 |  372.8       %39.9    -37.67   %96.9    | -100.90        | -137.71        | -101.96      | -74.23 / -196.07 / -263.36
+  ters     0.5  1.0 |  372.9       %39.5    -39.21   %96.8    | -100.97        | -136.85        |  -96.51      | -75.99 / -195.54 / -263.14
+  mom5     0.5  1.0 |  373.6       %39.4    -39.57   %97.0    | -101.19        | -139.64        | -102.94      | -76.33 / -196.11 / -263.66
+  geri5    0.5  0.5 |  473.8       %51.8    -53.01   %97.2    | -120.46        | -157.67        | -122.15      | -94.79 / -212.22 / -268.72
+  kirilim  0.5  0.5 |  473.6       %51.7    -53.06   %97.2    | -121.51        | -159.76        | -128.62      | -94.72 / -212.41 / -269.09
+  mom5     0.5  0.5 |  473.3       %51.4    -54.13   %97.2    | -121.41        | -160.63        | -129.63      | -96.06 / -211.98 / -268.88
+  ters     0.5  0.5 |  473.4       %51.4    -54.15   %97.2    | -120.49        | -158.46        | -123.55      | -96.16 / -211.53 / -268.38
+
+Butun ayarlar: islem sayisi ve gunde $ (A, panel, sinir yok); yon basina en iyi 3:
+  kirilim k 5.0 m 2.0:   5.4 islem/gun, kazanan %38.8, gunde  +0.83 $, islem basina +0.154 $
+  kirilim k 5.0 m 1.0:   9.7 islem/gun, kazanan %50.2, gunde  +0.31 $, islem basina +0.032 $
+  kirilim k 3.0 m 2.0:  13.2 islem/gun, kazanan %35.1, gunde  +0.10 $, islem basina +0.008 $
+  ters    k 5.0 m 2.0:   5.5 islem/gun, kazanan %35.2, gunde  -1.76 $, islem basina -0.321 $
+  ters    k 5.0 m 1.0:   9.7 islem/gun, kazanan %47.6, gunde  -2.41 $, islem basina -0.248 $
+  ters    k 3.0 m 2.0:  13.3 islem/gun, kazanan %32.9, gunde  -2.54 $, islem basina -0.191 $
+  mom5    k 5.0 m 2.0:   5.5 islem/gun, kazanan %36.2, gunde  -0.49 $, islem basina -0.089 $
+  mom5    k 5.0 m 1.0:   9.7 islem/gun, kazanan %47.4, gunde  -2.25 $, islem basina -0.232 $
+  mom5    k 3.0 m 2.0:  13.7 islem/gun, kazanan %32.6, gunde  -2.51 $, islem basina -0.184 $
+  geri5   k 5.0 m 1.0:   9.8 islem/gun, kazanan %50.6, gunde  +0.26 $, islem basina +0.027 $
+  geri5   k 3.0 m 2.0:  13.1 islem/gun, kazanan %34.7, gunde  -0.51 $, islem basina -0.039 $
+  geri5   k 5.0 m 2.0:   5.4 islem/gun, kazanan %37.2, gunde  -0.71 $, islem basina -0.131 $
+
+Islem sayisi arttikca (A, panel, kirilim yonu, m 1, sinir yok): k -> islem/gun, islem basina $, gunde $; rastgele (kirilim+ters)/2:
+  k 0.5 $: 372.8 islem/gun, islem basina -0.101 $, gunde  -37.67 $ | rastgele gunde  -38.44 $
+  k 1.0 $: 154.8 islem/gun, islem basina -0.102 $, gunde  -15.81 $ | rastgele gunde  -16.84 $
+  k 1.5 $:  81.2 islem/gun, islem basina -0.096 $, gunde   -7.77 $ | rastgele gunde   -8.98 $
+  k 2.0 $:  49.4 islem/gun, islem basina -0.087 $, gunde   -4.32 $ | rastgele gunde   -5.53 $
+  k 3.0 $:  24.3 islem/gun, islem basina -0.059 $, gunde   -1.42 $ | rastgele gunde   -2.70 $
+  k 5.0 $:   9.7 islem/gun, islem basina +0.032 $, gunde   +0.31 $ | rastgele gunde   -1.05 $
+  k -10.0 $:  39.0 islem/gun, islem basina -0.073 $, gunde   -2.87 $ | rastgele gunde   -4.23 $
+  k -15.0 $:  78.5 islem/gun, islem basina -0.091 $, gunde   -7.12 $ | rastgele gunde   -8.27 $
+  k -20.0 $: 124.4 islem/gun, islem basina -0.096 $, gunde  -11.92 $ | rastgele gunde  -13.09 $
+  k -30.0 $: 221.4 islem/gun, islem basina -0.099 $, gunde  -21.90 $ | rastgele gunde  -23.02 $
+
+Gunluk zarar siniri 66 $ (0.01 lotta), en cok islem acan 50+ ayarlar, donemler (panel):
+  geri5   k -20.0 m 2.0: | A 2022  73.1 islem  -5.22 $ eksi gun % 61 | B 2025  69.1 islem  -9.84 $ eksi gun % 63 | C 2026  52.1 islem  -4.10 $ eksi gun % 56 | D son   41.7 islem  -5.92 $ eksi gun % 61
+  kirilim k -20.0 m 2.0: | A 2022  74.0 islem  -5.78 $ eksi gun % 67 | B 2025  69.7 islem  -8.36 $ eksi gun % 65 | C 2026  55.6 islem  -3.19 $ eksi gun % 56 | D son   48.4 islem  -5.45 $ eksi gun % 52
+  geri5   k -15.0 m 1.0: | A 2022  78.5 islem  -5.93 $ eksi gun % 61 | B 2025  74.8 islem  -7.66 $ eksi gun % 58 | C 2026  57.3 islem  -4.85 $ eksi gun % 57 | D son   47.6 islem -16.87 $ eksi gun % 57
+  geri5   k -10.0 m 0.5: | A 2022  68.4 islem  -6.40 $ eksi gun % 65 | B 2025  65.5 islem  -6.79 $ eksi gun % 59 | C 2026  51.6 islem  -5.08 $ eksi gun % 52 | D son   43.4 islem -14.98 $ eksi gun % 52
+  kirilim k -10.0 m 0.5: | A 2022  67.9 islem  -6.93 $ eksi gun % 69 | B 2025  64.4 islem -10.84 $ eksi gun % 67 | C 2026  52.1 islem  -5.97 $ eksi gun % 59 | D son   47.0 islem -10.10 $ eksi gun % 52
+  geri5   k 1.5 m 1.0: | A 2022  80.8 islem  -7.11 $ eksi gun % 66 | B 2025 210.6 islem -35.20 $ eksi gun % 88 | C 2026 301.2 islem -59.89 $ eksi gun % 98 | D son  286.9 islem -50.45 $ eksi gun % 91
+
+Stop fiyata gore olcekli (k = dunku aralik / N), m 1, panel spread: islem/gun ve gunde $ (0.01 lot); gunluk zarar siniri yok / 20 $ / 66 $:
+  kirilim aralik/10 sinir   0: | A 2022  39.0 islem  -2.87 $ eksi % 59 | B 2025  39.7 islem  -5.20 $ eksi % 58 | C 2026  31.6 islem  -1.01 $ eksi % 50 | D son   28.1 islem  -7.61 $ eksi % 48
+  kirilim aralik/10 sinir  20: | A 2022  35.5 islem  -2.57 $ eksi % 59 | B 2025  26.4 islem  -3.60 $ eksi % 63 | C 2026  17.9 islem  -1.38 $ eksi % 65 | D son   13.3 islem -10.52 $ eksi % 74
+  kirilim aralik/10 sinir  66: | A 2022  39.0 islem  -2.87 $ eksi % 59 | B 2025  38.0 islem  -4.85 $ eksi % 59 | C 2026  29.7 islem  +0.89 $ eksi % 50 | D son   27.1 islem  -5.63 $ eksi % 48
+  kirilim aralik/15 sinir   0: | A 2022  78.5 islem  -7.12 $ eksi % 69 | B 2025  77.9 islem -11.92 $ eksi % 65 | C 2026  65.2 islem  -7.84 $ eksi % 58 | D son   53.5 islem -16.65 $ eksi % 57
+  kirilim aralik/15 sinir  20: | A 2022  68.6 islem  -5.99 $ eksi % 69 | B 2025  47.9 islem  -7.33 $ eksi % 69 | C 2026  32.2 islem  -6.38 $ eksi % 73 | D son   29.0 islem -12.28 $ eksi % 78
+  kirilim aralik/15 sinir  66: | A 2022  78.4 islem  -7.11 $ eksi % 69 | B 2025  74.1 islem -10.66 $ eksi % 65 | C 2026  59.4 islem  -6.46 $ eksi % 58 | D son   51.3 islem -12.80 $ eksi % 57
+  kirilim aralik/20 sinir   0: | A 2022 124.4 islem -11.92 $ eksi % 79 | B 2025 121.7 islem -20.82 $ eksi % 75 | C 2026 105.9 islem -18.16 $ eksi % 68 | D son   85.2 islem -23.06 $ eksi % 65
+  kirilim aralik/20 sinir  20: | A 2022 100.3 islem  -9.43 $ eksi % 79 | B 2025  62.8 islem -11.00 $ eksi % 78 | C 2026  44.9 islem -10.59 $ eksi % 80 | D son   38.3 islem -13.43 $ eksi % 78
+  kirilim aralik/20 sinir  66: | A 2022 124.3 islem -11.91 $ eksi % 79 | B 2025 115.0 islem -19.28 $ eksi % 75 | C 2026  94.1 islem -15.10 $ eksi % 68 | D son   80.5 islem -17.24 $ eksi % 65
+  kirilim aralik/30 sinir   0: | A 2022 221.4 islem -21.90 $ eksi % 89 | B 2025 215.1 islem -38.49 $ eksi % 88 | C 2026 194.4 islem -38.43 $ eksi % 82 | D son  152.9 islem -33.28 $ eksi % 70
+  kirilim aralik/30 sinir  20: | A 2022 147.5 islem -14.45 $ eksi % 89 | B 2025  90.7 islem -16.59 $ eksi % 90 | C 2026  65.6 islem -17.14 $ eksi % 90 | D son   56.9 islem -16.26 $ eksi % 83
+  kirilim aralik/30 sinir  66: | A 2022 220.8 islem -21.86 $ eksi % 89 | B 2025 193.3 islem -33.95 $ eksi % 88 | C 2026 161.1 islem -31.75 $ eksi % 82 | D son  148.0 islem -28.28 $ eksi % 70
+
+  ters    aralik/10 sinir   0: | A 2022  39.3 islem  -5.60 $ eksi % 62 | B 2025  39.6 islem  -9.30 $ eksi % 59 | C 2026  32.0 islem -14.97 $ eksi % 62 | D son   28.2 islem  -2.69 $ eksi % 48
+  ters    aralik/10 sinir  20: | A 2022  34.3 islem  -4.86 $ eksi % 63 | B 2025  23.0 islem  -4.55 $ eksi % 63 | C 2026  15.5 islem  -2.62 $ eksi % 67 | D son   11.2 islem  +2.78 $ eksi % 57
+  ters    aralik/10 sinir  66: | A 2022  39.3 islem  -5.60 $ eksi % 62 | B 2025  36.3 islem  -7.99 $ eksi % 59 | C 2026  27.6 islem -11.51 $ eksi % 62 | D son   25.4 islem  -2.86 $ eksi % 48
+  ters    aralik/15 sinir   0: | A 2022  78.5 islem  -9.42 $ eksi % 71 | B 2025  77.9 islem -16.43 $ eksi % 70 | C 2026  65.8 islem -23.24 $ eksi % 64 | D son   53.7 islem  -7.23 $ eksi % 52
+  ters    aralik/15 sinir  20: | A 2022  64.8 islem  -7.74 $ eksi % 72 | B 2025  43.0 islem  -7.98 $ eksi % 73 | C 2026  28.6 islem  -6.36 $ eksi % 74 | D son   20.3 islem  -0.06 $ eksi % 61
+  ters    aralik/15 sinir  66: | A 2022  78.5 islem  -9.40 $ eksi % 71 | B 2025  70.2 islem -14.42 $ eksi % 70 | C 2026  55.4 islem -16.31 $ eksi % 64 | D son   47.2 islem -12.35 $ eksi % 57
+  ters    aralik/20 sinir   0: | A 2022 124.3 islem -14.27 $ eksi % 80 | B 2025 121.5 islem -23.90 $ eksi % 76 | C 2026 105.4 islem -30.30 $ eksi % 71 | D son   84.6 islem  -7.09 $ eksi % 57
+  ters    aralik/20 sinir  20: | A 2022  94.6 islem -10.75 $ eksi % 80 | B 2025  60.3 islem -10.90 $ eksi % 78 | C 2026  41.0 islem  -9.44 $ eksi % 78 | D son   33.7 islem  -2.76 $ eksi % 65
+  ters    aralik/20 sinir  66: | A 2022 123.8 islem -14.17 $ eksi % 80 | B 2025 109.1 islem -20.50 $ eksi % 76 | C 2026  85.0 islem -22.18 $ eksi % 71 | D son   69.2 islem  -7.67 $ eksi % 57
+  ters    aralik/30 sinir   0: | A 2022 221.9 islem -24.14 $ eksi % 90 | B 2025 215.7 islem -40.20 $ eksi % 86 | C 2026 195.0 islem -51.63 $ eksi % 82 | D son  155.3 islem -27.38 $ eksi % 57
+  ters    aralik/30 sinir  20: | A 2022 138.8 islem -14.84 $ eksi % 90 | B 2025  87.3 islem -15.79 $ eksi % 88 | C 2026  60.1 islem -13.00 $ eksi % 85 | D son   55.2 islem  -9.64 $ eksi % 74
+  ters    aralik/30 sinir  66: | A 2022 220.2 islem -23.90 $ eksi % 90 | B 2025 186.5 islem -34.01 $ eksi % 86 | C 2026 144.2 islem -35.57 $ eksi % 82 | D son  121.2 islem -19.89 $ eksi % 57
+
+  geri5   aralik/10 sinir   0: | A 2022  39.2 islem  -2.72 $ eksi % 55 | B 2025  39.5 islem  -4.61 $ eksi % 54 | C 2026  31.9 islem  -3.81 $ eksi % 52 | D son   27.8 islem -13.94 $ eksi % 65
+  geri5   aralik/10 sinir  20: | A 2022  34.6 islem  -2.79 $ eksi % 56 | B 2025  23.6 islem  -3.53 $ eksi % 59 | C 2026  17.2 islem  -0.71 $ eksi % 64 | D son   15.9 islem  -1.85 $ eksi % 70
+  geri5   aralik/10 sinir  66: | A 2022  39.2 islem  -2.73 $ eksi % 55 | B 2025  37.7 islem  -5.41 $ eksi % 54 | C 2026  28.6 islem  -0.98 $ eksi % 52 | D son   23.0 islem -11.73 $ eksi % 65
+  geri5   aralik/15 sinir   0: | A 2022  78.5 islem  -5.91 $ eksi % 61 | B 2025  78.0 islem  -7.84 $ eksi % 58 | C 2026  65.2 islem  -7.78 $ eksi % 56 | D son   52.9 islem -17.07 $ eksi % 57
+  geri5   aralik/15 sinir  20: | A 2022  67.2 islem  -4.92 $ eksi % 61 | B 2025  45.3 islem  -4.69 $ eksi % 62 | C 2026  32.4 islem  -2.91 $ eksi % 69 | D son   28.0 islem  -7.85 $ eksi % 61
+  geri5   aralik/15 sinir  66: | A 2022  78.5 islem  -5.93 $ eksi % 61 | B 2025  74.8 islem  -7.66 $ eksi % 58 | C 2026  57.3 islem  -4.85 $ eksi % 57 | D son   47.6 islem -16.87 $ eksi % 57
+  geri5   aralik/20 sinir   0: | A 2022 124.0 islem -10.56 $ eksi % 73 | B 2025 120.8 islem -14.25 $ eksi % 70 | C 2026 105.2 islem  -9.32 $ eksi % 55 | D son   84.5 islem -19.58 $ eksi % 65
+  geri5   aralik/20 sinir  20: | A 2022  98.3 islem  -8.38 $ eksi % 73 | B 2025  67.1 islem  -7.49 $ eksi % 74 | C 2026  46.9 islem  -3.76 $ eksi % 70 | D son   27.3 islem -14.43 $ eksi % 78
+  geri5   aralik/20 sinir  66: | A 2022 123.9 islem -10.55 $ eksi % 73 | B 2025 114.6 islem -14.07 $ eksi % 71 | C 2026  89.6 islem  -8.25 $ eksi % 57 | D son   77.0 islem -20.12 $ eksi % 65
+  geri5   aralik/30 sinir   0: | A 2022 221.6 islem -21.17 $ eksi % 85 | B 2025 214.6 islem -32.13 $ eksi % 82 | C 2026 194.6 islem -30.86 $ eksi % 74 | D son  153.8 islem -36.13 $ eksi % 78
+  geri5   aralik/30 sinir  20: | A 2022 145.4 islem -13.48 $ eksi % 85 | B 2025  93.0 islem -13.77 $ eksi % 85 | C 2026  76.7 islem -11.89 $ eksi % 83 | D son   43.9 islem -18.03 $ eksi % 87
+  geri5   aralik/30 sinir  66: | A 2022 220.3 islem -21.03 $ eksi % 85 | B 2025 188.6 islem -28.58 $ eksi % 82 | C 2026 160.7 islem -24.33 $ eksi % 75 | D son  114.2 islem -33.02 $ eksi % 78
+
+Olcekli, m 0.5 / 2 (kirilim yonu, sinir yok, panel):
+  aralik/10 m 0.5: | A 2022  68.0 islem  -6.96 $ kazanan % 63 | B 2025  67.8 islem -11.82 $ kazanan % 62 | C 2026  58.2 islem  -8.83 $ kazanan % 65 | D son   49.0 islem -13.28 $ kazanan % 65
+  aralik/10 m 2.0: | A 2022  21.6 islem  -0.41 $ kazanan % 34 | B 2025  22.4 islem  -0.98 $ kazanan % 33 | C 2026  17.6 islem  +2.37 $ kazanan % 35 | D son   15.7 islem  -5.28 $ kazanan % 34
+  aralik/15 m 0.5: | A 2022 127.8 islem -14.14 $ kazanan % 61 | B 2025 125.3 islem -23.38 $ kazanan % 61 | C 2026 111.9 islem -25.42 $ kazanan % 64 | D son   89.7 islem -26.89 $ kazanan % 63
+  aralik/15 m 2.0: | A 2022  44.9 islem  -2.76 $ kazanan % 32 | B 2025  45.2 islem  -5.41 $ kazanan % 32 | C 2026  36.3 islem  -0.23 $ kazanan % 34 | D son   30.4 islem  -9.06 $ kazanan % 33
+  aralik/20 m 0.5: | A 2022 191.3 islem -21.37 $ kazanan % 59 | B 2025 187.7 islem -35.71 $ kazanan % 59 | C 2026 171.9 islem -39.65 $ kazanan % 63 | D son  137.6 islem -33.33 $ kazanan % 63
+  aralik/20 m 2.0: | A 2022  74.0 islem  -5.78 $ kazanan % 31 | B 2025  73.0 islem  -9.24 $ kazanan % 30 | C 2026  60.1 islem  -4.84 $ kazanan % 33 | D son   50.3 islem  -7.25 $ kazanan % 33
+
+SURUM 71 AYARI: kirilim yonu, stop = dunku aralik / 20, hedef 2 x stop, 0.01 lot; gunluk zarar siniri 0 / 20 / 30 / 66 $:
+  sinir   0 panel: | A 2022  74.0 islem (50+ gun % 59)  -5.78 $/gun eksi % 67 en kotu  -52.7 | B 2025  73.0 islem (50+ gun % 54)  -9.24 $/gun eksi % 64 en kotu -150.6 | C 2026  60.1 islem (50+ gun % 49)  -4.84 $/gun eksi % 56 en kotu -262.4 | D son   50.3 islem (50+ gun % 43)  -7.25 $/gun eksi % 52 en kotu -105.3
+  sinir   0 zor  : | A 2022  78.5 islem (50+ gun % 60) -13.35 $/gun eksi % 77 en kotu  -91.2 | B 2025  77.5 islem (50+ gun % 55) -22.56 $/gun eksi % 75 en kotu -273.7 | C 2026  61.9 islem (50+ gun % 51) -17.64 $/gun eksi % 68 en kotu -275.6 | D son   51.7 islem (50+ gun % 43) -16.93 $/gun eksi % 61 en kotu -112.0
+  sinir  20 panel: | A 2022  65.3 islem (50+ gun % 54)  -5.05 $/gun eksi % 68 en kotu  -24.4 | B 2025  46.5 islem (50+ gun % 35)  -6.12 $/gun eksi % 69 en kotu  -28.8 | C 2026  28.2 islem (50+ gun % 20)  -6.89 $/gun eksi % 75 en kotu  -38.6 | D son   24.7 islem (50+ gun % 22)  -9.96 $/gun eksi % 74 en kotu  -26.6
+  sinir  20 zor  : | A 2022  58.7 islem (50+ gun % 51)  -9.74 $/gun eksi % 78 en kotu  -24.5 | B 2025  36.0 islem (50+ gun % 25) -10.46 $/gun eksi % 79 en kotu  -26.2 | C 2026  23.1 islem (50+ gun % 13) -11.23 $/gun eksi % 82 en kotu  -38.6 | D son   21.1 islem (50+ gun % 22) -12.59 $/gun eksi % 78 en kotu  -26.6
+  sinir  30 panel: | A 2022  71.6 islem (50+ gun % 58)  -5.68 $/gun eksi % 67 en kotu  -34.2 | B 2025  57.7 islem (50+ gun % 44)  -7.00 $/gun eksi % 65 en kotu  -36.9 | C 2026  39.9 islem (50+ gun % 31)  -3.71 $/gun eksi % 64 en kotu  -44.7 | D son   42.1 islem (50+ gun % 35)  -1.18 $/gun eksi % 57 en kotu  -36.3
+  sinir  30 zor  : | A 2022  69.4 islem (50+ gun % 58) -11.80 $/gun eksi % 77 en kotu  -34.2 | B 2025  46.6 islem (50+ gun % 35) -14.12 $/gun eksi % 77 en kotu  -36.9 | C 2026  35.6 islem (50+ gun % 24) -11.17 $/gun eksi % 75 en kotu  -44.7 | D son   31.0 islem (50+ gun % 26) -18.56 $/gun eksi % 78 en kotu  -36.3
+  sinir  66 panel: | A 2022  74.0 islem (50+ gun % 59)  -5.78 $/gun eksi % 67 en kotu  -52.7 | B 2025  69.7 islem (50+ gun % 53)  -8.36 $/gun eksi % 65 en kotu  -72.0 | C 2026  55.6 islem (50+ gun % 45)  -3.19 $/gun eksi % 56 en kotu  -78.7 | D son   48.4 islem (50+ gun % 43)  -5.45 $/gun eksi % 52 en kotu  -72.6
+  sinir  66 zor  : | A 2022  78.3 islem (50+ gun % 60) -13.31 $/gun eksi % 77 en kotu  -66.6 | B 2025  68.1 islem (50+ gun % 54) -19.52 $/gun eksi % 75 en kotu  -72.0 | C 2026  53.4 islem (50+ gun % 45) -13.80 $/gun eksi % 69 en kotu  -78.7 | D son   47.9 islem (50+ gun % 43) -15.14 $/gun eksi % 61 en kotu  -72.6
