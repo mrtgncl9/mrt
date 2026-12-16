@@ -229,6 +229,7 @@ Yeni surum gelince MT5'te `MQL5/Experts` klasorunden eski `.mq5` ve
 | 64 | `Experts/BTC_64_Altin_Uc_Kenar.mq5` | Kullanici: "gunluk kara ulasacak ultra hizli bot; cok profesyonel analiz, test et, en iyi sonucu bulana kadar durma". Yeni bot (sepet yok): 3 saatlik kenar, her islem stoplu, lot = bakiye x %1 / stop. K1 London momentum (NY 03:00-04:30 %0.05+ hareket yonunde, stop %0.4, NY 16:00 kapanir), K2 volatilite kirilimi (gun acilisi +- 0.25 x dunku aralik, stop 0.5 x aralik, NY 16:55), K3 Asya alisi (NY 18:30 al, stop %0.3, 3 saat). altin_pro_*.py: 966 ayar + LightGBM; dakika olcegindeki hizli stratejilerin hepsi 2025-26 eksi. 0.01 lot yil: +323 / +428 / +695 / +1202 / +2126 $. EA tekrari 200 $: 2022-24 -> 1362 $, 2025-26 -> 2838 $ (dusus %43-44); 1 Oca 2026 baslangic -> 107 $ (0.01 riski %10 sinirini asar, bot bekler); 500 $ ile 2024-07 sonrasi 24/24 kazancli. Gunde +300 $ yok (gun hedefi +300 aynen). Magic 20261611-13. Sadece demo |
 | 65 | `Experts/BTC_65_Altin_Kirilim_200.mq5` | Kullanici: "gunluk en az 200 kazanacak, ona gore ayarla". Arastirma verisinin 2021-25 saati duzeltildi (altin_veri_utc.py); duzeltilmis taramada rastgele yonu 2022-24, 2025 ve 2026'da gecen tek kural gunluk volatilite kirilimi. Surum 64 iskeleti, yalniz K2 acik (gun acilisi +- 0.25 x dunku aralik, stop 0.5 x aralik, NY 16:55), K1/K3 kapali, gun hedefi +200 $, risk %2, broker seansi bitmeden 10 dk once kapanir. 0.01 lot yil: +17 / +75 / +321 / +230 / +2003 $. 200 $: 2022-24 -> 12 $, 2025-26 -> 2211 $, son 30 gun 200 -> 130 $; 1000 $: 2022-24 -> 1301, 2025-26 -> 4490 $ (12 gun +200). Gunde en az 200 $ hicbir ayarda yok (ortalama 200 $/gun icin 0.24-2.4 lot). Magic 20261622. Sadece demo |
 | 66 | `Experts/BTC_66_Altin_Kirilim_Hizli.mq5` | Kullanici (surum 63 ekran goruntusuyle): "hizli islem bulmuyor; panel bu kadar uzun olmasin, dikkat ceken guzel bir panel olsun". Surum 65 kurali (gun acilisi +- 0.25 x dunku aralik, stop 0.5 x aralik, NY 16:55) + GEC BASLAYINCA HEMEN GIRIS: takildiginda bugun kirilim olmussa ilk kirilim yonunde hemen girer (NY 02:00'de islem basina 2022-24 +4.2, 2025 +12.1, 2026 +9.2 bp; rastgele -0.8 / +3.8 / -2.0). 0.01 lot riski siniri %40 (200 $'da islemli gun 2026'da %51 -> %86). Her gun TR 10:00'da 200 $: gunde +1.02 / +1.68 / +4.34 $, son 30 gun -1.86 $; +200 $ gun 5 yilda 1. Stop olunca ters islem ve ayni yone tekrar giris kaybetti, alinmadi. Yeni panel 272 x 276 (eski 300 x 396): buyuk gun K/Z, hedef cubugu, durum karti, AL / SAT seviye kartlari, grafikte seviye cizgileri. Magic 20261660. Sadece demo |
+| 67 | `Experts/BTC_67_Altin_Tek_Lot.mq5` | Kullanici: surum 66 kazanci dusuk, "gerekirse tek islem 1 lot gireriz". Surum 66 yonu (gunluk kirilim + gec baslayinca hemen giris), gunde tek islem 1 lot, hedef +200 $ / stop -180 $ (1 lotta fiyat ~2 $ / ~1.8 $, spread dahil), NY 16:55 / seans sonu kapanis; teminat yetmezse lot bos teminatin %90'i. Her gun TR 10:00'da 200 $: +200 gun %44 / %43 / %46, -180 gun %56 / %57 / %54 (2022-24 / 2025 / 2026), gunde -13.5 / -16.9 / -5.0 $ panel spread, -21.1 / -32.4 / -23.9 $ zor spread; rastgele yon -14.6 / -17.7 / -16.0 $; sonuc ortanca 0-15 dk; son 30 gun +55 $/gun (21 gun). Yazi-tura + spread. Magic 20261670. Sadece demo |
 
 ## 1 - BTC Breakout Scalper EA
 
@@ -2698,3 +2699,27 @@ Panel 272 x 276 (eski 300 x 396): koyu baslik, altin serit ve `S66` rozeti; buyu
 tek satir; durum karti (renkli serit, `Gec basladi: SAT giriyor`, `SAT acik 0.01 lot +14.60 $` / `stop ... kapanis TR 00:55`, `Kirilim bekleniyor`);
 AL / SAT seviye kartlari (fiyata uzaklik, `ilk kirilim`); DURDUR / KAPAT; alt satir TR saati, spread, toplam. Onizleme (tarayicida cizildi, MT5 degil):
 `Tools/research/altin_66_panel_onizleme.png`. Magic 20261660. Sunucu saati UTC olmali (Exness). Sadece demo.
+
+## 67 - Altin Tek Lot (istek: kazanc dusuk, gerekirse tek islem 1 lot gireriz)
+
+200 $ hesapta 1 lot = 100 ons: fiyat 2 $ oynarsa 200 $. Kural: surum 66'nin yonu (islem gunu acilisi +- 0.25 x dunku aralik, ilk gecilen yon;
+gec takilinca kirilim olduysa hemen), gunde tek islem, hedef net +200 $, stop net -180 $ (200 $'in %90'i), olmazsa NY 16:55 / seans sonu.
+
+`Tools/research/altin_67_tek_lot.py` (saati duzeltilmis veri; her gun TR 10:00'da 200 $ ile takil; panel spread 0.20 $ / zor 0.37 $ fiyat;
+rastgele = ayni giriste iki yonun ortalamasi; gunde $):
+
+| lot | +200 $ gun (2022-24 / 2025 / 2026) | -180 $ gun | gunde $ panel spread | gunde $ zor spread | rastgele yon (panel) | sonuca ortanca dk |
+|---|---|---|---|---|---|---|
+| **1.00** | %44 / %43 / %46 | %56 / %57 / %54 | -13.5 / -16.9 / -5.0 | -21.1 / -32.4 / -23.9 | -14.6 / -17.7 / -16.0 | 15 / 2 / 0 |
+| 0.50 | %46 / %49 / %49 | %54 / %51 / %51 | -4.7 / +4.6 / +6.1 | -12.4 / -1.5 / -9.7 | -4.4 / -11.5 / -2.6 | 63 / 13 / 2 |
+| 0.30 | %46 / %51 / %45 | %51 / %49 / %55 | +0.9 / +12.3 / -8.1 | -1.2 / +7.7 / -12.9 | -4.4 / -5.5 / -8.1 | 152 / 43 / 10 |
+| 0.10 | %19 / %37 / %42 | %20 / %41 / %57 | +9.4 / +0.7 / -19.2 | +8.7 / +0.3 / -20.8 | -1.5 / -2.1 / -6.5 | 741 / 390 / 132 |
+
+- 1 lotta hedef ya da stop dakikalar icinde gelir; kirilim yonu 1 lotta rastgeleden anlamli iyi degil (2022-24 -13.5 / -14.6 $). Spread her islemde 20-37 $.
+- Son 30 gun (10 Kas - 10 Ara 2026, 21 gun), 1 lot: %62 +200, gunde +55 $ (kucuk ornek).
+- -180 $ gunden sonra hesapta ~20 $ kalir; ertesi gun 1 lot icin yeniden 200 $'a tamamlamak gerekir.
+- Teminat: 1 lot 3 700 $ altinda 1:2000'de ~185 $; 200 $'da bot en fazla ~0.97 lot acar. Strateji Test Cihazinda 1:200 ile en fazla ~0.09 lot: 1:2000 ile test edin.
+
+`Experts/BTC_67_Altin_Tek_Lot.mq5` — surum 66 iskeleti ve paneli (baslik ALTIN TEK LOT, rozet S67). Yeni `InpLot` 1.00, `InpTakeProfitUSD` 200,
+`InpStopLossUSD` 180 (emre hedef ve stop fiyati olarak yazilir); `InpRiskPct` / `InpMaxMinLotRiskPct` / `InpWilStopX` yok. Durum kartinda acik islemin
+hedef ve stop fiyati. Magic 20261670. Sunucu saati UTC olmali (Exness). Sadece demo.
